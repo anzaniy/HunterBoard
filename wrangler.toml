@@ -1,0 +1,10 @@
+# Local development only. Deliberately no pages_build_output_dir: the
+# Cloudflare dashboard stays the source of truth for the git deployment.
+name = "hunterboard"
+compatibility_date = "2026-12-10"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hunterboard"
+# Replace with the id from `npx wrangler d1 create hunterboard`.
+database_id = "00000000-0000-0000-0000-000000000000"
