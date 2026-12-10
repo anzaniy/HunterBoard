@@ -217,6 +217,10 @@ function render() {
       if (!password) return;
       try {
         await api(`admin/users/${encodeURIComponent(username)}`, { method: 'PUT', body: JSON.stringify({ password }) });
+        if (username === state.user) {
+          showLogin('Password diganti. Silakan masuk lagi dengan password baru.');
+          return;
+        }
         await refresh();
         notice('Password diganti.', 'ok');
       } catch (error) {
@@ -230,6 +234,10 @@ function render() {
       if (!disabled && !confirm(`Nonaktifkan ${username}?`)) return;
       try {
         await api(`admin/users/${encodeURIComponent(username)}`, { method: 'PUT', body: JSON.stringify({ disabled: !disabled }) });
+        if (username === state.user) {
+          showLogin('Akun ini dinonaktifkan. Silakan masuk dengan akun lain.');
+          return;
+        }
         await refresh();
         notice(disabled ? 'Akun diaktifkan.' : 'Akun dinonaktifkan.', 'ok');
       } catch (error) {
