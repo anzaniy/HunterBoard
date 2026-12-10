@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hunter Profile — Hunter Board</title>
+    <meta name="description" content="A Hunter Board community profile: hunter rank, platform, main weapon and links." />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="../shared/site.css" />
+    <link rel="stylesheet" href="../shared/account.css" />
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="Hunter Board home">
+        <img class="brand-logo" src="../logo-hb.png" alt="Hb logo" />
+        <span>HUNTER <b>BOARD</b></span>
+      </a>
+      <nav class="game-switch" aria-label="Game sections">
+        <a href="../wilds/index.html">WILDS</a>
+        <a href="../outlanders/index.html">OUTLANDERS</a>
+      </nav>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="../about.html">ABOUT</a>
+        <a href="../contact.html">CONTACT</a>
+      </nav>
+    </header>
+
+    <main class="profile-main">
+      <p class="profile-status" id="profileStatus" role="status">Loading profile…</p>
+      <section class="profile-card panel" id="profileCard" hidden></section>
+
+      <section class="profile-edit panel" id="profileEdit" hidden>
+        <form id="editForm" novalidate>
+          <div class="profile-edit-head">
+            <h2>Edit profile</h2>
+            <p class="profile-note">Everything here is public on your profile page. Username and comments stay the same.</p>
+          </div>
+          <div class="profile-photo">
+            <div id="avatarPreview"></div>
+            <div class="profile-photo-actions">
+              <label class="btn ghost small">UPLOAD PHOTO
+                <input id="avatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+              </label>
+              <button class="btn ghost small" type="button" id="avatarClear">REMOVE PHOTO</button>
+              <span class="save-status" id="photoStatus" role="status"></span>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label>Display name<input name="display_name" maxlength="40" autocomplete="nickname" /></label>
+            <label>Hunter Rank<input name="hunter_rank" type="number" min="1" max="999" inputmode="numeric" placeholder="1–999" /></label>
+            <label>Platform<select name="platform" id="platformSelect"></select></label>
+            <label>Main weapon<select name="main_weapon" id="weaponSelect"></select></label>
+          </div>
+          <label class="wide">Bio<textarea name="bio" maxlength="400" rows="3" placeholder="How you hunt, what you main, anything useful."></textarea></label>
+          <div class="form-grid">
+            <label>Discord<input name="discord" maxlength="40" placeholder="name#1234" /></label>
+            <label>YouTube<input name="youtube" type="url" maxlength="200" placeholder="https://youtube.com/@you" /></label>
+            <label>Website<input name="website" type="url" maxlength="200" placeholder="https://example.com" /></label>
+          </div>
+          <div class="profile-form-actions">
+            <button class="btn" type="submit">SAVE</button>
+            <button class="btn ghost" type="button" id="cancelEdit">CANCEL</button>
+            <span class="save-status" id="saveStatus" role="status"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="../shared/account.js" defer></script>
+    <script type="module" src="profile.js"></script>
+  </body>
+</html>
