@@ -26,7 +26,9 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 ├── shared/
 │   ├── styles.css              base tokens, topbar, tables, wilds components
 │   ├── site.css                game switcher, hub, legal, Outlanders components
-│   ├── comments.js             public comment widget (fetch, login, signup, post)
+│   ├── account.js              topbar account entry + login/signup dialog (all pages)
+│   ├── account.css             account dialog styles
+│   ├── comments.js             public comment widget (fetch, post, list)
 │   └── comments.css            comment widget styles, content pages only
 │
 ├── admin/
@@ -150,7 +152,7 @@ Accounts live in the same D1 database. `/admin → Akun` adds accounts (admin or
 
 The code is `admin/` (UI), `functions/api/[[path]].js` (API), `lib/quests.mjs` (quest validation), `lib/accounts.mjs` + `lib/comments.mjs` (account/comment validation), `lib/auth.mjs` (sessions + password hashing). `_routes.json` limits Functions to `/api/*` so static pages stay on the free unlimited path.
 
-Auth routes are `/api/auth/login`, `/api/auth/signup`, `/api/auth/logout` and `/api/auth/session`. They are shared by admins and commenters; `is_admin` is a flag on the account, and every other `/api/admin/*` route returns 403 for a logged-in non-admin. Comments are read at `GET /api/comments?page=…` and written at `POST /api/comments`; only `wilds/index.html`, `wilds/builds.html` and `wilds/tutorials/<slug>.html` are accepted pages.
+Auth routes are `/api/auth/login`, `/api/auth/signup`, `/api/auth/logout` and `/api/auth/session`. They are shared by admins and commenters; `is_admin` is a flag on the account, and every other `/api/admin/*` route returns 403 for a logged-in non-admin. Every public page loads `shared/account.js`: the topbar shows `LOG IN / SIGN UP` (or the username and `LOG OUT`), and the same dialog handles login and signup for the comment widget. Comments are read at `GET /api/comments?page=…` and written at `POST /api/comments`; only `wilds/index.html`, `wilds/builds.html` and `wilds/tutorials/<slug>.html` are accepted pages.
 
 One-time production setup:
 

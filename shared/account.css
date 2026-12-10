@@ -1,0 +1,21 @@
+.account-entry { display: flex; align-items: center; gap: 10px; margin-left: 18px; font-size: 10px; letter-spacing: 1.3px; font-weight: 700; }
+.account-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lime); }
+.account-link { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; letter-spacing: inherit; text-transform: uppercase; cursor: pointer; }
+.account-link:hover, .account-link:focus-visible { color: var(--lime); outline: none; }
+.account-dialog { width: min(420px, calc(100vw - 32px)); border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 22px; }
+.account-dialog::backdrop { background: rgba(6, 10, 8, .72); }
+.account-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.account-dialog-head h2 { font: 600 26px 'Barlow Condensed', Arial, sans-serif; margin: 0; letter-spacing: .5px; }
+.account-close { background: none; border: 0; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.account-close:hover, .account-close:focus-visible { color: var(--ink); outline: none; }
+.account-auth { display: grid; gap: 12px; }
+.account-auth label { display: grid; gap: 6px; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.account-auth input { background: #111512; border: 1px solid var(--line); color: var(--ink); font: inherit; padding: 10px; }
+.account-auth .btn { justify-self: start; }
+.account-switch { margin-top: 14px; background: none; border: 0; color: var(--lime); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 0; }
+.account-error { min-height: 18px; margin: 10px 0 0; font-size: 13px; color: var(--orange); }
+.account-error:empty { display: none; }
+@media (max-width: 360px) {
+  .account-entry { margin-left: 8px; }
+  .account-sep, .account-signup { display: none; }
+}

@@ -2,7 +2,7 @@
   const mount = document.getElementById('comments');
   if (!mount) return;
 
-  const state = { user: null, items: [], error: '', mode: 'login' };
+  const state = { user: null, items: [], error: '' };
 
   const formatDate = (value) => {
     const date = new Date(String(value).replace(' ', 'T') + 'Z');
@@ -28,7 +28,6 @@
   function errorMessage(error) {
     if (error.status === 401) return 'Session expired. Log in again.';
     if (error.status === 429) return error.data?.error === 'too_fast' ? 'Too fast — wait a moment.' : 'Too many attempts. Try again later.';
-    if (error.status === 409) return 'That username is taken.';
     if (error.status === 400) return 'Check your input.';
     return 'Something went wrong. Try again.';
   }
@@ -71,18 +70,6 @@
     render();
   }
 
-  async function signIn(path, body) {
-    try {
-      state.error = '';
-      const session = await request(path, { method: 'POST', body: JSON.stringify(body) });
-      state.user = session.user;
-      await load();
-      render();
-    } catch (error) {
-      fail(error);
-    }
-  }
-
   function renderCompose() {
     const compose = document.getElementById('commentCompose');
     if (state.user) {
@@ -93,12 +80,7 @@
           <button class="btn" type="submit">POST COMMENT</button>
         </form>`;
       compose.querySelector('.comment-who strong').textContent = state.user;
-      document.getElementById('commentLogout').addEventListener('click', async () => {
-        await request('auth/logout', { method: 'POST' });
-        state.user = null;
-        state.error = '';
-        render();
-      });
+      document.getElementById('commentLogout').addEventListener('click', () => window.hbAccount?.logout());
       document.getElementById('commentForm').addEventListener('submit', async (event) => {
         event.preventDefault();
         const body = new FormData(event.target).get('body');
@@ -114,35 +96,10 @@
       return;
     }
 
-    compose.innerHTML = '<p class="comment-note">You need an account to comment.</p>' + (state.mode === 'signup' ? `
-      <form id="signupForm" class="comment-auth">
-        <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]{3,32}"></label>
-        <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
-        <button class="btn" type="submit">CREATE ACCOUNT</button>
-        <button class="comment-link" type="button" id="toLogin">Have an account? Log in</button>
-      </form>` : `
-      <form id="loginForm" class="comment-auth">
-        <label>Username<input name="username" autocomplete="username" required></label>
-        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-        <button class="btn" type="submit">LOG IN</button>
-        <button class="comment-link" type="button" id="toSignup">No account? Create one</button>
-      </form>`);
-
-    if (state.mode === 'signup') {
-      document.getElementById('toLogin').addEventListener('click', () => { state.mode = 'login'; state.error = ''; render(); });
-      document.getElementById('signupForm').addEventListener('submit', (event) => {
-        event.preventDefault();
-        const data = new FormData(event.target);
-        signIn('auth/signup', { username: data.get('username'), password: data.get('password') });
-      });
-    } else {
-      document.getElementById('toSignup').addEventListener('click', () => { state.mode = 'signup'; state.error = ''; render(); });
-      document.getElementById('loginForm').addEventListener('submit', (event) => {
-        event.preventDefault();
-        const data = new FormData(event.target);
-        signIn('auth/login', { username: data.get('username'), password: data.get('password') });
-      });
-    }
+    compose.innerHTML = `
+      <p class="comment-note">You need an account to comment.</p>
+      <button class="btn" type="button" id="accountOpen">LOG IN / SIGN UP</button>`;
+    document.getElementById('accountOpen').addEventListener('click', () => window.hbAccount?.open('login'));
   }
 
   function render() {
@@ -161,6 +118,12 @@
     renderCompose();
     document.getElementById('commentError').textContent = state.error;
   }
+
+  document.addEventListener('hb:account', (event) => {
+    state.user = event.detail.user;
+    state.error = '';
+    render();
+  });
 
   (async () => {
     try {
