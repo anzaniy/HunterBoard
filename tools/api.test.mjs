@@ -7,11 +7,13 @@ import { onRequest } from '../functions/api/[[path]].js';
 import { createSessionToken } from '../lib/auth.mjs';
 
 const migration = readFileSync(new URL('../migrations/0001_content.sql', import.meta.url), 'utf8');
+const statsMigration = readFileSync(new URL('../migrations/0002_stats.sql', import.meta.url), 'utf8');
 const secret = 'test-secret';
 
 function makeDb() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(migration);
+  sqlite.exec(statsMigration);
 
   const prepare = (sql) => {
     const statement = sqlite.prepare(sql);
@@ -23,7 +25,7 @@ function makeDb() {
       async run() { const info = statement.run(...this.args); return { success: true, meta: { changes: info.changes, last_row_id: info.lastInsertRowid } }; },
     };
   };
-  return { prepare };
+  return { prepare, exec: (sql) => sqlite.exec(sql) };
 }
 
 const env = () => ({ DB: makeDb(), ADMIN_USER: 'admin', ADMIN_PASSWORD: 'admin', SESSION_SECRET: secret });
@@ -137,6 +139,20 @@ test('export downloads JSON and unknown routes are 404', async () => {
   assert.equal(exportResponse.status, 200);
   assert.match(exportResponse.headers.get('content-disposition'), /attachment/);
   assert.equal((await call(e, 'GET', 'nope')).status, 404);
+});
+
+test('board views are counted and readable without a session', async () => {
+  const e = env();
+  assert.deepEqual((await call(e, 'GET', 'stats')).json, { views: 0 });
+
+  assert.equal((await call(e, 'GET', 'content/quests')).status, 200);
+  assert.equal((await call(e, 'GET', 'content/quests')).status, 200);
+  assert.deepEqual((await call(e, 'GET', 'stats')).json, { views: 2 });
+
+  // A missing migration must not take the board down; the counter just reads 0.
+  e.DB.exec('DROP TABLE stats');
+  assert.equal((await call(e, 'GET', 'content/quests')).status, 200);
+  assert.deepEqual((await call(e, 'GET', 'stats')).json, { views: 0 });
 });
 
 test('login fails closed when a secret is missing', async () => {

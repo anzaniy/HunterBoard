@@ -40,6 +40,7 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 │   └── api/[[path]].js         Pages Function: public read API + admin API
 │
 ├── migrations/0001_content.sql D1 schema (content, content_versions)
+├── migrations/0002_stats.sql   D1 board-view counter (one integer, no identifiers)
 ├── seed/quests.json/.sql       one-time import of the original quest files
 ├── wrangler.toml               local-only D1 binding (dashboard stays source of truth)
 ├── _routes.json                only /api/* invokes Functions
@@ -100,6 +101,7 @@ The full app (quest board + admin) needs the Pages Functions runtime and D1:
 
 ```powershell
 npx wrangler d1 execute hunterboard --local --file migrations/0001_content.sql
+npx wrangler d1 execute hunterboard --local --file migrations/0002_stats.sql
 npx wrangler d1 execute hunterboard --local --file seed/quests.sql
 npx wrangler pages dev . --ip 127.0.0.1
 ```
@@ -144,10 +146,11 @@ One-time production setup:
 1. `npx wrangler login`
 2. `npx wrangler d1 create hunterboard`, then put the printed `database_id` in `wrangler.toml` (local dev only — the file has no `pages_build_output_dir`, so the dashboard remains the source of truth for deploys).
 3. `npx wrangler d1 execute hunterboard --remote --file migrations/0001_content.sql`
-4. `npx wrangler d1 execute hunterboard --remote --file seed/quests.sql`
-5. Cloudflare dashboard → Workers & Pages → `hunterboard` → Settings → Bindings → D1 database `DB` → `hunterboard` (production and preview).
-6. Settings → Variables and Secrets → `ADMIN_USER`, `ADMIN_PASSWORD`, `SESSION_SECRET` (32+ random characters). The initial username/password can be `admin`/`admin`, but **change the password before sharing the URL**: `/admin` is internet-facing.
-7. Push so the deployment picks up Functions, `_routes.json`, the binding and the secrets.
+4. `npx wrangler d1 execute hunterboard --remote --file migrations/0002_stats.sql`
+5. `npx wrangler d1 execute hunterboard --remote --file seed/quests.sql`
+6. Cloudflare dashboard → Workers & Pages → `hunterboard` → Settings → Bindings → D1 database `DB` → `hunterboard` (production and preview).
+7. Settings → Variables and Secrets → `ADMIN_USER`, `ADMIN_PASSWORD`, `SESSION_SECRET` (32+ random characters). The initial username/password can be `admin`/`admin`, but **change the password before sharing the URL**: `/admin` is internet-facing.
+8. Push so the deployment picks up Functions, `_routes.json`, the binding and the secrets.
 
 Backup: the admin export button, plus `npx wrangler d1 export hunterboard --remote --output backups/<date>.sql`. Versions of every edited record stay in `content_versions`.
 

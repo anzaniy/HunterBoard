@@ -210,3 +210,11 @@ fetch('/api/content/quests')
     initBoard();
   })
   .catch(showLoadError);
+
+// Hit counter: no cookie, no identifier — just the total board views.
+fetch('/api/stats')
+  .then((response) => (response.ok ? response.json() : null))
+  .then((stats) => {
+    if (stats && $('visits')) $('visits').textContent = `${format(stats.views)} kunjungan · `;
+  })
+  .catch(() => {});

@@ -3,7 +3,7 @@ const form = $('questForm');
 const dialog = $('editor');
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
-const state = { view: 'dashboard', items: [], trash: [], query: '', type: 'ALL', editing: null };
+const state = { view: 'dashboard', items: [], trash: [], views: 0, query: '', type: 'ALL', editing: null };
 
 async function api(path, options = {}) {
   const response = await fetch(`/api/${path}`, {
@@ -73,9 +73,10 @@ function showLogin(message = '') {
 }
 
 async function refresh() {
-  const [quests, trash] = await Promise.all([api('admin/quests'), api('admin/quests/trash')]);
+  const [quests, trash, stats] = await Promise.all([api('admin/quests'), api('admin/quests/trash'), api('stats')]);
   state.items = quests.items;
   state.trash = trash.items;
+  state.views = stats.views || 0;
   render();
 }
 
@@ -106,7 +107,7 @@ function render() {
         <div class="card"><span>OPTIONAL</span><strong>${counts.OPTIONAL || 0}</strong><em>quest sampingan</em></div>
         <div class="card"><span>EVENT</span><strong>${counts.EVENT || 0}</strong><em>event / challenge</em></div>
       </div>
-      <p class="sub">Terakhir diubah: ${last ? esc(new Date(`${last}Z`).toLocaleString('id-ID')) : '—'} · Data tersimpan di Cloudflare D1.</p>`;
+      <p class="sub">Terakhir diubah: ${last ? esc(new Date(`${last}Z`).toLocaleString('id-ID')) : '—'} · ${Number(state.views).toLocaleString('id-ID')} kunjungan papan quest · Data tersimpan di Cloudflare D1.</p>`;
   }
 
   if (state.view === 'quests') {

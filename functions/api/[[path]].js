@@ -52,6 +52,17 @@ async function readJson(request) {
   }
 }
 
+// shortcut: one write per board load; move to Cloudflare Web Analytics if the board ever gets heavy traffic.
+async function countView(db) {
+  try {
+    await db
+      .prepare("INSERT INTO stats (name, value) VALUES ('board_views', 1) ON CONFLICT(name) DO UPDATE SET value = value + 1")
+      .run();
+  } catch {
+    // A missing migration must not take the board down.
+  }
+}
+
 function listQuests(db) {
   return db
     .prepare("SELECT slug, position, data FROM content WHERE kind = 'quests' AND deleted = 0 ORDER BY position ASC")
@@ -81,7 +92,19 @@ export async function onRequest({ request, env, params }) {
 
     if (method === 'GET' && path === 'content/quests') {
       if (!db) return json({ error: 'db_not_configured' }, 503);
-      return json({ items: await listQuests(db) });
+      const items = await listQuests(db);
+      await countView(db);
+      return json({ items });
+    }
+
+    if (method === 'GET' && path === 'stats') {
+      if (!db) return json({ views: 0 });
+      try {
+        const row = await db.prepare("SELECT value FROM stats WHERE name = 'board_views'").first();
+        return json({ views: row?.value ?? 0 });
+      } catch {
+        return json({ views: 0 });
+      }
     }
 
     if (path === 'admin/login' && method === 'POST') {
