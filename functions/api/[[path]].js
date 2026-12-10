@@ -1,5 +1,6 @@
 import { validateQuest, slugify, uniqueSlug } from '../../lib/quests.mjs';
-import { createSessionToken, verifySessionToken, sessionCookie, clearCookie, readCookie, safeEqual } from '../../lib/auth.mjs';
+import { normalizeUsername, validateUsername, validatePassword } from '../../lib/accounts.mjs';
+import { createSessionToken, verifySessionToken, sessionCookie, clearCookie, readCookie, safeEqual, hashPassword, verifyPassword } from '../../lib/auth.mjs';
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), {
@@ -9,27 +10,44 @@ const json = (body, status = 200, headers = {}) =>
 
 // shortcut: per-isolate counter, resets on cold start and is not shared across instances — add Cloudflare rate limiting if brute force ever appears.
 const attempts = new Map();
+const signupAttempts = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
+const SESSION_COOKIE = 'hb_session';
 
-function tooManyAttempts(ip, now = Date.now()) {
-  const entry = attempts.get(ip);
-  return Boolean(entry && now - entry.start < WINDOW_MS && entry.count >= MAX_ATTEMPTS);
+function overLimit(map, key, max, windowMs = WINDOW_MS, now = Date.now()) {
+  const entry = map.get(key);
+  return Boolean(entry && now - entry.start < windowMs && entry.count >= max);
 }
 
-function recordFailure(ip, now = Date.now()) {
-  const entry = attempts.get(ip);
-  if (!entry || now - entry.start >= WINDOW_MS) attempts.set(ip, { start: now, count: 1 });
+function recordHit(map, key, windowMs = WINDOW_MS, now = Date.now()) {
+  const entry = map.get(key);
+  if (!entry || now - entry.start >= windowMs) map.set(key, { start: now, count: 1 });
   else entry.count += 1;
 }
 
-async function currentUser(request, env) {
-  return verifySessionToken(readCookie(request, 'hb_admin'), env.SESSION_SECRET);
+async function sessionName(request, env) {
+  return verifySessionToken(readCookie(request, SESSION_COOKIE), env.SESSION_SECRET);
 }
 
-async function requireUser(request, env) {
-  const user = await currentUser(request, env);
-  return user ? null : json({ error: 'unauthorized' }, 401);
+async function activeUser(db, name) {
+  if (!db || !name) return null;
+  const row = await db.prepare('SELECT username, is_admin, disabled FROM users WHERE username = ?').bind(name).first();
+  return row && !row.disabled ? row : null;
+}
+
+async function currentSession(request, env) {
+  return activeUser(env.DB, await sessionName(request, env));
+}
+
+async function requireAdmin(request, env) {
+  if (!env.DB || !env.SESSION_SECRET) return { error: json({ error: 'not_configured' }, 503) };
+  const name = await sessionName(request, env);
+  if (!name) return { error: json({ error: 'unauthorized' }, 401) };
+  const row = await activeUser(env.DB, name);
+  if (!row) return { error: json({ error: 'unauthorized' }, 401) };
+  if (!row.is_admin) return { error: json({ error: 'forbidden' }, 403) };
+  return { name };
 }
 
 const BODY_LIMIT = 4096;
@@ -37,6 +55,14 @@ const BODY_LIMIT = 4096;
 // Login must never authenticate when the secrets are missing: safeEqual('', '') is true.
 function adminConfigured(env) {
   return Boolean(env.ADMIN_USER && env.ADMIN_PASSWORD && env.SESSION_SECRET);
+}
+
+async function hasAdmin(db) {
+  return Boolean(await db.prepare('SELECT 1 AS n FROM users WHERE is_admin = 1 LIMIT 1').first());
+}
+
+function sessionHeaders(token, secure) {
+  return { 'set-cookie': sessionCookie(token, secure) };
 }
 
 // Returns { body } or { error: Response } so every route answers 400/413 instead of 500.
@@ -107,44 +133,81 @@ export async function onRequest({ request, env, params }) {
       }
     }
 
-    if (path === 'admin/login' && method === 'POST') {
+    if (path === 'auth/login' && method === 'POST') {
+      if (!db || !env.SESSION_SECRET) return json({ error: 'not_configured' }, 503);
       const ip = request.headers.get('cf-connecting-ip') || 'local';
-      if (tooManyAttempts(ip)) return json({ error: 'too_many_attempts' }, 429);
-      if (!adminConfigured(env)) {
-        console.error('admin login refused: ADMIN_USER, ADMIN_PASSWORD and SESSION_SECRET must all be set');
-        return json({ error: 'not_configured' }, 500);
-      }
+      if (overLimit(attempts, ip, MAX_ATTEMPTS)) return json({ error: 'too_many_attempts' }, 429);
 
       const parsed = await readJson(request);
       if (parsed.error) return parsed.error;
       const body = parsed.body;
 
-      const userOk = safeEqual(body.username || '', env.ADMIN_USER);
-      const passOk = safeEqual(body.password || '', env.ADMIN_PASSWORD);
-      if (!userOk || !passOk) {
-        recordFailure(ip);
+      const fail = async () => {
+        recordHit(attempts, ip);
         await new Promise((resolve) => setTimeout(resolve, 400));
         return json({ error: 'invalid_credentials' }, 401);
+      };
+
+      let user;
+      let isAdmin;
+      if (!(await hasAdmin(db))) {
+        if (!adminConfigured(env)) return json({ error: 'not_configured' }, 503);
+        if (!safeEqual(body.username || '', env.ADMIN_USER) || !safeEqual(body.password || '', env.ADMIN_PASSWORD)) return fail();
+        user = normalizeUsername(env.ADMIN_USER);
+        await db
+          .prepare("INSERT INTO users (username, password_hash, is_admin) VALUES (?, ?, 1) ON CONFLICT(username) DO UPDATE SET password_hash = excluded.password_hash, is_admin = 1, disabled = 0")
+          .bind(user, await hashPassword(env.ADMIN_PASSWORD))
+          .run();
+        isAdmin = true;
+      } else {
+        user = normalizeUsername(body.username);
+        const row = await db.prepare('SELECT password_hash, is_admin, disabled FROM users WHERE username = ?').bind(user).first();
+        if (!row || row.disabled || !(await verifyPassword(body.password, row.password_hash))) return fail();
+        isAdmin = Boolean(row.is_admin);
       }
 
       attempts.delete(ip);
-      const token = await createSessionToken(body.username, env.SESSION_SECRET);
-      const secure = new URL(request.url).protocol === 'https:';
-      return json({ user: body.username }, 200, { 'set-cookie': sessionCookie(token, secure) });
+      const token = await createSessionToken(user, env.SESSION_SECRET);
+      return json({ user, is_admin: isAdmin }, 200, sessionHeaders(token, new URL(request.url).protocol === 'https:'));
     }
 
-    if (path === 'admin/logout' && method === 'POST') {
+    if (path === 'auth/signup' && method === 'POST') {
+      if (!db || !env.SESSION_SECRET) return json({ error: 'not_configured' }, 503);
+      const ip = request.headers.get('cf-connecting-ip') || 'local';
+      if (overLimit(signupAttempts, ip, MAX_ATTEMPTS)) return json({ error: 'too_many_attempts' }, 429);
+
+      const parsed = await readJson(request);
+      if (parsed.error) return parsed.error;
+      const username = validateUsername(parsed.body.username);
+      if (!username.ok) return json({ error: username.error }, 400);
+      const password = validatePassword(parsed.body.password);
+      if (!password.ok) return json({ error: password.error }, 400);
+
+      recordHit(signupAttempts, ip);
+      try {
+        await db.prepare('INSERT INTO users (username, password_hash) VALUES (?, ?)').bind(username.value, await hashPassword(password.value)).run();
+      } catch (error) {
+        if (String(error?.message || '').includes('UNIQUE')) return json({ error: 'username_taken' }, 409);
+        throw error;
+      }
+
+      const token = await createSessionToken(username.value, env.SESSION_SECRET);
+      return json({ user: username.value, is_admin: false }, 201, sessionHeaders(token, new URL(request.url).protocol === 'https:'));
+    }
+
+    if (path === 'auth/logout' && method === 'POST') {
       return json({ ok: true }, 200, { 'set-cookie': clearCookie(new URL(request.url).protocol === 'https:') });
     }
 
-    if (path === 'admin/session' && method === 'GET') {
-      const user = await currentUser(request, env);
-      return user ? json({ user }) : json({ error: 'unauthorized' }, 401);
+    if (path === 'auth/session' && method === 'GET') {
+      if (!db || !env.SESSION_SECRET) return json({ error: 'not_configured' }, 503);
+      const row = await currentSession(request, env);
+      return row ? json({ user: row.username, is_admin: Boolean(row.is_admin) }) : json({ error: 'unauthorized' }, 401);
     }
 
     if (path.startsWith('admin/')) {
-      const denied = await requireUser(request, env);
-      if (denied) return denied;
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return auth.error;
 
       if (path === 'admin/quests' && method === 'GET') {
         const { results } = await db
@@ -208,7 +271,7 @@ export async function onRequest({ request, env, params }) {
 
         await db
           .prepare("INSERT INTO content_versions (kind, slug, data, saved_by) VALUES ('quests', ?, ?, ?)")
-          .bind(slug, current.data, await currentUser(request, env))
+          .bind(slug, current.data, auth.name)
           .run();
         await db.prepare("UPDATE content SET data = ?, updated_at = datetime('now') WHERE kind = 'quests' AND slug = ?").bind(version.data, slug).run();
         return json({ ok: true });
@@ -251,7 +314,7 @@ export async function onRequest({ request, env, params }) {
 
         await db
           .prepare("INSERT INTO content_versions (kind, slug, data, saved_by) VALUES ('quests', ?, ?, ?)")
-          .bind(slug, existing.data, await currentUser(request, env))
+          .bind(slug, existing.data, auth.name)
           .run();
         await db.prepare("UPDATE content SET data = ?, updated_at = datetime('now') WHERE kind = 'quests' AND slug = ?").bind(JSON.stringify(result.data), slug).run();
         return json({ slug });

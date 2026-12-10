@@ -13,9 +13,13 @@ async function api(path, options = {}) {
   });
   const isJson = (response.headers.get('content-type') || '').includes('json');
   const data = isJson ? await response.json() : null;
-  if (response.status === 401 && path !== 'admin/session' && path !== 'admin/login') {
+  if (response.status === 401 && path !== 'auth/session' && path !== 'auth/login') {
     showLogin('Sesi berakhir. Silakan masuk lagi.');
     throw new Error('unauthorized');
+  }
+  if (response.status === 403) {
+    showNoAccess();
+    throw new Error('forbidden');
   }
   if (!response.ok) {
     const error = new Error(data?.error || 'request_failed');
@@ -33,14 +37,27 @@ function notice(message, tone = '') {
 
 async function boot() {
   try {
-    const { user } = await api('admin/session');
-    state.user = user;
-    $('adminUser').textContent = user;
+    const session = await api('auth/session');
+    state.user = session.user;
+    state.isAdmin = Boolean(session.is_admin);
+    $('adminUser').textContent = session.user;
     $('logoutBtn').hidden = false;
+    if (!state.isAdmin) {
+      showNoAccess();
+      return;
+    }
     await refresh();
   } catch {
     showLogin();
   }
+}
+
+function showNoAccess() {
+  $('app').innerHTML = `
+    <section class="login">
+      <h1>Tidak punya akses</h1>
+      <p class="sub">Akun ini bukan admin. Keluar lalu masuk dengan akun admin.</p>
+    </section>`;
 }
 
 function showLogin(message = '') {
@@ -63,7 +80,7 @@ function showLogin(message = '') {
     $('loginError').textContent = '';
     const data = new FormData(event.target);
     try {
-      await api('admin/login', { method: 'POST', body: JSON.stringify({ username: data.get('username'), password: data.get('password') }) });
+      await api('auth/login', { method: 'POST', body: JSON.stringify({ username: data.get('username'), password: data.get('password') }) });
       history.replaceState(null, '', location.pathname);
       await boot();
     } catch (error) {
@@ -320,7 +337,7 @@ $('deleteBtn').addEventListener('click', async () => {
 $('addMonster').addEventListener('click', () => $('monsterRows').appendChild(monsterRow()));
 $('closeEditor').addEventListener('click', () => dialog.close());
 $('logoutBtn').addEventListener('click', async () => {
-  await api('admin/logout', { method: 'POST' });
+  await api('auth/logout', { method: 'POST' });
   showLogin();
 });
 

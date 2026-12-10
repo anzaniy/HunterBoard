@@ -8,12 +8,14 @@ import { createSessionToken } from '../lib/auth.mjs';
 
 const migration = readFileSync(new URL('../migrations/0001_content.sql', import.meta.url), 'utf8');
 const statsMigration = readFileSync(new URL('../migrations/0002_stats.sql', import.meta.url), 'utf8');
+const accountsMigration = readFileSync(new URL('../migrations/0003_accounts_comments.sql', import.meta.url), 'utf8');
 const secret = 'test-secret';
 
 function makeDb() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(migration);
   sqlite.exec(statsMigration);
+  sqlite.exec(accountsMigration);
 
   const prepare = (sql) => {
     const statement = sqlite.prepare(sql);
@@ -30,22 +32,31 @@ function makeDb() {
 
 const env = () => ({ DB: makeDb(), ADMIN_USER: 'admin', ADMIN_PASSWORD: 'admin', SESSION_SECRET: secret });
 
-const call = async (e, method, path, { body, raw, cookie } = {}) => {
-  const request = new Request(`http://localhost/api/${path}`, {
+const call = async (e, method, path, { body, raw, cookie, ip } = {}) => {
+  const url = new URL(`http://localhost/api/${path}`);
+  const route = url.pathname.replace(/^\/api\//, '');
+  const headers = { 'content-type': 'application/json', cookie: cookie || '' };
+  if (ip) headers['cf-connecting-ip'] = ip;
+  const request = new Request(url, {
     method,
-    headers: { 'content-type': 'application/json', cookie: cookie || '' },
+    headers,
     body: raw !== undefined ? raw : body === undefined ? undefined : JSON.stringify(body),
   });
-  const response = await onRequest({ request, env: e, params: { path: path.split('/') } });
+  const response = await onRequest({ request, env: e, params: { path: route.split('/') } });
   const text = await response.text();
   let json = null;
   try { json = JSON.parse(text); } catch { /* non-JSON download */ }
   return { status: response.status, json, text, headers: response.headers };
 };
 
-const login = async (e) => {
-  const response = await call(e, 'POST', 'admin/login', { body: { username: 'admin', password: 'admin' } });
-  return response.headers.get('set-cookie').split(';')[0];
+const login = async (e, username = 'admin', password = 'admin', ip) => {
+  const response = await call(e, 'POST', 'auth/login', { body: { username, password }, ip });
+  return response.headers.get('set-cookie')?.split(';')[0] ?? null;
+};
+
+const signup = async (e, username, password, ip) => {
+  const response = await call(e, 'POST', 'auth/signup', { body: { username, password }, ip });
+  return { status: response.status, json: response.json, cookie: response.headers.get('set-cookie')?.split(';')[0] ?? null };
 };
 
 const quest = (overrides = {}) => ({
@@ -56,13 +67,13 @@ const quest = (overrides = {}) => ({
 
 test('login rejects bad credentials and accepts the .dev.vars pair', async () => {
   const e = env();
-  assert.equal((await call(e, 'POST', 'admin/login', { body: { username: 'admin', password: 'nope' } })).status, 401);
-  const ok = await call(e, 'POST', 'admin/login', { body: { username: 'admin', password: 'admin' } });
+  assert.equal((await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: 'nope' } })).status, 401);
+  const ok = await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: 'admin' } });
   assert.equal(ok.status, 200);
   const cookie = ok.headers.get('set-cookie').split(';')[0];
 
-  assert.equal((await call(e, 'GET', 'admin/session', { cookie })).json.user, 'admin');
-  assert.equal((await call(e, 'GET', 'admin/session')).status, 401);
+  assert.equal((await call(e, 'GET', 'auth/session', { cookie })).json.user, 'admin');
+  assert.equal((await call(e, 'GET', 'auth/session')).status, 401);
   assert.equal((await call(e, 'GET', 'admin/quests')).status, 401);
 });
 
@@ -158,7 +169,7 @@ test('board views are counted and readable without a session', async () => {
 test('login fails closed when a secret is missing', async () => {
   for (const missing of ['ADMIN_USER', 'ADMIN_PASSWORD', 'SESSION_SECRET']) {
     const e = { ...env(), [missing]: undefined };
-    const response = await call(e, 'POST', 'admin/login', { body: { username: 'admin', password: '' } });
+    const response = await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: '' } });
     assert.notEqual(response.status, 200, `${missing} missing must not log in`);
     assert.equal(response.headers.get('set-cookie'), null, `${missing} missing must set no cookie`);
   }
@@ -166,7 +177,7 @@ test('login fails closed when a secret is missing', async () => {
 
 test('failed login sets no cookie; admin routes reject missing, expired and tampered cookies', async () => {
   const e = env();
-  const bad = await call(e, 'POST', 'admin/login', { body: { username: 'admin', password: 'nope' } });
+  const bad = await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: 'nope' } });
   assert.equal(bad.status, 401);
   assert.equal(bad.headers.get('set-cookie'), null);
 
@@ -190,6 +201,46 @@ test('failed login sets no cookie; admin routes reject missing, expired and tamp
   }
 });
 
+test('the env pair bootstraps exactly one admin and is then ignored', async () => {
+  const e = env();
+  assert.equal((await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: 'admin' } })).status, 200);
+  e.ADMIN_PASSWORD = 'changed-in-dashboard';
+  assert.equal((await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: 'changed-in-dashboard' } })).status, 401);
+  assert.equal((await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: 'admin' } })).status, 200);
+});
+
+test('signup creates a non-admin, rejects duplicates and short passwords', async () => {
+  const e = env();
+  const created = await signup(e, '  Hunter_01 ', 'password123', '10.0.0.1');
+  assert.equal(created.status, 201);
+  assert.deepEqual(created.json, { user: 'hunter_01', is_admin: false });
+  assert.equal((await signup(e, 'hunter_01', 'password123', '10.0.0.2')).status, 409);
+  assert.equal((await signup(e, 'shorty', '1234567', '10.0.0.3')).status, 400);
+  assert.equal((await call(e, 'GET', 'auth/session', { cookie: created.cookie })).json.is_admin, false);
+});
+
+test('signup is rate limited per IP', async () => {
+  const e = env();
+  for (let i = 0; i < 5; i += 1) assert.equal((await signup(e, `user${i}`, 'password123', '10.1.1.1')).status, 201);
+  assert.equal((await signup(e, 'user9', 'password123', '10.1.1.1')).status, 429);
+});
+
+test('a valid non-admin session is forbidden on admin routes', async () => {
+  const e = env();
+  const { cookie } = await signup(e, 'reader', 'password123', '10.0.0.4');
+  assert.equal((await call(e, 'GET', 'admin/quests', { cookie })).status, 403);
+  assert.equal((await call(e, 'GET', 'admin/users', { cookie })).status, 403);
+});
+
+test('disabling an account kills its live session on the next request', async () => {
+  const e = env();
+  const { cookie } = await signup(e, 'reader', 'password123', '10.0.0.5');
+  e.DB.exec("UPDATE users SET disabled = 1 WHERE username = 'reader'");
+
+  assert.equal((await call(e, 'GET', 'auth/session', { cookie })).status, 401);
+  assert.equal(await login(e, 'reader', 'password123'), null);
+});
+
 test('malformed and oversized bodies are client errors; unknown slugs are 404', async () => {
   const e = env();
   const cookie = await login(e);
@@ -198,5 +249,5 @@ test('malformed and oversized bodies are client errors; unknown slugs are 404', 
   assert.equal((await call(e, 'POST', 'admin/quests', { raw: JSON.stringify(quest({ note: 'x'.repeat(5000) })), cookie })).status, 413);
   assert.equal((await call(e, 'PUT', 'admin/quests/test-quest', { raw: '{not json', cookie })).status, 400);
   assert.equal((await call(e, 'PUT', 'admin/quests/nope', { body: quest(), cookie })).status, 404);
-  assert.equal((await call(e, 'POST', 'admin/login', { raw: 'null' })).status, 400);
+  assert.equal((await call(e, 'POST', 'auth/login', { raw: 'null' })).status, 400);
 });
