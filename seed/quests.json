@@ -1,0 +1,4442 @@
+[
+  {
+    "slug": "guardian-zoh-shia",
+    "position": 0,
+    "data": {
+      "name": "Guardian Zoh Shia",
+      "type": "ASSIGNMENT",
+      "stars": 3,
+      "hr": 7,
+      "xp": 225,
+      "zenny": 10080,
+      "time": 18,
+      "objective": "Slay the Zoh Shia",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Zoh Shia",
+          "hp": 16200,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Zoh Shia materials",
+      "rewards": [
+        "Zoh Shia materials",
+        "Monster parts from carves and quest rewards"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "frozen-lord-on-the-precipice",
+    "position": 1,
+    "data": {
+      "name": "Frozen Lord on the Precipice",
+      "type": "ASSIGNMENT",
+      "stars": 6,
+      "hr": 30,
+      "xp": 1200,
+      "zenny": 21960,
+      "time": 18,
+      "objective": "Hunt the Jin Dahaad",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Jin Dahaad",
+          "hp": 26640,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Damascus α / Dober α",
+      "rewards": [
+        "Jin Dahaad materials",
+        "Materials for Damascus α / Dober α armor"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "roaring-rey-dau",
+    "position": 2,
+    "data": {
+      "name": "Roaring Rey Dau",
+      "type": "ASSIGNMENT",
+      "stars": 6,
+      "hr": 30,
+      "xp": 1080,
+      "zenny": 21600,
+      "time": 16,
+      "objective": "Hunt the Rey Dau",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Rey Dau",
+          "hp": 18000,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Rey Dau materials",
+      "rewards": [
+        "Rey Dau materials",
+        "Monster parts from carves and quest rewards"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "awaking-from-a-dream",
+    "position": 3,
+    "data": {
+      "name": "Awaking From a Dream",
+      "type": "ASSIGNMENT",
+      "stars": 7,
+      "hr": 40,
+      "xp": 1625,
+      "zenny": 22320,
+      "time": 18,
+      "objective": "Hunt the Arkveld",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Arkveld",
+          "hp": 21320,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Arkveld materials",
+      "rewards": [
+        "Arkveld materials",
+        "Monster parts from carves and quest rewards"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "thundering-flowers",
+    "position": 4,
+    "data": {
+      "name": "Thundering Flowers",
+      "type": "ASSIGNMENT",
+      "stars": 5,
+      "hr": 15,
+      "xp": 1694,
+      "zenny": 18000,
+      "time": 20,
+      "objective": "Hunt the Guardian Fulgur Anjanath and Lala Barina",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Guardian Fulgur Anjanath",
+          "hp": 11250,
+          "variant": null,
+          "note": null
+        },
+        {
+          "name": "Lala Barina",
+          "hp": 9000,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Guardian Fulgur Anjanath / Lala Barina",
+      "rewards": [
+        "Guardian Fulgur Anjanath materials",
+        "Lala Barina materials"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "shrouded-in-black",
+    "position": 5,
+    "data": {
+      "name": "Shrouded in Black",
+      "type": "ASSIGNMENT",
+      "stars": 6,
+      "hr": 35,
+      "xp": 2343,
+      "zenny": 34560,
+      "time": 25,
+      "objective": "Hunt the Gore Magala and Blangonga",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Gore Magala",
+          "hp": 18360,
+          "variant": null,
+          "note": null
+        },
+        {
+          "name": "Blangonga",
+          "hp": 6750,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Gore Magala materials",
+      "rewards": [
+        "Gore Magala materials",
+        "Blangonga materials"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "the-chains-of-life",
+    "position": 6,
+    "data": {
+      "name": "The Chains of Life",
+      "type": "OPTIONAL",
+      "stars": 7,
+      "hr": 40,
+      "xp": 1625,
+      "zenny": 22320,
+      "time": 18,
+      "objective": "Hunt the Arkveld",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Arkveld",
+          "hp": 21320,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Arkveld materials",
+      "rewards": [
+        "Arkveld materials",
+        "Monster parts from carves and quest rewards"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "king-of-the-skies",
+    "position": 7,
+    "data": {
+      "name": "King of the Skies",
+      "type": "OPTIONAL",
+      "stars": 5,
+      "hr": 9,
+      "xp": 935,
+      "zenny": 19080,
+      "time": 15,
+      "objective": "Hunt the Rathalos",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Rathalos",
+          "hp": 13500,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Rathalos materials",
+      "rewards": [
+        "Rathalos materials",
+        "Monster parts from carves and quest rewards"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "armor-like-a-mountain",
+    "position": 8,
+    "data": {
+      "name": "Armor Like a Mountain",
+      "type": "OPTIONAL",
+      "stars": 5,
+      "hr": 9,
+      "xp": 935,
+      "zenny": 19080,
+      "time": 16,
+      "objective": "Hunt the Gravios",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Gravios",
+          "hp": 16500,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Armor spheres",
+      "rewards": [
+        "Gravios materials",
+        "Armor Spheres"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "opposition",
+    "position": 9,
+    "data": {
+      "name": "Opposition",
+      "type": "OPTIONAL",
+      "stars": 5,
+      "hr": 31,
+      "xp": 935,
+      "zenny": 20160,
+      "time": 15,
+      "objective": "Hunt the Xu Wu",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Xu Wu",
+          "hp": 13500,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Xu Wu materials",
+      "rewards": [
+        "Xu Wu materials",
+        "Monster parts from carves and quest rewards"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "when-frost-falls",
+    "position": 10,
+    "data": {
+      "name": "When Frost Falls",
+      "type": "OPTIONAL",
+      "stars": 6,
+      "hr": 40,
+      "xp": 1200,
+      "zenny": 21960,
+      "time": 18,
+      "objective": "Hunt the Jin Dahaad",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Jin Dahaad",
+          "hp": 26640,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Jin Dahaad materials",
+      "rewards": [
+        "Jin Dahaad materials",
+        "Monster parts from carves and quest rewards"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "misty-depths",
+    "position": 11,
+    "data": {
+      "name": "Misty Depths",
+      "type": "OPTIONAL",
+      "stars": 6,
+      "hr": 35,
+      "xp": 1140,
+      "zenny": 20880,
+      "time": 17,
+      "objective": "Hunt the Gore Magala",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Gore Magala",
+          "hp": 18360,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Gore Magala materials",
+      "rewards": [
+        "Gore Magala materials",
+        "Monster parts from carves and quest rewards"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "anguish-and-atrocity",
+    "position": 12,
+    "data": {
+      "name": "Anguish and Atrocity",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 21,
+      "xp": null,
+      "zenny": 18000,
+      "time": 15,
+      "objective": "Hunt the Guardian Doshaguma",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Guardian Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Event scaling"
+        }
+      ],
+      "unique": "Bonus HRP",
+      "rewards": [
+        "Bonus Hunter Rank Points — the main HR farm quest"
+      ],
+      "note": "Reward is HRP instead of a unique item. HRP per clear is not published; measure it in-game.",
+      "source": null
+    }
+  },
+  {
+    "slug": "hungry-for-ore",
+    "position": 13,
+    "data": {
+      "name": "Hungry for Ore?",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": 55440,
+      "time": 20,
+      "objective": "Hunt 2 Tempered Gravios",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Gravios",
+          "hp": null,
+          "variant": "Tempered",
+          "note": "×2"
+        }
+      ],
+      "unique": "Worn Pickaxe → Pickaxe weapons",
+      "rewards": [
+        "Worn Pickaxe",
+        "Materials for Mad Scavenger Pickaxe",
+        "Materials for Mining Pickaxe (Long Sword)"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "every-hunters-dream",
+    "position": 14,
+    "data": {
+      "name": "Every Hunter's Dream",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": 107280,
+      "time": 30,
+      "objective": "Hunt all target monsters (multi-hunt)",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Quematrice",
+          "hp": null,
+          "variant": "Tempered",
+          "note": "×4, community-reported"
+        },
+        {
+          "name": "Mizutsune",
+          "hp": null,
+          "variant": "Tempered",
+          "note": "community-reported"
+        }
+      ],
+      "unique": "Master Craftsman’s Blueprint / pendant",
+      "rewards": [
+        "Shatterseal great sword materials",
+        "Master Craftsman’s Blueprint",
+        "Pendant"
+      ],
+      "note": "Target list is community-reported; the in-game quest card only lists \"all target monsters\".",
+      "source": null
+    }
+  },
+  {
+    "slug": "meat-at-the-heart-of-wyveria",
+    "position": 15,
+    "data": {
+      "name": "Meat at the Heart of Wyveria",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": 36000,
+      "time": 25,
+      "objective": "Hunt all target monsters",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Not recorded",
+          "hp": null,
+          "variant": null,
+          "note": "check in-game quest card"
+        }
+      ],
+      "unique": "Tasty Blades / Well-done Steak Strap",
+      "rewards": [
+        "Materials for Tasty Blades (Dual Blades)",
+        "Well-done Steak Strap"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "a-silent-flash",
+    "position": 16,
+    "data": {
+      "name": "A Silent Flash",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 50,
+      "xp": null,
+      "zenny": 36000,
+      "time": 20,
+      "objective": "Hunt the Arch-tempered Rey Dau",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Rey Dau",
+          "hp": null,
+          "variant": "Arch-tempered",
+          "note": null
+        }
+      ],
+      "unique": "Rey Dau Certificate γ → Rey Dau γ",
+      "rewards": [
+        "Rey Dau Certificate γ",
+        "Materials for the Rey Dau γ armor set"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "these-roots-run-deep",
+    "position": 17,
+    "data": {
+      "name": "These Roots Run Deep",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 50,
+      "xp": null,
+      "zenny": 36000,
+      "time": 20,
+      "objective": "Hunt the Arch-tempered Uth Duna",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Uth Duna",
+          "hp": null,
+          "variant": "Arch-tempered",
+          "note": null
+        }
+      ],
+      "unique": "Uth Duna Certificate γ → Uth Duna γ",
+      "rewards": [
+        "Uth Duna Certificate γ",
+        "Materials for the Uth Duna γ armor set"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "specter-of-their-sins",
+    "position": 18,
+    "data": {
+      "name": "Specter of Their Sins",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": 39600,
+      "time": 25,
+      "objective": "Slay the Gogmazios",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Gogmazios",
+          "hp": null,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Mutated Armaments / Gogmazios gear",
+      "rewards": [
+        "Gogmazios materials",
+        "Materials for Gogmazios α / β armor",
+        "Mutated Armaments"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "planetes-protocol-savage",
+    "position": 19,
+    "data": {
+      "name": "Planetes Protocol (Savage)",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": 39600,
+      "time": 25,
+      "objective": "Slay the Omega Planetes",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Omega Planetes",
+          "hp": null,
+          "variant": null,
+          "note": null
+        }
+      ],
+      "unique": "Omega Data 2.0 → Omega α",
+      "rewards": [
+        "Omega Data 2.0",
+        "Materials for Omega Attire α, Omega’s Rod, Omega’s Sword",
+        "Floating OMG pendant",
+        "Manderville Mambo gesture"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "neon-neopterons",
+    "position": 20,
+    "data": {
+      "name": "Neon Neopterons",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 16,
+      "xp": null,
+      "zenny": 15120,
+      "time": 15,
+      "objective": "Slay 15 Neopterons",
+      "target": null,
+      "monsters": [
+        {
+          "name": "Neopterons (small monsters)",
+          "hp": null,
+          "variant": null,
+          "note": "×15"
+        }
+      ],
+      "unique": "7 Jigglysquirm pendants",
+      "rewards": [
+        "Colorful pendant materials",
+        "7 Jigglysquirm pendants"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "hot-on-their-tails",
+    "position": 21,
+    "data": {
+      "name": "Hot on Their Tails",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Quematrice",
+      "monsters": [
+        {
+          "name": "Quematrice",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/hot-on-their-tails"
+    }
+  },
+  {
+    "slug": "a-stage-of-rose-and-thorn",
+    "position": 22,
+    "data": {
+      "name": "A Stage of Rose and Thorn",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Lala Barina",
+      "monsters": [
+        {
+          "name": "Lala Barina",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/a-stage-of-rose-and-thorn"
+    }
+  },
+  {
+    "slug": "drive-off-the-congalala",
+    "position": 23,
+    "data": {
+      "name": "Drive Off the Congalala!",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Congalala",
+      "monsters": [
+        {
+          "name": "Congalala",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/drive-off-the-congalala"
+    }
+  },
+  {
+    "slug": "balahara-of-the-sandsea",
+    "position": 24,
+    "data": {
+      "name": "Balahara of the Sandsea",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Balahara",
+      "monsters": [
+        {
+          "name": "Balahara",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/balahara-of-the-sandsea"
+    }
+  },
+  {
+    "slug": "a-feast-in-the-deep",
+    "position": 25,
+    "data": {
+      "name": "A Feast in the Deep",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Uth Duna",
+      "monsters": [
+        {
+          "name": "Uth Duna",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/a-feast-in-the-deep"
+    }
+  },
+  {
+    "slug": "a-fuse-ignited",
+    "position": 26,
+    "data": {
+      "name": "A Fuse Ignited",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Rompopolo",
+      "monsters": [
+        {
+          "name": "Rompopolo",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/a-fuse-ignited"
+    }
+  },
+  {
+    "slug": "a-merciless-glare",
+    "position": 27,
+    "data": {
+      "name": "A Merciless Glare",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Rey Dau",
+      "monsters": [
+        {
+          "name": "Rey Dau",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/a-merciless-glare"
+    }
+  },
+  {
+    "slug": "the-quiet-cunning-assassin",
+    "position": 28,
+    "data": {
+      "name": "The Quiet, Cunning Assassin",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Nerscylla",
+      "monsters": [
+        {
+          "name": "Nerscylla",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-quiet-cunning-assassin"
+    }
+  },
+  {
+    "slug": "fight-or-flight",
+    "position": 29,
+    "data": {
+      "name": "Fight or Flight",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Hirabami",
+      "monsters": [
+        {
+          "name": "Hirabami",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/fight-or-flight"
+    }
+  },
+  {
+    "slug": "ajarakan-ablaze",
+    "position": 30,
+    "data": {
+      "name": "Ajarakan Ablaze",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Ajarakan",
+      "monsters": [
+        {
+          "name": "Ajarakan",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/ajarakan-ablaze"
+    }
+  },
+  {
+    "slug": "an-ominous-encounter",
+    "position": 31,
+    "data": {
+      "name": "An Ominous Encounter",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Doshaguma",
+      "monsters": [
+        {
+          "name": "Guardian Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/an-ominous-encounter"
+    }
+  },
+  {
+    "slug": "the-ashen-king",
+    "position": 32,
+    "data": {
+      "name": "The Ashen King",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Rathalos",
+      "monsters": [
+        {
+          "name": "Guardian Rathalos",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-ashen-king"
+    }
+  },
+  {
+    "slug": "repel-the",
+    "position": 33,
+    "data": {
+      "name": "Repel the",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Arkveld",
+      "monsters": [
+        {
+          "name": "Guardian Arkveld",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/repel-the"
+    }
+  },
+  {
+    "slug": "the-rimechain-trial",
+    "position": 34,
+    "data": {
+      "name": "The Rimechain Trial",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Jin Dahaad",
+      "monsters": [
+        {
+          "name": "Jin Dahaad",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-rimechain-trial"
+    }
+  },
+  {
+    "slug": "watcher-of-the-ancient-capital",
+    "position": 35,
+    "data": {
+      "name": "Watcher of the Ancient Capital",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Ebony Odogaron",
+      "monsters": [
+        {
+          "name": "Guardian Ebony Odogaron",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/watcher-of-the-ancient-capital"
+    }
+  },
+  {
+    "slug": "a-hunter-in-the-void",
+    "position": 36,
+    "data": {
+      "name": "A Hunter in the Void",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Xu Wu",
+      "monsters": [
+        {
+          "name": "Xu Wu",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/a-hunter-in-the-void"
+    }
+  },
+  {
+    "slug": "the-pale-dream-of-a-lone-shadow",
+    "position": 37,
+    "data": {
+      "name": "The Pale Dream of a Lone Shadow",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Arkveld",
+      "monsters": [
+        {
+          "name": "Guardian Arkveld",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-pale-dream-of-a-lone-shadow"
+    }
+  },
+  {
+    "slug": "the-black-flame-quietly-manifests",
+    "position": 38,
+    "data": {
+      "name": "The Black Flame Quietly Manifests",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Nu Udra",
+      "monsters": [
+        {
+          "name": "Nu Udra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-black-flame-quietly-manifests"
+    }
+  },
+  {
+    "slug": "pinnacle-of-the-pack",
+    "position": 39,
+    "data": {
+      "name": "Pinnacle of the Pack",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Doshaguma",
+      "monsters": [
+        {
+          "name": "Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/pinnacle-of-the-pack"
+    }
+  },
+  {
+    "slug": "lured-by-abundance",
+    "position": 40,
+    "data": {
+      "name": "Lured by Abundance",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Yian Kut-Ku",
+      "monsters": [
+        {
+          "name": "Yian Kut-Ku",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/lured-by-abundance"
+    }
+  },
+  {
+    "slug": "tide-overtaking-timber",
+    "position": 41,
+    "data": {
+      "name": "Tide Overtaking Timber",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Uth Duna",
+      "monsters": [
+        {
+          "name": "Uth Duna",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/tide-overtaking-timber"
+    }
+  },
+  {
+    "slug": "scorching-the-earth-once-more",
+    "position": 42,
+    "data": {
+      "name": "Scorching the Earth Once More",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Nu Udra",
+      "monsters": [
+        {
+          "name": "Nu Udra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/scorching-the-earth-once-more"
+    }
+  },
+  {
+    "slug": "investigating-the-frenzied-shadow",
+    "position": 43,
+    "data": {
+      "name": "Investigating the Frenzied Shadow",
+      "type": "ASSIGNMENT",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Nerscylla",
+      "monsters": [
+        {
+          "name": "Nerscylla",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/investigating-the-frenzied-shadow"
+    }
+  },
+  {
+    "slug": "beware-the-chatacabra",
+    "position": 44,
+    "data": {
+      "name": "Beware the Chatacabra",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Chatacabra",
+      "monsters": [
+        {
+          "name": "Chatacabra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/beware-the-chatacabra"
+    }
+  },
+  {
+    "slug": "buggin-in-the-desert",
+    "position": 45,
+    "data": {
+      "name": "Buggin' in the Desert",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/buggin-in-the-desert"
+    }
+  },
+  {
+    "slug": "fire-starter",
+    "position": 46,
+    "data": {
+      "name": "Fire Starter",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Quematrice",
+      "monsters": [
+        {
+          "name": "Quematrice",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/fire-starter"
+    }
+  },
+  {
+    "slug": "the-desert-is-demanding",
+    "position": 47,
+    "data": {
+      "name": "The Desert is Demanding",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-desert-is-demanding"
+    }
+  },
+  {
+    "slug": "every-rose",
+    "position": 48,
+    "data": {
+      "name": "Every Rose...",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Lala Barina",
+      "monsters": [
+        {
+          "name": "Lala Barina",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/every-rose"
+    }
+  },
+  {
+    "slug": "tussle-in-pink",
+    "position": 49,
+    "data": {
+      "name": "Tussle in Pink",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Congalala",
+      "monsters": [
+        {
+          "name": "Congalala",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/tussle-in-pink"
+    }
+  },
+  {
+    "slug": "a-sharp-sort",
+    "position": 50,
+    "data": {
+      "name": "A Sharp Sort",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/a-sharp-sort"
+    }
+  },
+  {
+    "slug": "buggin-in-the-scarlet-forest",
+    "position": 51,
+    "data": {
+      "name": "Buggin' in the Scarlet Forest",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/buggin-in-the-scarlet-forest"
+    }
+  },
+  {
+    "slug": "sand-sea-surges",
+    "position": 52,
+    "data": {
+      "name": "Sand Sea Surges",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Balahara",
+      "monsters": [
+        {
+          "name": "Balahara",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/sand-sea-surges"
+    }
+  },
+  {
+    "slug": "forest-outlaw",
+    "position": 53,
+    "data": {
+      "name": "Forest Outlaw",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Doshaguma",
+      "monsters": [
+        {
+          "name": "Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/forest-outlaw"
+    }
+  },
+  {
+    "slug": "veiled-by-the-tide",
+    "position": 54,
+    "data": {
+      "name": "Veiled by the Tide",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Uth Duna",
+      "monsters": [
+        {
+          "name": "Uth Duna",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/veiled-by-the-tide"
+    }
+  },
+  {
+    "slug": "oilwell-basin-blast",
+    "position": 55,
+    "data": {
+      "name": "Oilwell Basin Blast",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Rompopolo",
+      "monsters": [
+        {
+          "name": "Rompopolo",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/oilwell-basin-blast"
+    }
+  },
+  {
+    "slug": "march-of-the-kranodath",
+    "position": 56,
+    "data": {
+      "name": "March of the Kranodath",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/march-of-the-kranodath"
+    }
+  },
+  {
+    "slug": "sultan-of-the-sand",
+    "position": 57,
+    "data": {
+      "name": "Sultan of the Sand",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Rey Dau",
+      "monsters": [
+        {
+          "name": "Rey Dau",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/sultan-of-the-sand"
+    }
+  },
+  {
+    "slug": "dance-of-shadows",
+    "position": 58,
+    "data": {
+      "name": "Dance of Shadows",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Nerscylla",
+      "monsters": [
+        {
+          "name": "Nerscylla",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/dance-of-shadows"
+    }
+  },
+  {
+    "slug": "fleet-flight",
+    "position": 59,
+    "data": {
+      "name": "Fleet Flight",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Hirabami",
+      "monsters": [
+        {
+          "name": "Hirabami",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/fleet-flight"
+    }
+  },
+  {
+    "slug": "buggin-in-the-cliffs",
+    "position": 60,
+    "data": {
+      "name": "Buggin' in the Cliffs",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/buggin-in-the-cliffs"
+    }
+  },
+  {
+    "slug": "scorching-simian",
+    "position": 61,
+    "data": {
+      "name": "Scorching Simian",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Ajarakan",
+      "monsters": [
+        {
+          "name": "Ajarakan",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/scorching-simian"
+    }
+  },
+  {
+    "slug": "creeping-flames",
+    "position": 62,
+    "data": {
+      "name": "Creeping Flames",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Nu Udra",
+      "monsters": [
+        {
+          "name": "Nu Udra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/creeping-flames"
+    }
+  },
+  {
+    "slug": "pallid-beasts-lament",
+    "position": 63,
+    "data": {
+      "name": "Pallid Beast's Lament",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Doshaguma",
+      "monsters": [
+        {
+          "name": "Guardian Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/pallid-beasts-lament"
+    }
+  },
+  {
+    "slug": "his-eternal-reign",
+    "position": 64,
+    "data": {
+      "name": "His Eternal Reign",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Rathalos",
+      "monsters": [
+        {
+          "name": "Guardian Rathalos",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/his-eternal-reign"
+    }
+  },
+  {
+    "slug": "spread-those-wings",
+    "position": 65,
+    "data": {
+      "name": "Spread Those Wings",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/spread-those-wings"
+    }
+  },
+  {
+    "slug": "red-eyes-in-the-night",
+    "position": 66,
+    "data": {
+      "name": "Red Eyes in the Night",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Ebony Odogaron",
+      "monsters": [
+        {
+          "name": "Guardian Ebony Odogaron",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/red-eyes-in-the-night"
+    }
+  },
+  {
+    "slug": "consumer-of-void",
+    "position": 67,
+    "data": {
+      "name": "Consumer of Void",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Xu Wu",
+      "monsters": [
+        {
+          "name": "Xu Wu",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/consumer-of-void"
+    }
+  },
+  {
+    "slug": "a-futile-fight",
+    "position": 68,
+    "data": {
+      "name": "A Futile Fight",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Chatacabra",
+      "monsters": [
+        {
+          "name": "Chatacabra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/a-futile-fight"
+    }
+  },
+  {
+    "slug": "the-pursued-and-the-pursuer",
+    "position": 69,
+    "data": {
+      "name": "The Pursued and the Pursuer",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Quematrice",
+      "monsters": [
+        {
+          "name": "Quematrice",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-pursued-and-the-pursuer"
+    }
+  },
+  {
+    "slug": "flower-of-eternal-rest",
+    "position": 70,
+    "data": {
+      "name": "Flower of Eternal Rest",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Lala Barina",
+      "monsters": [
+        {
+          "name": "Lala Barina",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/flower-of-eternal-rest"
+    }
+  },
+  {
+    "slug": "flippant-flatulence",
+    "position": 71,
+    "data": {
+      "name": "Flippant Flatulence",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Congalala",
+      "monsters": [
+        {
+          "name": "Congalala",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/flippant-flatulence"
+    }
+  },
+  {
+    "slug": "the-desert-knows-not-the-sea",
+    "position": 72,
+    "data": {
+      "name": "The Desert Knows Not the Sea",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Balahara",
+      "monsters": [
+        {
+          "name": "Balahara",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-desert-knows-not-the-sea"
+    }
+  },
+  {
+    "slug": "profusion-of-poison",
+    "position": 73,
+    "data": {
+      "name": "Profusion of Poison",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Rompopolo",
+      "monsters": [
+        {
+          "name": "Rompopolo",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/profusion-of-poison"
+    }
+  },
+  {
+    "slug": "the-nerscyllas-hunting-grounds",
+    "position": 74,
+    "data": {
+      "name": "The Nerscylla's Hunting Grounds",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Nerscylla",
+      "monsters": [
+        {
+          "name": "Nerscylla",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-nerscyllas-hunting-grounds"
+    }
+  },
+  {
+    "slug": "fleeting-victory",
+    "position": 75,
+    "data": {
+      "name": "Fleeting Victory",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Hirabami",
+      "monsters": [
+        {
+          "name": "Hirabami",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/fleeting-victory"
+    }
+  },
+  {
+    "slug": "all-hail-the-queen",
+    "position": 76,
+    "data": {
+      "name": "All Hail the Queen",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Rathian",
+      "monsters": [
+        {
+          "name": "Rathian",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/all-hail-the-queen"
+    }
+  },
+  {
+    "slug": "mysterious-poison",
+    "position": 77,
+    "data": {
+      "name": "Mysterious Poison",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Gypceros",
+      "monsters": [
+        {
+          "name": "Gypceros",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/mysterious-poison"
+    }
+  },
+  {
+    "slug": "time-to-exorcise",
+    "position": 78,
+    "data": {
+      "name": "Time to Exorcise",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/time-to-exorcise"
+    }
+  },
+  {
+    "slug": "a-vow-to-remain",
+    "position": 79,
+    "data": {
+      "name": "A Vow to Remain",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/a-vow-to-remain"
+    }
+  },
+  {
+    "slug": "a-sharp-squad",
+    "position": 80,
+    "data": {
+      "name": "A Sharp Squad",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/a-sharp-squad"
+    }
+  },
+  {
+    "slug": "vespoid-capriccio",
+    "position": 81,
+    "data": {
+      "name": "Vespoid Capriccio",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/vespoid-capriccio"
+    }
+  },
+  {
+    "slug": "doshaguma-hunt",
+    "position": 82,
+    "data": {
+      "name": "Doshaguma Hunt",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Doshaguma",
+      "monsters": [
+        {
+          "name": "Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/doshaguma-hunt"
+    }
+  },
+  {
+    "slug": "annihilating-anguish",
+    "position": 83,
+    "data": {
+      "name": "Annihilating Anguish",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Ajarakan",
+      "monsters": [
+        {
+          "name": "Ajarakan",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/annihilating-anguish"
+    }
+  },
+  {
+    "slug": "battle-with-the-white-doshaguma",
+    "position": 84,
+    "data": {
+      "name": "Battle with the White Doshaguma!",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Doshaguma",
+      "monsters": [
+        {
+          "name": "Guardian Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/battle-with-the-white-doshaguma"
+    }
+  },
+  {
+    "slug": "the-kings-triumphant-return",
+    "position": 85,
+    "data": {
+      "name": "The King's Triumphant Return",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Rathalos",
+      "monsters": [
+        {
+          "name": "Guardian Rathalos",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/the-kings-triumphant-return"
+    }
+  },
+  {
+    "slug": "white-wails",
+    "position": 86,
+    "data": {
+      "name": "White Wails",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Ebony Odogaron",
+      "monsters": [
+        {
+          "name": "Guardian Ebony Odogaron",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/white-wails"
+    }
+  },
+  {
+    "slug": "guardian-fulgur-anjanath-hunt",
+    "position": 87,
+    "data": {
+      "name": "Guardian Fulgur Anjanath Hunt",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Guardian Fulgur Anjanath",
+      "monsters": [
+        {
+          "name": "Guardian Fulgur Anjanath",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/guardian-fulgur-anjanath-hunt"
+    }
+  },
+  {
+    "slug": "blangonga-excursion",
+    "position": 88,
+    "data": {
+      "name": "Blangonga Excursion",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Blangonga",
+      "monsters": [
+        {
+          "name": "Blangonga",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/blangonga-excursion"
+    }
+  },
+  {
+    "slug": "talk-about-hard-headed",
+    "position": 89,
+    "data": {
+      "name": "Talk About Hard Headed!",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/talk-about-hard-headed"
+    }
+  },
+  {
+    "slug": "dream-eaters",
+    "position": 90,
+    "data": {
+      "name": "Dream Eaters",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/dream-eaters"
+    }
+  },
+  {
+    "slug": "one-thick-veil",
+    "position": 91,
+    "data": {
+      "name": "One Thick Veil!",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Uth Duna",
+      "monsters": [
+        {
+          "name": "Uth Duna",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/one-thick-veil"
+    }
+  },
+  {
+    "slug": "when-the-dust-settles",
+    "position": 92,
+    "data": {
+      "name": "When the Dust Settles...",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Rey Dau",
+      "monsters": [
+        {
+          "name": "Rey Dau",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/when-the-dust-settles"
+    }
+  },
+  {
+    "slug": "sinister-sneer",
+    "position": 93,
+    "data": {
+      "name": "Sinister Sneer",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Nu Udra",
+      "monsters": [
+        {
+          "name": "Nu Udra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/sinister-sneer"
+    }
+  },
+  {
+    "slug": "small-white-feathers",
+    "position": 94,
+    "data": {
+      "name": "Small White Feathers",
+      "type": "OPTIONAL",
+      "stars": 0,
+      "hr": 0,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt target monster(s)",
+      "target": "Target not recorded",
+      "monsters": [],
+      "unique": "Standard quest rewards not recorded",
+      "rewards": [
+        "Standard quest rewards not recorded"
+      ],
+      "note": null,
+      "source": "https://mhwilds.kiranico.com/data/quests/small-white-feathers"
+    }
+  },
+  {
+    "slug": "careening-out-of-control",
+    "position": 95,
+    "data": {
+      "name": "Careening Out of Control",
+      "type": "EVENT",
+      "stars": 1,
+      "hr": 2,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Balahara",
+      "target": "Balahara",
+      "monsters": [
+        {
+          "name": "Balahara",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Armor Spheres / Armor Sphere+",
+      "rewards": [
+        "Armor Spheres / Armor Sphere+"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "chemicus-nocturnus",
+    "position": 96,
+    "data": {
+      "name": "Chemicus Nocturnus",
+      "type": "EVENT",
+      "stars": 2,
+      "hr": 3,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Rompopolo",
+      "target": "Rompopolo",
+      "monsters": [
+        {
+          "name": "Rompopolo",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Firestone, gathering materials",
+      "rewards": [
+        "Firestone, gathering materials"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "when-do-quematrice-sing",
+    "position": 97,
+    "data": {
+      "name": "When Do Quematrice Sing?",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 9,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Quematrice",
+      "target": "Quematrice",
+      "monsters": [
+        {
+          "name": "Quematrice",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Amstrigian α headgear",
+      "rewards": [
+        "Amstrigian α headgear"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "kut-ku-gone-cuckoo",
+    "position": 98,
+    "data": {
+      "name": "Kut-Ku Gone Cuckoo",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 9,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Yian Kut-Ku",
+      "target": "Yian Kut-Ku",
+      "monsters": [
+        {
+          "name": "Yian Kut-Ku",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Mimiphyta α headgear",
+      "rewards": [
+        "Mimiphyta α headgear"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "like-a-fire-hidden-by-sand",
+    "position": 99,
+    "data": {
+      "name": "Like a Fire Hidden by Sand",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 9,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Rathian",
+      "target": "Rathian",
+      "monsters": [
+        {
+          "name": "Rathian",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Expedition Headgear α",
+      "rewards": [
+        "Expedition Headgear α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "daughters-of-carabosse",
+    "position": 100,
+    "data": {
+      "name": "Daughters of Carabosse",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 16,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Lala Barina ×2",
+      "target": "Lala Barina ×2",
+      "monsters": [
+        {
+          "name": "Lala Barina ×2",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Blossom α / Felyne Butterfly α",
+      "rewards": [
+        "Blossom α / Felyne Butterfly α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "pick-your-poison",
+    "position": 101,
+    "data": {
+      "name": "Pick Your Poison",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 9,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Gypceros + Rompopolo",
+      "target": "Gypceros + Rompopolo",
+      "monsters": [
+        {
+          "name": "Gypceros + Rompopolo",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Diver α / Felyne Aloha α",
+      "rewards": [
+        "Diver α / Felyne Aloha α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "three-tails-better-than-none",
+    "position": 102,
+    "data": {
+      "name": "Three Tails Better Than None",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 16,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Quematrice ×3",
+      "target": "Quematrice ×3",
+      "monsters": [
+        {
+          "name": "Quematrice ×3",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Faux Felyne α headgear",
+      "rewards": [
+        "Faux Felyne α headgear"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "hirabami-harvest",
+    "position": 103,
+    "data": {
+      "name": "Hirabami Harvest",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 9,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Hirabami ×3",
+      "target": "Hirabami ×3",
+      "monsters": [
+        {
+          "name": "Hirabami ×3",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Harvest α / Felyne Ghost α",
+      "rewards": [
+        "Harvest α / Felyne Ghost α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "sand-scarred-soul",
+    "position": 104,
+    "data": {
+      "name": "Sand-Scarred Soul",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 9,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Doshaguma",
+      "target": "Doshaguma",
+      "monsters": [
+        {
+          "name": "Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Glowing Orb - Armor / decorations",
+      "rewards": [
+        "Glowing Orb - Armor / decorations"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "a-vile-visage",
+    "position": 105,
+    "data": {
+      "name": "A Vile Visage",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 9,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Alpha Doshaguma",
+      "target": "Alpha Doshaguma",
+      "monsters": [
+        {
+          "name": "Alpha Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Doshagumask α",
+      "rewards": [
+        "Doshagumask α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "running-wild",
+    "position": 106,
+    "data": {
+      "name": "Running Wild",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 21,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Guardian Fulgur Anjanath",
+      "target": "Guardian Fulgur Anjanath",
+      "monsters": [
+        {
+          "name": "Guardian Fulgur Anjanath",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Sealed Dragon Cloth α",
+      "rewards": [
+        "Sealed Dragon Cloth α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "tongue-tied",
+    "position": 107,
+    "data": {
+      "name": "Tongue-Tied",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 21,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Chatacabra",
+      "target": "Tempered Chatacabra",
+      "monsters": [
+        {
+          "name": "Tempered Chatacabra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Hard / Advanced Armor Spheres",
+      "rewards": [
+        "Hard / Advanced Armor Spheres"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "ballet-in-the-rain",
+    "position": 108,
+    "data": {
+      "name": "Ballet in the Rain",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 21,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Lala Barina",
+      "target": "Tempered Lala Barina",
+      "monsters": [
+        {
+          "name": "Tempered Lala Barina",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Glowing Orb - Sword / decorations",
+      "rewards": [
+        "Glowing Orb - Sword / decorations"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "kut-ku-the-forest-conqueror",
+    "position": 109,
+    "data": {
+      "name": "Kut-Ku the Forest Conqueror",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 21,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Yian Kut-Ku",
+      "target": "Tempered Yian Kut-Ku",
+      "monsters": [
+        {
+          "name": "Tempered Yian Kut-Ku",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Wudwud Guise α Palico set",
+      "rewards": [
+        "Wudwud Guise α Palico set"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "putting-up-a-stink",
+    "position": 110,
+    "data": {
+      "name": "Putting Up a Stink",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 21,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Multiple targets",
+      "target": "Multiple targets",
+      "monsters": [
+        {
+          "name": "Multiple targets",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Cornpopper weapons / Alma outfit",
+      "rewards": [
+        "Cornpopper weapons / Alma outfit"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "congalala-courting-carols",
+    "position": 111,
+    "data": {
+      "name": "Congalala Courting Carols",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 21,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Multiple targets",
+      "target": "Multiple targets",
+      "monsters": [
+        {
+          "name": "Multiple targets",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Felyne Hymstrigian α",
+      "rewards": [
+        "Felyne Hymstrigian α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "an-inferno-laid-bare",
+    "position": 112,
+    "data": {
+      "name": "An Inferno Laid Bare",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 31,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Nu Udra",
+      "target": "Nu Udra",
+      "monsters": [
+        {
+          "name": "Nu Udra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Pinion Necklace α / Felyne Bell Collar α",
+      "rewards": [
+        "Pinion Necklace α / Felyne Bell Collar α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "king-of-a-faraway-sky",
+    "position": 113,
+    "data": {
+      "name": "King of a Faraway Sky",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 31,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Guardian Rathalos",
+      "target": "Tempered Guardian Rathalos",
+      "monsters": [
+        {
+          "name": "Tempered Guardian Rathalos",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Artian weapon materials",
+      "rewards": [
+        "Artian weapon materials"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "that-wont-work-on-me",
+    "position": 114,
+    "data": {
+      "name": "That Won't Work on Me!",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 31,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Xu Wu",
+      "target": "Tempered Xu Wu",
+      "monsters": [
+        {
+          "name": "Tempered Xu Wu",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Sealed Eyepatch α / glasses",
+      "rewards": [
+        "Sealed Eyepatch α / glasses"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "wreaking-havoc-in-wyveria",
+    "position": 115,
+    "data": {
+      "name": "Wreaking Havoc in Wyveria",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 31,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Guardian Fulgur Anjanath",
+      "target": "Tempered Guardian Fulgur Anjanath",
+      "monsters": [
+        {
+          "name": "Tempered Guardian Fulgur Anjanath",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Hard Armor Spheres",
+      "rewards": [
+        "Hard Armor Spheres"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "shining-blades-against-the-dull-wasteland",
+    "position": 116,
+    "data": {
+      "name": "Shining Blades Against the Dull Wasteland",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 31,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Seregios",
+      "target": "Tempered Seregios",
+      "monsters": [
+        {
+          "name": "Tempered Seregios",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Weapon decorations",
+      "rewards": [
+        "Weapon decorations"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "no-more-mister-ice-guy",
+    "position": 117,
+    "data": {
+      "name": "No More Mister Ice Guy",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 31,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Blangonga",
+      "target": "Tempered Blangonga",
+      "monsters": [
+        {
+          "name": "Tempered Blangonga",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Defense decorations",
+      "rewards": [
+        "Defense decorations"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "eldrich-enigma",
+    "position": 118,
+    "data": {
+      "name": "Eldrich Enigma",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 31,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Xu Wu",
+      "target": "Tempered Xu Wu",
+      "monsters": [
+        {
+          "name": "Tempered Xu Wu",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Bonus HRP",
+      "rewards": [
+        "Bonus HRP"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "the-claws-are-out",
+    "position": 119,
+    "data": {
+      "name": "The Claws Are Out",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 31,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Guardian Ebony Odogaron",
+      "target": "Tempered Guardian Ebony Odogaron",
+      "monsters": [
+        {
+          "name": "Tempered Guardian Ebony Odogaron",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Toe Bean Mittens α",
+      "rewards": [
+        "Toe Bean Mittens α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "endless-sky-endless-sea",
+    "position": 120,
+    "data": {
+      "name": "Endless Sky, Endless Sea",
+      "type": "EVENT",
+      "stars": 7,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt All target monsters",
+      "target": "All target monsters",
+      "monsters": [
+        {
+          "name": "All target monsters",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Heavy Armor Spheres",
+      "rewards": [
+        "Heavy Armor Spheres"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "frenzy-or-be-frenzied-upon",
+    "position": 121,
+    "data": {
+      "name": "Frenzy or Be Frenzied Upon",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt All target monsters",
+      "target": "All target monsters",
+      "monsters": [
+        {
+          "name": "All target monsters",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Skull Mask α",
+      "rewards": [
+        "Skull Mask α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "that-wont-faze-me",
+    "position": 122,
+    "data": {
+      "name": "That Won't Faze Me!",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Gypceros",
+      "target": "Tempered Gypceros",
+      "monsters": [
+        {
+          "name": "Tempered Gypceros",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Gelidron α / glasses",
+      "rewards": [
+        "Gelidron α / glasses"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "masterless-claws",
+    "position": 123,
+    "data": {
+      "name": "Masterless Claws",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Guardian Ebony Odogaron",
+      "target": "Tempered Guardian Ebony Odogaron",
+      "monsters": [
+        {
+          "name": "Tempered Guardian Ebony Odogaron",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Ancient Weapon Fragments",
+      "rewards": [
+        "Ancient Weapon Fragments"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "the-snow-has-teeth",
+    "position": 124,
+    "data": {
+      "name": "The Snow Has Teeth",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Blangonga ×3",
+      "target": "Tempered Blangonga ×3",
+      "monsters": [
+        {
+          "name": "Tempered Blangonga ×3",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Orion α / Felyne Snowcat α",
+      "rewards": [
+        "Orion α / Felyne Snowcat α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "playing-the-long-game",
+    "position": 125,
+    "data": {
+      "name": "Playing the Long Game",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt All target monsters",
+      "target": "All target monsters",
+      "monsters": [
+        {
+          "name": "All target monsters",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Eager Wudwud α",
+      "rewards": [
+        "Eager Wudwud α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "lalas-and-toads-and-bears-oh-my",
+    "position": 126,
+    "data": {
+      "name": "Lalas and Toads and Bears, Oh My!",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt All target monsters",
+      "target": "All target monsters",
+      "monsters": [
+        {
+          "name": "All target monsters",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Catspaw / Thief α Palico gear",
+      "rewards": [
+        "Catspaw / Thief α Palico gear"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "its-darker-than-you-think",
+    "position": 127,
+    "data": {
+      "name": "It's Darker than You Think",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt All target monsters",
+      "target": "All target monsters",
+      "monsters": [
+        {
+          "name": "All target monsters",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Analytic E.Y.E. α / glasses",
+      "rewards": [
+        "Analytic E.Y.E. α / glasses"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "razzle-dazzle-frazzle",
+    "position": 128,
+    "data": {
+      "name": "Razzle Dazzle Frazzle",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt All target monsters",
+      "target": "All target monsters",
+      "monsters": [
+        {
+          "name": "All target monsters",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Gala Suit α / Felyne Star α",
+      "rewards": [
+        "Gala Suit α / Felyne Star α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "a-flash-of-brilliance",
+    "position": 129,
+    "data": {
+      "name": "A Flash of Brilliance",
+      "type": "EVENT",
+      "stars": 8,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt All target monsters",
+      "target": "All target monsters",
+      "monsters": [
+        {
+          "name": "All target monsters",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Azure Star Blade / Azure Age α",
+      "rewards": [
+        "Azure Star Blade / Azure Age α"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "be-cursed-ye-shadowy-flame",
+    "position": 130,
+    "data": {
+      "name": "Be Cursed, Ye Shadowy Flame",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Arch-tempered Nu Udra",
+      "target": "Arch-tempered Nu Udra",
+      "monsters": [
+        {
+          "name": "Arch-tempered Nu Udra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Nu Udra γ",
+      "rewards": [
+        "Nu Udra γ"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "ultimate-berserker",
+    "position": 131,
+    "data": {
+      "name": "Ultimate Berserker",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Guardian Fulgur Anjanath",
+      "target": "Tempered Guardian Fulgur Anjanath",
+      "monsters": [
+        {
+          "name": "Tempered Guardian Fulgur Anjanath",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Glowing Stone appraisal item",
+      "rewards": [
+        "Glowing Stone appraisal item"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "the-white-wonder",
+    "position": 132,
+    "data": {
+      "name": "The White Wonder",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Blangonga",
+      "target": "Tempered Blangonga",
+      "monsters": [
+        {
+          "name": "Tempered Blangonga",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Glowing Stone appraisal item",
+      "rewards": [
+        "Glowing Stone appraisal item"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "the-monkey-king",
+    "position": 133,
+    "data": {
+      "name": "The Monkey King",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Ajarakan",
+      "target": "Tempered Ajarakan",
+      "monsters": [
+        {
+          "name": "Tempered Ajarakan",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Glowing Stone appraisal item",
+      "rewards": [
+        "Glowing Stone appraisal item"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "heart-of-judecca",
+    "position": 134,
+    "data": {
+      "name": "Heart of Judecca",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Arch-tempered Jin Dahaad",
+      "target": "Arch-tempered Jin Dahaad",
+      "monsters": [
+        {
+          "name": "Arch-tempered Jin Dahaad",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Jin Dahaad γ",
+      "rewards": [
+        "Jin Dahaad γ"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "there-goes-the-neighborhood",
+    "position": 135,
+    "data": {
+      "name": "There Goes the Neighborhood",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Yian Kut-Ku",
+      "target": "Tempered Yian Kut-Ku",
+      "monsters": [
+        {
+          "name": "Tempered Yian Kut-Ku",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Glowing Stone appraisal item",
+      "rewards": [
+        "Glowing Stone appraisal item"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "sovereign-brute",
+    "position": 136,
+    "data": {
+      "name": "Sovereign Brute",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Doshaguma",
+      "target": "Tempered Doshaguma",
+      "monsters": [
+        {
+          "name": "Tempered Doshaguma",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Glowing Stone appraisal item",
+      "rewards": [
+        "Glowing Stone appraisal item"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "freedom-from-solitude",
+    "position": 137,
+    "data": {
+      "name": "Freedom from Solitude",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Arch-tempered Arkveld",
+      "target": "Arch-tempered Arkveld",
+      "monsters": [
+        {
+          "name": "Arch-tempered Arkveld",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Arkveld γ / Battle-tempered Emblem",
+      "rewards": [
+        "Arkveld γ / Battle-tempered Emblem"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "summons-from-the-land-beyond",
+    "position": 138,
+    "data": {
+      "name": "Summons from the Land Beyond",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Arch-tempered Uth Duna",
+      "target": "Arch-tempered Uth Duna",
+      "monsters": [
+        {
+          "name": "Arch-tempered Uth Duna",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Uth Duna γ / Battle-tempered Emblem",
+      "rewards": [
+        "Uth Duna γ / Battle-tempered Emblem"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "ruler-of-the-desert-kingdom",
+    "position": 139,
+    "data": {
+      "name": "Ruler of the Desert Kingdom",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Arch-tempered Rey Dau",
+      "target": "Arch-tempered Rey Dau",
+      "monsters": [
+        {
+          "name": "Arch-tempered Rey Dau",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Rey Dau γ / Battle-tempered Emblem",
+      "rewards": [
+        "Rey Dau γ / Battle-tempered Emblem"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "scion-of-the-dark-cradle",
+    "position": 140,
+    "data": {
+      "name": "Scion of the Dark Cradle",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Arch-tempered Nu Udra",
+      "target": "Arch-tempered Nu Udra",
+      "monsters": [
+        {
+          "name": "Arch-tempered Nu Udra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Nu Udra γ / Battle-tempered Emblem",
+      "rewards": [
+        "Nu Udra γ / Battle-tempered Emblem"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "frozen-knells-of-the-east",
+    "position": 141,
+    "data": {
+      "name": "Frozen Knells of the East",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Arch-tempered Jin Dahaad",
+      "target": "Arch-tempered Jin Dahaad",
+      "monsters": [
+        {
+          "name": "Arch-tempered Jin Dahaad",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Jin Dahaad γ / Battle-tempered Emblem",
+      "rewards": [
+        "Jin Dahaad γ / Battle-tempered Emblem"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "hope-of-the-ancients",
+    "position": 142,
+    "data": {
+      "name": "Hope of the Ancients",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Zoh Shia",
+      "target": "Zoh Shia",
+      "monsters": [
+        {
+          "name": "Zoh Shia",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Battle-tempered Emblem / Timeworn Charm",
+      "rewards": [
+        "Battle-tempered Emblem / Timeworn Charm"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "special-assignment-slay-gogmazios",
+    "position": 143,
+    "data": {
+      "name": "Special Assignment: Slay Gogmazios",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Gogmazios",
+      "target": "Gogmazios",
+      "monsters": [
+        {
+          "name": "Gogmazios",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Gogmazios materials",
+      "rewards": [
+        "Gogmazios materials"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "just-what-the-doctor-ordered",
+    "position": 144,
+    "data": {
+      "name": "Just What the Doctor Ordered",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Tempered Rompopolo",
+      "target": "Tempered Rompopolo",
+      "monsters": [
+        {
+          "name": "Tempered Rompopolo",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Rompomask α / 6 pendants",
+      "rewards": [
+        "Rompomask α / 6 pendants"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "the-proud-child-of-the-wilds",
+    "position": 145,
+    "data": {
+      "name": "The Proud Child of the Wilds",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Arch-tempered Arkveld",
+      "target": "Arch-tempered Arkveld",
+      "monsters": [
+        {
+          "name": "Arch-tempered Arkveld",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Exclusive challenge pendant",
+      "rewards": [
+        "Exclusive challenge pendant"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "unchained-arkveld",
+    "position": 146,
+    "data": {
+      "name": "Unchained Arkveld",
+      "type": "EVENT",
+      "stars": 10,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Arch-tempered Arkveld",
+      "target": "Arch-tempered Arkveld",
+      "monsters": [
+        {
+          "name": "Arch-tempered Arkveld",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Championship challenge reward",
+      "rewards": [
+        "Championship challenge reward"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "dreams-may-soar",
+    "position": 147,
+    "data": {
+      "name": "Dreams May Soar",
+      "type": "EVENT",
+      "stars": 9,
+      "hr": 100,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt All target monsters",
+      "target": "All target monsters",
+      "monsters": [
+        {
+          "name": "All target monsters",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Championship challenge reward",
+      "rewards": [
+        "Championship challenge reward"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "eightfold-execration",
+    "position": 148,
+    "data": {
+      "name": "Eightfold Execration",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Nu Udra",
+      "target": "Nu Udra",
+      "monsters": [
+        {
+          "name": "Nu Udra",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Championship challenge reward",
+      "rewards": [
+        "Championship challenge reward"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "twilights-gate",
+    "position": 149,
+    "data": {
+      "name": "Twilight's Gate",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Gore Magala",
+      "target": "Gore Magala",
+      "monsters": [
+        {
+          "name": "Gore Magala",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Championship challenge reward",
+      "rewards": [
+        "Championship challenge reward"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "chill-or-be-chilled",
+    "position": 150,
+    "data": {
+      "name": "Chill or Be Chilled",
+      "type": "EVENT",
+      "stars": 6,
+      "hr": 41,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Jin Dahaad",
+      "target": "Jin Dahaad",
+      "monsters": [
+        {
+          "name": "Jin Dahaad",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Championship challenge reward",
+      "rewards": [
+        "Championship challenge reward"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "mark-of-a-true-king",
+    "position": 151,
+    "data": {
+      "name": "Mark of a True King",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 16,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Rathalos",
+      "target": "Rathalos",
+      "monsters": [
+        {
+          "name": "Rathalos",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Championship challenge reward",
+      "rewards": [
+        "Championship challenge reward"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "unpierceable-and-unstoppable",
+    "position": 152,
+    "data": {
+      "name": "Unpierceable and Unstoppable",
+      "type": "EVENT",
+      "stars": 5,
+      "hr": 16,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Gravios",
+      "target": "Gravios",
+      "monsters": [
+        {
+          "name": "Gravios",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Championship challenge reward",
+      "rewards": [
+        "Championship challenge reward"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "ignition-to-the-top",
+    "position": 153,
+    "data": {
+      "name": "Ignition to the Top",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 16,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt Quematrice",
+      "target": "Quematrice",
+      "monsters": [
+        {
+          "name": "Quematrice",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Championship challenge reward",
+      "rewards": [
+        "Championship challenge reward"
+      ],
+      "note": null,
+      "source": null
+    }
+  },
+  {
+    "slug": "ballerina-and-firebird",
+    "position": 154,
+    "data": {
+      "name": "Ballerina and Firebird",
+      "type": "EVENT",
+      "stars": 4,
+      "hr": 16,
+      "xp": null,
+      "zenny": null,
+      "time": 50,
+      "objective": "Hunt All target monsters",
+      "target": "All target monsters",
+      "monsters": [
+        {
+          "name": "All target monsters",
+          "hp": null,
+          "variant": null,
+          "note": "Monster HP not recorded"
+        }
+      ],
+      "unique": "Championship challenge reward",
+      "rewards": [
+        "Championship challenge reward"
+      ],
+      "note": null,
+      "source": null
+    }
+  }
+]
