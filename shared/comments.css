@@ -1,0 +1,22 @@
+.comments-panel { margin-top: 24px; }
+.comment-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 1px; background: var(--line); }
+.comment { background: var(--panel); padding: 16px 18px; }
+.comment-meta { margin: 0 0 6px; font-size: 12px; letter-spacing: .5px; color: var(--muted); }
+.comment-meta strong { color: var(--lime); font-weight: 600; }
+.comment-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-empty { color: var(--muted); margin: 0 0 20px; }
+.comment-compose { border-top: 1px solid var(--line); padding-top: 18px; max-width: 560px; }
+.comment-who { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.comment-who strong { color: var(--ink); }
+.comment-auth { display: grid; gap: 12px; }
+.comment-auth label { display: grid; gap: 6px; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.comment-auth input, .comment-compose textarea { background: #111512; border: 1px solid var(--line); color: var(--ink); font: inherit; padding: 10px; }
+.comment-compose textarea { width: 100%; margin-bottom: 12px; resize: vertical; }
+.comment-link { background: none; border: 0; color: var(--lime); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 0; justify-self: start; }
+.comment-error { min-height: 18px; margin: 12px 0 0; font-size: 13px; color: var(--orange); }
+.comment-error:empty { display: none; }
+@media (min-width: 720px) {
+  .comment-auth { grid-template-columns: 1fr 1fr; align-items: end; }
+  .comment-auth label { grid-column: span 1; }
+  .comment-auth .btn { justify-self: start; }
+}
