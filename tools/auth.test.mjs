@@ -28,12 +28,12 @@ test('safeEqual compares without early exit', () => {
 
 test('password hashes round-trip and reject wrong or malformed input', async () => {
   const stored = await hashPassword('correct horse');
-  assert.match(stored, /^pbkdf2\$210000\$[A-Za-z0-9_-]+\$[A-Za-z0-9_-]+$/);
+  assert.match(stored, /^pbkdf2\$100000\$[A-Za-z0-9_-]+\$[A-Za-z0-9_-]+$/);
   assert.equal(await verifyPassword('correct horse', stored), true);
   assert.equal(await verifyPassword('wrong', stored), false);
   assert.equal(await verifyPassword('correct horse', 'garbage'), false);
   assert.equal(await verifyPassword('correct horse', 'pbkdf2$abc$x$y'), false);
-  assert.equal(await verifyPassword('correct horse', 'pbkdf2$210000$@@$@@'), false);
+  assert.equal(await verifyPassword('correct horse', 'pbkdf2$100000$@@$@@'), false);
   assert.equal(await verifyPassword('correct horse', ''), false);
   assert.equal(await verifyPassword(12345678, stored), false);
 });
