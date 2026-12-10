@@ -9,6 +9,7 @@ import { createSessionToken, hashPassword } from '../lib/auth.mjs';
 const migration = readFileSync(new URL('../migrations/0001_content.sql', import.meta.url), 'utf8');
 const statsMigration = readFileSync(new URL('../migrations/0002_stats.sql', import.meta.url), 'utf8');
 const accountsMigration = readFileSync(new URL('../migrations/0003_accounts_comments.sql', import.meta.url), 'utf8');
+const profilesMigration = readFileSync(new URL('../migrations/0004_profiles.sql', import.meta.url), 'utf8');
 const secret = 'test-secret';
 
 function makeDb() {
@@ -16,6 +17,7 @@ function makeDb() {
   sqlite.exec(migration);
   sqlite.exec(statsMigration);
   sqlite.exec(accountsMigration);
+  sqlite.exec(profilesMigration);
 
   const prepare = (sql) => {
     const statement = sqlite.prepare(sql);
@@ -325,6 +327,53 @@ test('admin lists and deletes comments; non-admins cannot', async () => {
   const adminComment = (await call(e, 'GET', 'comments?page=/wilds/builds')).json.items[0];
   assert.equal(adminComment.username, 'admin');
   assert.equal(adminComment.is_admin, 1);
+});
+
+test('public profiles read, only the owner can update, and validation holds', async () => {
+  const e = env();
+  const { cookie } = await signup(e, 'hunter', 'password123', '10.5.0.1');
+
+  assert.equal((await call(e, 'GET', 'profiles/ghost')).status, 404);
+  let profile = (await call(e, 'GET', 'profiles/hunter')).json.profile;
+  assert.equal(profile.username, 'hunter');
+  assert.equal(profile.is_admin, false);
+  assert.equal(profile.display_name, '');
+  assert.equal(profile.hunter_rank, null);
+
+  assert.equal((await call(e, 'PUT', 'profile', { body: { bio: 'x' } })).status, 401);
+
+  const saved = await call(e, 'PUT', 'profile', {
+    cookie,
+    body: {
+      display_name: 'Ace Hunter', bio: 'Bow main', hunter_rank: 120,
+      platform: 'PlayStation 5', main_weapon: 'Bow',
+      discord: 'ace#1234', youtube: 'https://youtube.com/@ace', website: 'https://example.com',
+      avatar: 'data:image/jpeg;base64,AAAA',
+    },
+  });
+  assert.equal(saved.status, 200);
+  assert.equal(saved.json.profile.hunter_rank, 120);
+  assert.equal(saved.json.profile.display_name, 'Ace Hunter');
+
+  profile = (await call(e, 'GET', 'profiles/HUNTER')).json.profile;
+  assert.equal(profile.bio, 'Bow main');
+  assert.equal(profile.main_weapon, 'Bow');
+  assert.equal(profile.avatar, 'data:image/jpeg;base64,AAAA');
+
+  const base = { display_name: '', bio: '', hunter_rank: null, platform: '', main_weapon: '', discord: '', youtube: '', website: '', avatar: '' };
+  const bad = async (patch) => (await call(e, 'PUT', 'profile', { cookie, body: { ...base, ...patch } })).status;
+  assert.equal(await bad({ hunter_rank: 0 }), 400);
+  assert.equal(await bad({ hunter_rank: 1000 }), 400);
+  assert.equal(await bad({ hunter_rank: 1.5 }), 400);
+  assert.equal(await bad({ platform: 'Switch' }), 400);
+  assert.equal(await bad({ main_weapon: 'Nunchaku' }), 400);
+  assert.equal(await bad({ website: 'javascript:alert(1)' }), 400);
+  assert.equal(await bad({ avatar: 'data:image/svg+xml;base64,AAAA' }), 400);
+  assert.equal(await bad({ bio: 'x'.repeat(401) }), 400);
+  assert.equal((await call(e, 'PUT', 'profile', { cookie, body: { ...base, avatar: `data:image/jpeg;base64,${'A'.repeat(140001)}` } })).status, 400);
+
+  e.DB.exec("UPDATE users SET disabled = 1 WHERE username = 'hunter'");
+  assert.equal((await call(e, 'PUT', 'profile', { cookie, body: base })).status, 401);
 });
 
 test('signup cannot take the admin username before bootstrap', async () => {

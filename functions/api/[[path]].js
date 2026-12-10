@@ -1,6 +1,7 @@
 import { validateQuest, slugify, uniqueSlug } from '../../lib/quests.mjs';
 import { normalizeUsername, validateUsername, validatePassword } from '../../lib/accounts.mjs';
 import { pageKey, commentPageAllowed, validateComment } from '../../lib/comments.mjs';
+import { validateProfile } from '../../lib/profiles.mjs';
 import { createSessionToken, verifySessionToken, sessionCookie, clearCookie, readCookie, safeEqual, hashPassword, verifyPassword } from '../../lib/auth.mjs';
 
 const json = (body, status = 200, headers = {}) =>
@@ -59,6 +60,7 @@ async function requireAdmin(request, env) {
 }
 
 const BODY_LIMIT = 4096;
+const PROFILE_BODY_LIMIT = 200000;
 
 // Login must never authenticate when the secrets are missing: safeEqual('', '') is true.
 function adminConfigured(env) {
@@ -74,9 +76,9 @@ function sessionHeaders(token, secure) {
 }
 
 // Returns { body } or { error: Response } so every route answers 400/413 instead of 500.
-async function readJson(request) {
+async function readJson(request, limit = BODY_LIMIT) {
   const text = await request.text();
-  if (text.length > BODY_LIMIT) return { error: json({ error: 'payload_too_large' }, 413) };
+  if (text.length > limit) return { error: json({ error: 'payload_too_large' }, 413) };
   try {
     const body = JSON.parse(text);
     if (!body || typeof body !== 'object' || Array.isArray(body)) return { error: json({ error: 'bad_request' }, 400) };
@@ -111,6 +113,22 @@ function listQuests(db) {
         }
       }),
     );
+}
+
+function publicProfile(row) {
+  return {
+    username: row.username,
+    is_admin: Boolean(row.is_admin),
+    display_name: row.display_name || '',
+    bio: row.bio || '',
+    hunter_rank: row.hunter_rank ?? null,
+    platform: row.platform || '',
+    main_weapon: row.main_weapon || '',
+    discord: row.discord || '',
+    youtube: row.youtube || '',
+    website: row.website || '',
+    avatar: row.avatar || '',
+  };
 }
 
 export async function onRequest({ request, env, params }) {
@@ -254,6 +272,38 @@ export async function onRequest({ request, env, params }) {
         .bind(pageKey(body.page), row.username, comment.value)
         .run();
       return json({ ok: true }, 201);
+    }
+
+    if (method === 'GET' && path.startsWith('profiles/')) {
+      if (!db) return json({ error: 'not_configured' }, 503);
+      const username = normalizeUsername(path.slice('profiles/'.length));
+      const row = await db
+        .prepare('SELECT username, is_admin, display_name, bio, hunter_rank, platform, main_weapon, discord, youtube, website, avatar FROM users WHERE username = ?')
+        .bind(username)
+        .first();
+      return row ? json({ profile: publicProfile(row) }) : json({ error: 'profile_not_found' }, 404);
+    }
+
+    if (method === 'PUT' && path === 'profile') {
+      if (!db) return json({ error: 'not_configured' }, 503);
+      const row = await currentSession(request, env);
+      if (!row) return json({ error: 'unauthorized' }, 401);
+      const parsed = await readJson(request, PROFILE_BODY_LIMIT);
+      if (parsed.error) return parsed.error;
+      const valid = validateProfile(parsed.body);
+      if (!valid.ok) return json({ error: valid.error }, 400);
+      const profile = valid.value;
+      await db
+        .prepare(`UPDATE users SET display_name = ?, bio = ?, hunter_rank = ?, platform = ?, main_weapon = ?,
+            discord = ?, youtube = ?, website = ?, avatar = ?, profile_updated_at = datetime('now') WHERE username = ?`)
+        .bind(profile.display_name, profile.bio, profile.hunter_rank, profile.platform, profile.main_weapon,
+          profile.discord, profile.youtube, profile.website, profile.avatar, row.username)
+        .run();
+      const updated = await db
+        .prepare('SELECT username, is_admin, display_name, bio, hunter_rank, platform, main_weapon, discord, youtube, website, avatar FROM users WHERE username = ?')
+        .bind(row.username)
+        .first();
+      return json({ profile: publicProfile(updated) });
     }
 
     if (path.startsWith('admin/')) {
