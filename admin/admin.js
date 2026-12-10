@@ -1,7 +1,36 @@
+import { buildCharts } from './stats.mjs';
+
 const $ = (id) => document.getElementById(id);
 const form = $('questForm');
 const dialog = $('editor');
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+function barChart(rows) {
+  const max = Math.max(1, ...rows.map((row) => row.count));
+  return `<div class="chart-rows">${rows.map((row) => `
+    <div class="chart-row">
+      <span class="chart-label">${esc(row.label)}</span>
+      <div class="chart-track"><div class="chart-fill" style="--v:${(row.count / max) * 100}%"></div></div>
+      <b class="chart-value">${row.count}</b>
+    </div>`).join('')}</div>`;
+}
+
+function columnChart(rows) {
+  const max = Math.max(1, ...rows.map((row) => row.count));
+  return `<div class="chart-cols">${rows.map((row) => `
+    <div class="chart-col">
+      <div class="chart-col-track"><div class="chart-col-fill" style="--v:${(row.count / max) * 100}%"><b>${row.count}</b></div></div>
+      <span class="chart-label">${esc(row.label)}</span>
+    </div>`).join('')}</div>`;
+}
+
+function chartsPanel(charts) {
+  return `<section class="charts">
+    <figure class="chart"><figcaption>Bintang quest</figcaption>${columnChart(charts.stars)}</figure>
+    <figure class="chart"><figcaption>Tipe quest</figcaption>${barChart(charts.types)}</figure>
+    <figure class="chart"><figcaption>Band HR</figcaption>${barChart(charts.hr)}</figure>
+  </section>`;
+}
 
 const state = { view: 'dashboard', items: [], trash: [], users: [], comments: [], commentPage: 'ALL', views: 0, query: '', type: 'ALL', editing: null, user: null, isAdmin: false };
 
@@ -149,6 +178,7 @@ function render() {
   const last = state.items.map((item) => item.updated_at).filter(Boolean).sort().pop();
 
   if (state.view === 'dashboard') {
+    const charts = buildCharts(state.items);
     $('app').innerHTML = `
       <h1>Dashboard</h1>
       <p class="sub">Data quest Wilds. Perubahan langsung tampil di halaman publik.</p>
@@ -158,6 +188,7 @@ function render() {
         <div class="card"><span>OPTIONAL</span><strong>${counts.OPTIONAL || 0}</strong><em>quest sampingan</em></div>
         <div class="card"><span>EVENT</span><strong>${counts.EVENT || 0}</strong><em>event / challenge</em></div>
       </div>
+      ${state.items.length ? chartsPanel(charts) : '<p class="sub">Belum ada data quest.</p>'}
       <p class="sub">Terakhir diubah: ${last ? esc(new Date(`${last}Z`).toLocaleString('id-ID')) : '—'} · ${Number(state.views).toLocaleString('id-ID')} kunjungan papan quest · Data tersimpan di Cloudflare D1.</p>`;
   }
 

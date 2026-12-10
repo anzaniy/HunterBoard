@@ -168,7 +168,7 @@ The env `ADMIN_USER`/`ADMIN_PASSWORD` pair only bootstraps the first admin: the 
 
 Backup: the admin export button, plus `npx wrangler d1 export hunterboard --remote --output backups/<date>.sql`. Versions of every edited record stay in `content_versions`.
 
-Tests (Node 24, no dependencies): `node --test tools/quests.test.mjs tools/auth.test.mjs tools/accounts.test.mjs tools/api.test.mjs`. `tools/api.test.mjs` runs the real API against `node:sqlite`, so it does not need wrangler.
+Tests (Node 24, no dependencies): `node --test tools/quests.test.mjs tools/auth.test.mjs tools/accounts.test.mjs tools/stats.test.mjs tools/api.test.mjs`. `tools/api.test.mjs` runs the real API against `node:sqlite`, so it does not need wrangler.
 
 `tools/seed-quests.mjs` reproduces the historical merge from the legacy JS files. It is only needed to rebuild the seed; content edits belong in `/admin`.
 
