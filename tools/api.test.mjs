@@ -271,6 +271,55 @@ test('comment length, rate limit and page rules hold', async () => {
   assert.equal((await call(e, 'POST', 'comments', { body: { page: '/', body: 'root' }, cookie })).status, 400);
 });
 
+test('admin creates, re-passwords, disables and re-enables an account', async () => {
+  const e = env();
+  const adminCookie = await login(e);
+  assert.equal((await call(e, 'POST', 'admin/users', { body: { username: 'Player_2', password: 'password123' }, cookie: adminCookie })).status, 201);
+  assert.deepEqual((await call(e, 'GET', 'admin/users', { cookie: adminCookie })).json.items.map((u) => u.username).sort(), ['admin', 'player_2']);
+
+  assert.equal((await call(e, 'PUT', 'admin/users/player_2', { body: { password: 'newpassword1' }, cookie: adminCookie })).status, 200);
+  assert.equal(await login(e, 'player_2', 'password123', '10.3.0.1'), null);
+  assert.ok(await login(e, 'player_2', 'newpassword1', '10.3.0.2'));
+
+  assert.equal((await call(e, 'PUT', 'admin/users/player_2', { body: { disabled: true }, cookie: adminCookie })).status, 200);
+  assert.equal(await login(e, 'player_2', 'newpassword1', '10.3.0.3'), null);
+  assert.equal((await call(e, 'PUT', 'admin/users/player_2', { body: { disabled: false }, cookie: adminCookie })).status, 200);
+  assert.ok(await login(e, 'player_2', 'newpassword1', '10.3.0.4'));
+});
+
+test('the last enabled admin cannot disable or demote itself', async () => {
+  const e = env();
+  const cookie = await login(e);
+  assert.equal((await call(e, 'PUT', 'admin/users/admin', { body: { disabled: true }, cookie })).status, 409);
+  assert.equal((await call(e, 'PUT', 'admin/users/admin', { body: { is_admin: false }, cookie })).status, 409);
+});
+
+test('a demoted admin loses admin routes with the same cookie', async () => {
+  const e = env();
+  const cookie = await login(e);
+  await call(e, 'POST', 'admin/users', { body: { username: 'admin2', password: 'password123', is_admin: true }, cookie });
+  await call(e, 'PUT', 'admin/users/admin', { body: { is_admin: false }, cookie });
+  assert.equal((await call(e, 'GET', 'admin/quests', { cookie })).status, 403);
+  assert.equal((await call(e, 'GET', 'admin/users', { cookie })).status, 403);
+});
+
+test('admin lists and deletes comments; non-admins cannot', async () => {
+  const e = env();
+  const adminCookie = await login(e);
+  const { cookie } = await signup(e, 'talker', 'password123', '10.3.0.5');
+  await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'hello' }, cookie });
+
+  const list = await call(e, 'GET', 'admin/comments', { cookie: adminCookie });
+  assert.equal(list.json.items.length, 1);
+  assert.equal(list.json.items[0].page, 'wilds/builds.html');
+  const id = list.json.items[0].id;
+
+  assert.equal((await call(e, 'DELETE', `admin/comments/${id}`, { cookie })).status, 403);
+  assert.equal((await call(e, 'DELETE', `admin/comments/${id}`, { cookie: adminCookie })).status, 200);
+  assert.equal((await call(e, 'GET', 'comments?page=/wilds/builds')).json.items.length, 0);
+  assert.equal((await call(e, 'DELETE', `admin/comments/${id}`, { cookie: adminCookie })).status, 404);
+});
+
 test('malformed and oversized bodies are client errors; unknown slugs are 404', async () => {
   const e = env();
   const cookie = await login(e);

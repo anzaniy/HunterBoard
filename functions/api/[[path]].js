@@ -246,6 +246,86 @@ export async function onRequest({ request, env, params }) {
       const auth = await requireAdmin(request, env);
       if (auth.error) return auth.error;
 
+      if (path === 'admin/users' && method === 'GET') {
+        const { results } = await db
+          .prepare('SELECT username, is_admin, disabled, created_at FROM users ORDER BY username ASC')
+          .all();
+        return json({ items: results || [] });
+      }
+
+      if (path === 'admin/users' && method === 'POST') {
+        const parsed = await readJson(request);
+        if (parsed.error) return parsed.error;
+        const username = validateUsername(parsed.body.username);
+        if (!username.ok) return json({ error: username.error }, 400);
+        const password = validatePassword(parsed.body.password);
+        if (!password.ok) return json({ error: password.error }, 400);
+        try {
+          await db
+            .prepare('INSERT INTO users (username, password_hash, is_admin) VALUES (?, ?, ?)')
+            .bind(username.value, await hashPassword(password.value), parsed.body.is_admin ? 1 : 0)
+            .run();
+        } catch (error) {
+          if (String(error?.message || '').includes('UNIQUE')) return json({ error: 'username_taken' }, 409);
+          throw error;
+        }
+        return json({ ok: true }, 201);
+      }
+
+      const account = path.match(/^admin\/users\/([^/]+)$/);
+      if (account && method === 'PUT') {
+        const parsed = await readJson(request);
+        if (parsed.error) return parsed.error;
+        const body = parsed.body;
+        const row = await db.prepare('SELECT username, is_admin, disabled FROM users WHERE username = ?').bind(account[1]).first();
+        if (!row) return json({ error: 'not_found' }, 404);
+
+        const sets = [];
+        const values = [];
+        if (body.password !== undefined) {
+          const password = validatePassword(body.password);
+          if (!password.ok) return json({ error: password.error }, 400);
+          sets.push('password_hash = ?');
+          values.push(await hashPassword(password.value));
+        }
+        const promote = body.is_admin === true;
+        const demote = body.is_admin === false;
+        const disable = body.disabled === true;
+        const enable = body.disabled === false;
+        if (row.is_admin && !row.disabled && (demote || disable)) {
+          const other = await db
+            .prepare('SELECT 1 AS n FROM users WHERE is_admin = 1 AND disabled = 0 AND username != ? LIMIT 1')
+            .bind(row.username)
+            .first();
+          if (!other) return json({ error: 'last_admin' }, 409);
+        }
+        if (promote) sets.push('is_admin = 1');
+        if (demote) sets.push('is_admin = 0');
+        if (disable) sets.push('disabled = 1');
+        if (enable) sets.push('disabled = 0');
+        if (!sets.length) return json({ error: 'bad_request' }, 400);
+
+        await db.prepare(`UPDATE users SET ${sets.join(', ')} WHERE username = ?`).bind(...values, row.username).run();
+        return json({ ok: true });
+      }
+
+      if (path === 'admin/comments' && method === 'GET') {
+        const page = new URL(request.url).searchParams.get('page');
+        const sql = page
+          ? 'SELECT id, page, username, body, created_at FROM comments WHERE deleted = 0 AND page = ? ORDER BY id DESC LIMIT 100'
+          : 'SELECT id, page, username, body, created_at FROM comments WHERE deleted = 0 ORDER BY id DESC LIMIT 100';
+        const statement = db.prepare(sql);
+        const { results } = await (page ? statement.bind(pageKey(page)) : statement).all();
+        return json({ items: results || [] });
+      }
+
+      const commentId = path.match(/^admin\/comments\/(\d+)$/);
+      if (commentId && method === 'DELETE') {
+        const updated = await db.prepare('UPDATE comments SET deleted = 1 WHERE id = ? AND deleted = 0').bind(Number(commentId[1])).run();
+        if (!updated.meta?.changes) return json({ error: 'not_found' }, 404);
+        return json({ ok: true });
+      }
+
       if (path === 'admin/quests' && method === 'GET') {
         const { results } = await db
           .prepare("SELECT slug, position, updated_at, data FROM content WHERE kind = 'quests' AND deleted = 0 ORDER BY position ASC")
