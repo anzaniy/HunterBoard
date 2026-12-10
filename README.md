@@ -25,7 +25,9 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 │
 ├── shared/
 │   ├── styles.css              base tokens, topbar, tables, wilds components
-│   └── site.css                game switcher, hub, legal, Outlanders components
+│   ├── site.css                game switcher, hub, legal, Outlanders components
+│   ├── comments.js             public comment widget (fetch, login, signup, post)
+│   └── comments.css            comment widget styles, content pages only
 │
 ├── admin/
 │   ├── index.html              admin shell (noindex, not linked from the site)
@@ -34,13 +36,16 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 │
 ├── lib/
 │   ├── quests.mjs              slug + quest validation (Node-testable)
-│   └── auth.mjs                session token, cookie, constant-time compare
+│   ├── accounts.mjs            username + password validation
+│   ├── comments.mjs            page allowlist, page keys, comment body validation
+│   └── auth.mjs                session token, cookie, PBKDF2 hashing, safeEqual
 │
 ├── functions/
 │   └── api/[[path]].js         Pages Function: public read API + admin API
 │
 ├── migrations/0001_content.sql D1 schema (content, content_versions)
 ├── migrations/0002_stats.sql   D1 board-view counter (one integer, no identifiers)
+├── migrations/0003_accounts_comments.sql  D1 accounts + page comments
 ├── seed/quests.json/.sql       one-time import of the original quest files
 ├── wrangler.toml               local-only D1 binding (dashboard stays source of truth)
 ├── _routes.json                only /api/* invokes Functions
@@ -71,7 +76,8 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 │   ├── import-research.js      rebuilds tutorials-content.js from the research notes
 │   ├── seed-quests.mjs         rebuilds seed/quests.* from the legacy JS files
 │   ├── quests.test.mjs         slug + validation tests
-│   ├── auth.test.mjs           session token tests
+│   ├── accounts.test.mjs       username, password, comment and page-key tests
+│   ├── auth.test.mjs           session token + password hashing tests
 │   └── api.test.mjs            API integration tests (node:sqlite)
 │
 └── outlanders/
@@ -102,6 +108,7 @@ The full app (quest board + admin) needs the Pages Functions runtime and D1:
 ```powershell
 npx wrangler d1 execute hunterboard --local --file migrations/0001_content.sql
 npx wrangler d1 execute hunterboard --local --file migrations/0002_stats.sql
+npx wrangler d1 execute hunterboard --local --file migrations/0003_accounts_comments.sql
 npx wrangler d1 execute hunterboard --local --file seed/quests.sql
 npx wrangler pages dev . --ip 127.0.0.1
 ```
@@ -139,7 +146,11 @@ Notes:
 
 Wilds quests live in D1 (`kind = 'quests'`), not in git. `/admin` is the only editing path: dashboard, quest table, add/edit, soft delete with a trash view, per-record version history, and a JSON export. It is not linked from the public site and carries `noindex`.
 
-The code is `admin/` (UI), `functions/api/[[path]].js` (API), `lib/quests.mjs` (validation), `lib/auth.mjs` (sessions). `_routes.json` limits Functions to `/api/*` so static pages stay on the free unlimited path.
+Accounts live in the same D1 database. `/admin → Akun` adds accounts (admin or commenter), resets passwords and disables/enables users; disabling keeps their comments. `/admin → Komentar` lists the newest 100 comments across the site, filters by page and deletes. Signup is open on the public site (username + password only, no email), and comments appear immediately — there is no approval queue.
+
+The code is `admin/` (UI), `functions/api/[[path]].js` (API), `lib/quests.mjs` (quest validation), `lib/accounts.mjs` + `lib/comments.mjs` (account/comment validation), `lib/auth.mjs` (sessions + password hashing). `_routes.json` limits Functions to `/api/*` so static pages stay on the free unlimited path.
+
+Auth routes are `/api/auth/login`, `/api/auth/signup`, `/api/auth/logout` and `/api/auth/session`. They are shared by admins and commenters; `is_admin` is a flag on the account, and every other `/api/admin/*` route returns 403 for a logged-in non-admin. Comments are read at `GET /api/comments?page=…` and written at `POST /api/comments`; only `wilds/index.html`, `wilds/builds.html` and `wilds/tutorials/<slug>.html` are accepted pages.
 
 One-time production setup:
 
@@ -147,20 +158,24 @@ One-time production setup:
 2. `npx wrangler d1 create hunterboard`, then put the printed `database_id` in `wrangler.toml` (local dev only — the file has no `pages_build_output_dir`, so the dashboard remains the source of truth for deploys).
 3. `npx wrangler d1 execute hunterboard --remote --file migrations/0001_content.sql`
 4. `npx wrangler d1 execute hunterboard --remote --file migrations/0002_stats.sql`
-5. `npx wrangler d1 execute hunterboard --remote --file seed/quests.sql`
-6. Cloudflare dashboard → Workers & Pages → `hunterboard` → Settings → Bindings → D1 database `DB` → `hunterboard` (production and preview).
-7. Settings → Variables and Secrets → `ADMIN_USER`, `ADMIN_PASSWORD`, `SESSION_SECRET` (32+ random characters). The initial username/password can be `admin`/`admin`, but **change the password before sharing the URL**: `/admin` is internet-facing.
-8. Push so the deployment picks up Functions, `_routes.json`, the binding and the secrets.
+5. `npx wrangler d1 execute hunterboard --remote --file migrations/0003_accounts_comments.sql`
+6. `npx wrangler d1 execute hunterboard --remote --file seed/quests.sql`
+7. Cloudflare dashboard → Workers & Pages → `hunterboard` → Settings → Bindings → D1 database `DB` → `hunterboard` (production and preview).
+8. Settings → Variables and Secrets → `ADMIN_USER`, `ADMIN_PASSWORD`, `SESSION_SECRET` (32+ random characters). The initial username/password can be `admin`/`admin`, but **change the password before sharing the URL**: `/admin` is internet-facing.
+9. Push so the deployment picks up Functions, `_routes.json`, the binding and the secrets.
+
+The env `ADMIN_USER`/`ADMIN_PASSWORD` pair only bootstraps the first admin: the first successful login creates that admin row in D1 with the env password hashed. After that the env pair is ignored. Change the password at `/admin → Akun`; rotating `ADMIN_PASSWORD` in the dashboard does nothing unless the `users` table has no admin row.
 
 Backup: the admin export button, plus `npx wrangler d1 export hunterboard --remote --output backups/<date>.sql`. Versions of every edited record stay in `content_versions`.
 
-Tests (Node 24, no dependencies): `node --test tools/quests.test.mjs tools/auth.test.mjs tools/api.test.mjs`. `tools/api.test.mjs` runs the real API against `node:sqlite`, so it does not need wrangler.
+Tests (Node 24, no dependencies): `node --test tools/quests.test.mjs tools/auth.test.mjs tools/accounts.test.mjs tools/api.test.mjs`. `tools/api.test.mjs` runs the real API against `node:sqlite`, so it does not need wrangler.
 
 `tools/seed-quests.mjs` reproduces the historical merge from the legacy JS files. It is only needed to rebuild the seed; content edits belong in `/admin`.
 
 ## Editing content
 
 - **Quests** are edited at `/admin`. `wilds/quests-data.js` and `wilds/event-quests.js` are legacy seed archives, no longer loaded by the site. Each D1 record keeps `name`, `type`, `stars`, `hr`, `xp` (null = not published), `zenny` (null = not published), `time`, `objective`, `target`, `monsters`, `unique`, `rewards`, `note` and `source`.
+- **Accounts and comments** are managed at `/admin`. Forgot password = an admin sets a new one; there is no email and no self-service reset. Comment text is plain text (escaped when rendered), capped at 1 500 characters, and limited to one post per 30 seconds per username.
 - **Builds** live in `wilds/builds-data.js`; the armor/skill lookup is in `wilds/skills-data.js`.
 - **Monster icon mapping** is a single line-per-monster map in `wilds/monster-icons.js`. This is the file to touch when swapping to original art.
 - **Tutorials** live in `wilds/tutorials-data.js` (roster, regions, page paths) and `wilds/tutorials-content.js` (fight notes and sources per monster). All large monsters have a `page` path; small monsters stay on the index. After editing either data file, regenerate the pages with `node tools/build-tutorials.js`. The shared layout is `tools/tutorial-template.html`. `tutorials-content.js` is generated from the Markdown research notes outside the site by `node tools/import-research.js`; edit the research notes, not the generated JS. That includes the `videos` array (primary + backup YouTube guide), which the importer reads from `research/wilds-tutorial-videos.md`. Pages render a click-to-load facade and only load `youtube-nocookie.com` after a click.
