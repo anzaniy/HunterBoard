@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hunter Board — Admin</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <div class="grain" aria-hidden="true"></div>
+  <header class="admin-bar">
+    <a class="brand" href="../wilds/index.html"><span class="brand-mark">Hb</span> HUNTER <b>BOARD</b></a>
+    <div class="admin-user">
+      <span id="adminUser"></span>
+      <button class="btn ghost" id="logoutBtn" type="button" hidden>KELUAR</button>
+    </div>
+  </header>
+  <main id="app" class="admin-main"></main>
+
+  <dialog id="editor" class="editor">
+    <form id="questForm" method="dialog" novalidate>
+      <div class="editor-head">
+        <h2 id="editorTitle">Tambah quest</h2>
+        <button class="icon-btn" type="button" id="closeEditor" aria-label="Tutup">×</button>
+      </div>
+      <div id="formErrors" class="form-errors" role="alert" hidden></div>
+      <div class="form-grid">
+        <label class="span-2">Nama quest *<input name="name" required maxlength="120"></label>
+        <label>Tipe *
+          <select name="type">
+            <option value="ASSIGNMENT">Assignment</option>
+            <option value="OPTIONAL">Optional</option>
+            <option value="EVENT">Event</option>
+          </select>
+        </label>
+        <label>Bintang (0-10) *<input name="stars" type="number" min="0" max="10" step="1" required></label>
+        <label>HR *<input name="hr" type="number" min="0" max="999" step="1" required></label>
+        <label>HRP<input name="xp" type="number" min="0" step="1" placeholder="kosong = tidak dipublikasikan"></label>
+        <label>Zenny<input name="zenny" type="number" min="0" step="1" placeholder="kosong = tidak dipublikasikan"></label>
+        <label>Durasi (menit) *<input name="time" type="number" min="1" max="60" step="1" required></label>
+        <label class="span-2">Objective *<input name="objective" required maxlength="200"></label>
+        <label class="span-2">Target<input name="target" maxlength="160"></label>
+        <label class="span-2">Reward unik<input name="unique" maxlength="200"></label>
+        <label class="span-2">Reward (satu per baris) *<textarea name="rewards" rows="4" required></textarea></label>
+        <label class="span-2">Catatan<input name="note" maxlength="400"></label>
+        <label class="span-2">Sumber (URL)<input name="source" type="url" maxlength="300" placeholder="https://mhwilds.kiranico.com/..."></label>
+      </div>
+
+      <div class="monsters">
+        <div class="monsters-head">
+          <strong>Monster</strong>
+          <button class="btn ghost small" type="button" id="addMonster">+ TAMBAH</button>
+        </div>
+        <div id="monsterRows"></div>
+      </div>
+
+      <div class="editor-actions">
+        <button class="btn" type="submit">SIMPAN</button>
+        <button class="btn ghost danger" type="button" id="deleteBtn" hidden>HAPUS</button>
+        <span id="saveStatus" class="save-status" role="status"></span>
+      </div>
+    </form>
+
+    <section id="versions" class="versions" hidden>
+      <h3>Riwayat</h3>
+      <div id="versionList"></div>
+    </section>
+  </dialog>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+const $ = (id) => document.getElementById(id);
+const form = $('questForm');
+const dialog = $('editor');
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+const state = { view: 'dashboard', items: [], trash: [], query: '', type: 'ALL', editing: null };
+
+async function api(path, options = {}) {
+  const response = await fetch(`/api/${path}`, {
+    credentials: 'same-origin',
+    ...options,
+    headers: { 'content-type': 'application/json', ...(options.headers || {}) },
+  });
+  const isJson = (response.headers.get('content-type') || '').includes('json');
+  const data = isJson ? await response.json() : null;
+  if (response.status === 401 && path !== 'admin/session' && path !== 'admin/login') {
+    showLogin('Sesi berakhir. Silakan masuk lagi.');
+    throw new Error('unauthorized');
+  }
+  if (!response.ok) {
+    const error = new Error(data?.error || 'request_failed');
+    error.status = response.status;
+    error.data = data;
+    throw error;
+  }
+  return data;
+}
+
+function notice(message, tone = '') {
+  $('app').insertAdjacentHTML('afterbegin', `<div class="form-errors" style="border-color:${tone === 'ok' ? 'var(--lime)' : 'var(--orange)'};color:${tone === 'ok' ? 'var(--lime)' : ''}">${esc(message)}</div>`);
+  setTimeout(() => { const first = $('app').querySelector('.form-errors'); if (first) first.remove(); }, 3500);
+}
+
+async function boot() {
+  try {
+    const { user } = await api('admin/session');
+    state.user = user;
+    $('adminUser').textContent = user;
+    $('logoutBtn').hidden = false;
+    await refresh();
+  } catch {
+    showLogin();
+  }
+}
+
+function showLogin(message = '') {
+  state.user = null;
+  $('adminUser').textContent = '';
+  $('logoutBtn').hidden = true;
+  $('app').innerHTML = `
+    <section class="login">
+      <h1>Masuk admin</h1>
+      <p class="sub">Halaman ini mengelola data situs Hunter Board.</p>
+      <form id="loginForm">
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">MASUK</button>
+        <p class="login-error" id="loginError">${esc(message)}</p>
+      </form>
+    </section>`;
+  $('loginForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    $('loginError').textContent = '';
+    const data = new FormData(event.target);
+    try {
+      await api('admin/login', { method: 'POST', body: JSON.stringify({ username: data.get('username'), password: data.get('password') }) });
+      history.replaceState(null, '', location.pathname);
+      await boot();
+    } catch (error) {
+      $('loginError').textContent = error.status === 429 ? 'Terlalu banyak percobaan. Tunggu 10 menit.' : 'Username atau password salah.';
+    }
+  });
+}
+
+async function refresh() {
+  const [quests, trash] = await Promise.all([api('admin/quests'), api('admin/quests/trash')]);
+  state.items = quests.items;
+  state.trash = trash.items;
+  render();
+}
+
+function nav() {
+  return `<div class="actions">
+    <button class="btn ${state.view === 'dashboard' ? '' : 'ghost'}" data-view="dashboard">DASHBOARD</button>
+    <button class="btn ${state.view === 'quests' ? '' : 'ghost'}" data-view="quests">KELOLA QUEST</button>
+    <button class="btn ${state.view === 'trash' ? '' : 'ghost'}" data-view="trash">SAMPAH (${state.trash.length})</button>
+    <a class="btn ghost" href="/api/admin/export">EKSPOR JSON</a>
+  </div>`;
+}
+
+function render() {
+  const counts = state.items.reduce((acc, item) => {
+    acc[item.data.type] = (acc[item.data.type] || 0) + 1;
+    return acc;
+  }, {});
+  const last = state.items.map((item) => item.updated_at).filter(Boolean).sort().pop();
+
+  if (state.view === 'dashboard') {
+    $('app').innerHTML = `
+      <h1>Dashboard</h1>
+      <p class="sub">Data quest Wilds. Perubahan langsung tampil di halaman publik.</p>
+      ${nav()}
+      <div class="cards">
+        <div class="card"><span>TOTAL QUEST</span><strong>${state.items.length}</strong><em>tampil di papan quest</em></div>
+        <div class="card"><span>ASSIGNMENT</span><strong>${counts.ASSIGNMENT || 0}</strong><em>quest utama</em></div>
+        <div class="card"><span>OPTIONAL</span><strong>${counts.OPTIONAL || 0}</strong><em>quest sampingan</em></div>
+        <div class="card"><span>EVENT</span><strong>${counts.EVENT || 0}</strong><em>event / challenge</em></div>
+      </div>
+      <p class="sub">Terakhir diubah: ${last ? esc(new Date(`${last}Z`).toLocaleString('id-ID')) : '—'} · Data tersimpan di Cloudflare D1.</p>`;
+  }
+
+  if (state.view === 'quests') {
+    $('app').innerHTML = `
+      <h1>Kelola quest</h1>
+      <p class="sub">Klik baris untuk mengedit. Nama quest harus unik.</p>
+      ${nav()}
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Cari nama quest..." value="${esc(state.query)}">
+        <select id="typeFilter">
+          ${[['ALL', 'Semua tipe'], ['ASSIGNMENT', 'Assignment'], ['OPTIONAL', 'Optional'], ['EVENT', 'Event']]
+            .map(([value, label]) => `<option value="${value}" ${state.type === value ? 'selected' : ''}>${label}</option>`).join('')}
+        </select>
+        <button class="btn" id="newQuest" type="button">+ TAMBAH QUEST</button>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Nama</th><th>Tipe</th><th>★</th><th>HR</th><th>HRP</th><th>Zenny</th><th>Monster</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>`;
+    $('newQuest').addEventListener('click', () => openEditor(null));
+    $('search').addEventListener('input', (event) => { state.query = event.target.value; paintRows(); });
+    $('typeFilter').addEventListener('change', (event) => { state.type = event.target.value; paintRows(); });
+    paintRows();
+  }
+
+  if (state.view === 'trash') {
+    $('app').innerHTML = `
+      <h1>Sampah</h1>
+      <p class="sub">Quest terhapus tidak tampil di situs dan bisa dipulihkan kapan saja.</p>
+      ${nav()}
+      <div class="table-wrap"><table>
+        <thead><tr><th>Nama</th><th>Tipe</th><th>Dihapus</th><th></th></tr></thead>
+        <tbody>${state.trash.map((item) => `
+          <tr>
+            <td>${esc(item.data.name)}</td>
+            <td><span class="badge${item.data.type === 'EVENT' ? ' event' : ''}">${esc(item.data.type)}</span></td>
+            <td class="muted">${esc(item.updated_at)}</td>
+            <td><button class="btn ghost small" data-restore="${esc(item.slug)}">PULIHKAN</button></td>
+          </tr>`).join('') || '<tr><td colspan="4" class="muted">Sampah kosong.</td></tr>'}
+        </tbody>
+      </table></div>`;
+    $('app').querySelectorAll('[data-restore]').forEach((button) => button.addEventListener('click', async () => {
+      await api(`admin/quests/${button.dataset.restore}/restore`, { method: 'POST' });
+      notice('Quest dipulihkan.', 'ok');
+      await refresh();
+    }));
+  }
+
+  $('app').querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => {
+    state.view = button.dataset.view;
+    render();
+  }));
+}
+
+function visibleItems() {
+  const query = state.query.trim().toLowerCase();
+  return state.items.filter((item) =>
+    (state.type === 'ALL' || item.data.type === state.type)
+    && (!query || item.data.name.toLowerCase().includes(query)));
+}
+
+function paintRows() {
+  const rows = visibleItems();
+  $('count').textContent = `${rows.length} dari ${state.items.length} quest`;
+  $('rows').innerHTML = rows.map((item) => `
+    <tr class="clickable" data-slug="${esc(item.slug)}">
+      <td>${esc(item.data.name)}</td>
+      <td><span class="badge${item.data.type === 'EVENT' ? ' event' : ''}">${esc(item.data.type)}</span></td>
+      <td>${esc(item.data.stars)}</td>
+      <td>${esc(item.data.hr)}</td>
+      <td>${item.data.xp === null ? '<span class="muted">—</span>' : esc(item.data.xp)}</td>
+      <td>${item.data.zenny === null ? '<span class="muted">—</span>' : esc(item.data.zenny)}</td>
+      <td class="muted">${esc((item.data.monsters || []).map((monster) => monster.name).join(', ')) || '—'}</td>
+    </tr>`).join('') || '<tr><td colspan="7" class="muted">Tidak ada quest yang cocok.</td></tr>';
+
+  $('rows').querySelectorAll('[data-slug]').forEach((row) => row.addEventListener('click', () => openEditor(row.dataset.slug)));
+}
+
+function monsterRow(monster = {}) {
+  const row = document.createElement('div');
+  row.className = 'monster-row';
+  row.innerHTML = `
+    <input placeholder="Nama monster" value="${esc(monster.name || '')}" aria-label="Nama monster">
+    <input placeholder="HP" type="number" min="0" step="1" value="${esc(monster.hp ?? '')}" aria-label="HP">
+    <input placeholder="Varian" value="${esc(monster.variant || '')}" aria-label="Varian">
+    <input placeholder="Catatan" value="${esc(monster.note || '')}" aria-label="Catatan monster">
+    <button type="button" aria-label="Hapus monster">×</button>`;
+  row.querySelector('button').addEventListener('click', () => row.remove());
+  return row;
+}
+
+async function openEditor(slug) {
+  state.editing = slug;
+  form.reset();
+  $('formErrors').hidden = true;
+  $('saveStatus').textContent = '';
+  $('versions').hidden = true;
+  $('deleteBtn').hidden = !slug;
+  $('editorTitle').textContent = slug ? 'Edit quest' : 'Tambah quest';
+  $('monsterRows').innerHTML = '';
+
+  const item = slug ? state.items.find((entry) => entry.slug === slug) : null;
+  const data = item ? item.data : { type: 'ASSIGNMENT', stars: 1, hr: 0, time: 50 };
+  for (const key of ['name', 'type', 'objective', 'target', 'unique', 'note', 'source']) {
+    form.elements[key].value = data[key] ?? '';
+  }
+  for (const key of ['stars', 'hr', 'xp', 'zenny', 'time']) {
+    form.elements[key].value = data[key] ?? '';
+  }
+  form.elements.rewards.value = (data.rewards || []).join('\n');
+  for (const monster of data.monsters || []) $('monsterRows').appendChild(monsterRow(monster));
+
+  dialog.showModal();
+  if (slug) {
+    const { items } = await api(`admin/quests/${slug}/versions`);
+    $('versionList').innerHTML = items.map((version) => `
+      <div class="version">
+        <span><b>${esc(version.data.name)}</b> · ${esc(version.saved_at)}${version.saved_by ? ` · ${esc(version.saved_by)}` : ''}</span>
+        <button class="btn ghost small" type="button" data-version="${version.id}">PULIHKAN</button>
+      </div>`).join('') || '<p class="muted">Belum ada versi lama.</p>';
+    $('versions').hidden = false;
+    $('versionList').querySelectorAll('[data-version]').forEach((button) => button.addEventListener('click', async () => {
+      if (!confirm('Pulihkan versi ini? Versi sekarang disimpan dulu.')) return;
+      await api(`admin/quests/${slug}/versions/${button.dataset.version}/restore`, { method: 'POST' });
+      dialog.close();
+      notice('Versi dipulihkan.', 'ok');
+      await refresh();
+    }));
+  }
+}
+
+function collect() {
+  const value = (name) => form.elements[name].value.trim();
+  const numeric = (name) => (value(name) === '' ? null : Number(value(name)));
+  const monsters = [...$('monsterRows').querySelectorAll('.monster-row')].map((row) => {
+    const inputs = row.querySelectorAll('input');
+    return {
+      name: inputs[0].value.trim(),
+      hp: inputs[1].value === '' ? null : Number(inputs[1].value),
+      variant: inputs[2].value.trim() || null,
+      note: inputs[3].value.trim() || null,
+    };
+  }).filter((monster) => monster.name);
+
+  return {
+    name: value('name'),
+    type: value('type'),
+    stars: Number(value('stars')),
+    hr: Number(value('hr')),
+    xp: numeric('xp'),
+    zenny: numeric('zenny'),
+    time: Number(value('time')),
+    objective: value('objective'),
+    target: value('target') || null,
+    unique: value('unique') || null,
+    rewards: value('rewards').split('\n').map((line) => line.trim()).filter(Boolean),
+    note: value('note') || null,
+    source: value('source') || null,
+    monsters,
+  };
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  $('formErrors').hidden = true;
+  $('saveStatus').textContent = 'Menyimpan...';
+  const body = JSON.stringify(collect());
+  try {
+    if (state.editing) await api(`admin/quests/${state.editing}`, { method: 'PUT', body });
+    else await api('admin/quests', { method: 'POST', body });
+    dialog.close();
+    notice('Quest tersimpan.', 'ok');
+    await refresh();
+  } catch (error) {
+    $('saveStatus').textContent = '';
+    if (error.status === 409) {
+      $('formErrors').innerHTML = '<b>Nama quest sudah dipakai.</b> Gunakan nama lain.';
+      $('formErrors').hidden = false;
+      return;
+    }
+    const errors = error.data?.errors;
+    if (errors) {
+      $('formErrors').innerHTML = `<b>Periksa isian:</b><ul>${Object.entries(errors).map(([field, message]) => `<li>${esc(field)}: ${esc(message)}</li>`).join('')}</ul>`;
+      $('formErrors').hidden = false;
+      return;
+    }
+    $('saveStatus').textContent = 'Gagal menyimpan. Coba lagi.';
+  }
+});
+
+$('deleteBtn').addEventListener('click', async () => {
+  if (!state.editing) return;
+  if (!confirm('Hapus quest ini? Bisa dipulihkan dari Sampah.')) return;
+  await api(`admin/quests/${state.editing}`, { method: 'DELETE' });
+  dialog.close();
+  notice('Quest dihapus. Ada di Sampah.', 'ok');
+  await refresh();
+});
+
+$('addMonster').addEventListener('click', () => $('monsterRows').appendChild(monsterRow()));
+$('closeEditor').addEventListener('click', () => dialog.close());
+$('logoutBtn').addEventListener('click', async () => {
+  await api('admin/logout', { method: 'POST' });
+  showLogin();
+});
+
+boot();
