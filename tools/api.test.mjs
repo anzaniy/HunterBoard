@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/[[path]].js';
+import { createSessionToken } from '../lib/auth.mjs';
 
 const migration = readFileSync(new URL('../migrations/0001_content.sql', import.meta.url), 'utf8');
 const secret = 'test-secret';
@@ -27,11 +28,11 @@ function makeDb() {
 
 const env = () => ({ DB: makeDb(), ADMIN_USER: 'admin', ADMIN_PASSWORD: 'admin', SESSION_SECRET: secret });
 
-const call = async (e, method, path, { body, cookie } = {}) => {
+const call = async (e, method, path, { body, raw, cookie } = {}) => {
   const request = new Request(`http://localhost/api/${path}`, {
     method,
     headers: { 'content-type': 'application/json', cookie: cookie || '' },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: raw !== undefined ? raw : body === undefined ? undefined : JSON.stringify(body),
   });
   const response = await onRequest({ request, env: e, params: { path: path.split('/') } });
   const text = await response.text();
@@ -136,4 +137,50 @@ test('export downloads JSON and unknown routes are 404', async () => {
   assert.equal(exportResponse.status, 200);
   assert.match(exportResponse.headers.get('content-disposition'), /attachment/);
   assert.equal((await call(e, 'GET', 'nope')).status, 404);
+});
+
+test('login fails closed when a secret is missing', async () => {
+  for (const missing of ['ADMIN_USER', 'ADMIN_PASSWORD', 'SESSION_SECRET']) {
+    const e = { ...env(), [missing]: undefined };
+    const response = await call(e, 'POST', 'admin/login', { body: { username: 'admin', password: '' } });
+    assert.notEqual(response.status, 200, `${missing} missing must not log in`);
+    assert.equal(response.headers.get('set-cookie'), null, `${missing} missing must set no cookie`);
+  }
+});
+
+test('failed login sets no cookie; admin routes reject missing, expired and tampered cookies', async () => {
+  const e = env();
+  const bad = await call(e, 'POST', 'admin/login', { body: { username: 'admin', password: 'nope' } });
+  assert.equal(bad.status, 401);
+  assert.equal(bad.headers.get('set-cookie'), null);
+
+  const cookie = await login(e);
+  const expired = await createSessionToken('admin', secret, Date.now() - 9 * 60 * 60 * 1000);
+  const tampered = `${cookie}x`;
+
+  for (const [method, path] of [
+    ['GET', 'admin/quests'],
+    ['GET', 'admin/quests/trash'],
+    ['GET', 'admin/export'],
+    ['GET', 'admin/quests/test-quest/versions'],
+    ['POST', 'admin/quests'],
+    ['PUT', 'admin/quests/test-quest'],
+    ['DELETE', 'admin/quests/test-quest'],
+    ['POST', 'admin/quests/test-quest/restore'],
+  ]) {
+    assert.equal((await call(e, method, path)).status, 401, `${method} ${path} without cookie`);
+    assert.equal((await call(e, method, path, { cookie: expired })).status, 401, `${method} ${path} expired`);
+    assert.equal((await call(e, method, path, { cookie: tampered })).status, 401, `${method} ${path} tampered`);
+  }
+});
+
+test('malformed and oversized bodies are client errors; unknown slugs are 404', async () => {
+  const e = env();
+  const cookie = await login(e);
+
+  assert.equal((await call(e, 'POST', 'admin/quests', { raw: '{not json', cookie })).status, 400);
+  assert.equal((await call(e, 'POST', 'admin/quests', { raw: JSON.stringify(quest({ note: 'x'.repeat(5000) })), cookie })).status, 413);
+  assert.equal((await call(e, 'PUT', 'admin/quests/test-quest', { raw: '{not json', cookie })).status, 400);
+  assert.equal((await call(e, 'PUT', 'admin/quests/nope', { body: quest(), cookie })).status, 404);
+  assert.equal((await call(e, 'POST', 'admin/login', { raw: 'null' })).status, 400);
 });

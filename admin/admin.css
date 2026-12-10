@@ -27,6 +27,7 @@ h1 { font-size: 40px; margin: 0 0 6px; }
 .admin td:first-child { font-weight: 600; }
 .admin tr.clickable { cursor: pointer; }
 .admin tr.clickable:hover td { background: #1d231a; }
+.admin tr.clickable:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
 .admin .muted { color: var(--muted); }
 .badge { display: inline-block; padding: 3px 7px; border: 1px solid var(--line); font-size: 9px; letter-spacing: 1.2px; font-weight: 700; color: var(--orange); }
 .badge.event { color: var(--lime); }

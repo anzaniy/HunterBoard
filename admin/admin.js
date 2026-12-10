@@ -173,7 +173,7 @@ function paintRows() {
   const rows = visibleItems();
   $('count').textContent = `${rows.length} dari ${state.items.length} quest`;
   $('rows').innerHTML = rows.map((item) => `
-    <tr class="clickable" data-slug="${esc(item.slug)}">
+    <tr class="clickable" tabindex="0" role="button" data-slug="${esc(item.slug)}" aria-label="Edit ${esc(item.data.name)}">
       <td>${esc(item.data.name)}</td>
       <td><span class="badge${item.data.type === 'EVENT' ? ' event' : ''}">${esc(item.data.type)}</span></td>
       <td>${esc(item.data.stars)}</td>
@@ -183,7 +183,15 @@ function paintRows() {
       <td class="muted">${esc((item.data.monsters || []).map((monster) => monster.name).join(', ')) || '—'}</td>
     </tr>`).join('') || '<tr><td colspan="7" class="muted">Tidak ada quest yang cocok.</td></tr>';
 
-  $('rows').querySelectorAll('[data-slug]').forEach((row) => row.addEventListener('click', () => openEditor(row.dataset.slug)));
+  $('rows').querySelectorAll('[data-slug]').forEach((row) => {
+    row.addEventListener('click', () => openEditor(row.dataset.slug));
+    row.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openEditor(row.dataset.slug);
+      }
+    });
+  });
 }
 
 function monsterRow(monster = {}) {
@@ -250,7 +258,8 @@ function collect() {
       variant: inputs[2].value.trim() || null,
       note: inputs[3].value.trim() || null,
     };
-  }).filter((monster) => monster.name);
+  // Keep a partly filled row so validation can name the missing field, but drop untouched rows.
+  }).filter((monster) => monster.name || monster.hp !== null || monster.variant || monster.note);
 
   return {
     name: value('name'),

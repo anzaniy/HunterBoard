@@ -2,6 +2,7 @@
 let quests = [];
 
 const $ = (id) => document.getElementById(id);
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const format = (number) => new Intl.NumberFormat('en-US').format(Math.max(0, Math.round(number)));
 const compact = (number) => number >= 1000000 ? `${(number / 1000000).toFixed(2)}M` : number >= 1000 ? `${(number / 1000).toFixed(1)}K` : format(number);
 
@@ -19,19 +20,19 @@ function questTitleHtml(quest) {
   const monsters = (quest.monsters || []).slice(0, 3);
   const icons = monsters.map((monster) => {
     const src = monsterIconFor(monster.name);
-    return src ? `<img class="quest-title-icon" src="${src}" alt="${monster.name}" loading="lazy">` : '';
+    return src ? `<img class="quest-title-icon" src="${src}" alt="${esc(monster.name)}" loading="lazy">` : '';
   }).join('');
-  return `<span class="quest-title"><span class="quest-title-icons">${icons || '<span class="quest-title-icon missing">?</span>'}</span><span>${quest.name}<small>${quest.stars}★ · HR ${quest.hr}+</small></span></span>`;
+  return `<span class="quest-title"><span class="quest-title-icons">${icons || '<span class="quest-title-icon missing">?</span>'}</span><span>${esc(quest.name)}<small>${esc(quest.stars)}★ · HR ${esc(quest.hr)}+</small></span></span>`;
 }
 
 function detailRowHtml(quest) {
   const monsters = quest.monsters.map((monster) => {
-    const variant = monster.variant ? `<span class="tag">${monster.variant}</span>` : '';
-    const detail = monster.hp ? `${format(monster.hp)} HP (1 player)` : monster.note || 'HP not recorded';
+    const variant = monster.variant ? `<span class="tag">${esc(monster.variant)}</span>` : '';
+    const detail = monster.hp ? `${format(monster.hp)} HP (1 player)` : esc(monster.note || 'HP not recorded');
     const cleanName = monster.name.replace(/^(Arch-tempered|Tempered|Guardian|Frenzied|Alpha)\s+/i, '').replace(/\s+×\d+$/i, '');
     const icon = monsterIcons[cleanName] || monsterIcons[monster.name];
-    const image = icon ? `<img class="monster-icon" src="${icon}" alt="${monster.name} icon" loading="lazy">` : '<span class="monster-icon missing">?</span>';
-    return `<li class="monster-item">${image}<div>${variant}<strong>${monster.name}</strong><em>${detail}</em></div></li>`;
+    const image = icon ? `<img class="monster-icon" src="${icon}" alt="${esc(monster.name)} icon" loading="lazy">` : '<span class="monster-icon missing">?</span>';
+    return `<li class="monster-item">${image}<div>${variant}<strong>${esc(monster.name)}</strong><em>${detail}</em></div></li>`;
   }).join('');
 
   const rewards = [
@@ -41,21 +42,21 @@ function detailRowHtml(quest) {
     quest.zenny
       ? `<li><strong>${format(quest.zenny)}z</strong><em>quest reward money</em></li>`
       : '<li><strong>Zenny not published</strong><em>official schedule lists no payout</em></li>',
-    ...quest.rewards.map((reward) => `<li><strong>${reward}</strong></li>`),
+    ...quest.rewards.map((reward) => `<li><strong>${esc(reward)}</strong></li>`),
   ].join('');
 
-  const meta = `${quest.stars}★ · HR ${quest.hr}+ · ${quest.type} | ${quest.xp ? `${format(quest.xp)} HRP` : 'HRP not published'} · ${quest.zenny ? `${format(quest.zenny)}z` : 'Zenny not published'} · ${quest.time} min*`;
+  const meta = `${esc(quest.stars)}★ · HR ${esc(quest.hr)}+ · ${esc(quest.type)} | ${quest.xp ? `${format(quest.xp)} HRP` : 'HRP not published'} · ${quest.zenny ? `${format(quest.zenny)}z` : 'Zenny not published'} · ${esc(quest.time)} min*`;
 
   return `<tr class="detail-row"><td colspan="8" class="detail-cell">
     <div class="quest-detail">
       <div class="qd-head">
         <div>
           <span class="qd-label">SELECTED QUEST</span>
-          <h3 id="qdName">${quest.name}</h3>
+          <h3 id="qdName">${esc(quest.name)}</h3>
           <p id="qdMeta">${meta}</p>
         </div>
       </div>
-      <p class="qd-objective">${quest.objective ? `Objective: ${quest.objective}` : ''}</p>
+      <p class="qd-objective">${quest.objective ? `Objective: ${esc(quest.objective)}` : ''}</p>
       <div class="qd-grid">
         <div class="qd-block">
           <h4>TARGET MONSTERS</h4>
@@ -66,7 +67,7 @@ function detailRowHtml(quest) {
           <ul>${rewards}</ul>
         </div>
       </div>
-      <div class="qd-foot"><span><b>${quest.time} min</b> per run (estimate)</span>${quest.note ? `<span class="qd-note">${quest.note}</span>` : ''}</div>
+      <div class="qd-foot"><span><b>${esc(quest.time)} min</b> per run (estimate)</span>${quest.note ? `<span class="qd-note">${esc(quest.note)}</span>` : ''}</div>
     </div>
   </td></tr>`;
 }
@@ -123,7 +124,7 @@ function renderQuests() {
 
   $('questTable').innerHTML = pageItems.map((quest) => {
     const targets = quest.target || quest.monsters.map((m) => m.name).join(' + ');
-     const row = `<tr class="quest-row${quest.name === selectedQuest ? ' is-selected' : ''}"><td>${questTitleHtml(quest)}</td><td><span class="type">${quest.type}</span></td><td class="target">${targets}</td><td>${quest.xp ? `${format(quest.xp)} HRP` : '—'}</td><td class="money">${quest.zenny ? `${format(quest.zenny)}z` : '—'}</td><td class="drop">${quest.unique}</td><td>${quest.time} min</td><td><button class="choose ${quest.name === selectedQuest ? 'active' : ''}" data-quest="${quest.name}" aria-expanded="${quest.name === selectedQuest}">SELECT</button></td></tr>`;
+     const row = `<tr class="quest-row${quest.name === selectedQuest ? ' is-selected' : ''}"><td>${questTitleHtml(quest)}</td><td><span class="type">${esc(quest.type)}</span></td><td class="target">${esc(targets)}</td><td>${quest.xp ? `${format(quest.xp)} HRP` : '—'}</td><td class="money">${quest.zenny ? `${format(quest.zenny)}z` : '—'}</td><td class="drop">${esc(quest.unique || '—')}</td><td>${esc(quest.time)} min</td><td><button class="choose ${quest.name === selectedQuest ? 'active' : ''}" data-quest="${esc(quest.name)}" aria-expanded="${quest.name === selectedQuest}">SELECT</button></td></tr>`;
     return quest.name === selectedQuest ? row + detailRowHtml(quest) : row;
   }).join('');
 
@@ -175,6 +176,8 @@ function renderPagination(totalPages, totalItems = 0) {
   }));
 }
 function initBoard() {
+  // The top quest starts expanded, matching the pre-D1 board.
+  selectedQuest = quests[0]?.name ?? null;
   $('sortQuest').addEventListener('change', () => {
     currentPage = 1;
     renderQuests();

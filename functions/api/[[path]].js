@@ -32,10 +32,24 @@ async function requireUser(request, env) {
   return user ? null : json({ error: 'unauthorized' }, 401);
 }
 
+const BODY_LIMIT = 4096;
+
+// Login must never authenticate when the secrets are missing: safeEqual('', '') is true.
+function adminConfigured(env) {
+  return Boolean(env.ADMIN_USER && env.ADMIN_PASSWORD && env.SESSION_SECRET);
+}
+
+// Returns { body } or { error: Response } so every route answers 400/413 instead of 500.
 async function readJson(request) {
   const text = await request.text();
-  if (text.length > 4096) throw new Error('payload_too_large');
-  return JSON.parse(text);
+  if (text.length > BODY_LIMIT) return { error: json({ error: 'payload_too_large' }, 413) };
+  try {
+    const body = JSON.parse(text);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return { error: json({ error: 'bad_request' }, 400) };
+    return { body };
+  } catch {
+    return { error: json({ error: 'bad_request' }, 400) };
+  }
 }
 
 function listQuests(db) {
@@ -73,16 +87,17 @@ export async function onRequest({ request, env, params }) {
     if (path === 'admin/login' && method === 'POST') {
       const ip = request.headers.get('cf-connecting-ip') || 'local';
       if (tooManyAttempts(ip)) return json({ error: 'too_many_attempts' }, 429);
-
-      let body;
-      try {
-        body = await readJson(request);
-      } catch {
-        return json({ error: 'bad_request' }, 400);
+      if (!adminConfigured(env)) {
+        console.error('admin login refused: ADMIN_USER, ADMIN_PASSWORD and SESSION_SECRET must all be set');
+        return json({ error: 'not_configured' }, 500);
       }
 
-      const userOk = safeEqual(body.username || '', env.ADMIN_USER || '');
-      const passOk = safeEqual(body.password || '', env.ADMIN_PASSWORD || '');
+      const parsed = await readJson(request);
+      if (parsed.error) return parsed.error;
+      const body = parsed.body;
+
+      const userOk = safeEqual(body.username || '', env.ADMIN_USER);
+      const passOk = safeEqual(body.password || '', env.ADMIN_PASSWORD);
       if (!userOk || !passOk) {
         recordFailure(ip);
         await new Promise((resolve) => setTimeout(resolve, 400));
@@ -132,9 +147,11 @@ export async function onRequest({ request, env, params }) {
           },
         });
       }
-    if (path === 'admin/quests' && method === 'POST') {
-        const body = await readJson(request);
-        const result = validateQuest(body);
+
+      if (path === 'admin/quests' && method === 'POST') {
+        const parsed = await readJson(request);
+        if (parsed.error) return parsed.error;
+        const result = validateQuest(parsed.body);
         if (!result.ok) return json({ errors: result.errors }, 400);
 
         const { results } = await db.prepare("SELECT slug, data FROM content WHERE kind = 'quests'").all();
@@ -196,8 +213,9 @@ export async function onRequest({ request, env, params }) {
       const item = path.match(/^admin\/quests\/([^/]+)$/);
       if (item && method === 'PUT') {
         const slug = item[1];
-        const body = await readJson(request);
-        const result = validateQuest(body);
+        const parsed = await readJson(request);
+        if (parsed.error) return parsed.error;
+        const result = validateQuest(parsed.body);
         if (!result.ok) return json({ errors: result.errors }, 400);
 
         const existing = await db.prepare("SELECT data FROM content WHERE kind = 'quests' AND slug = ?").bind(slug).first();
