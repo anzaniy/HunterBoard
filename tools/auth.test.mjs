@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSessionToken, verifySessionToken, safeEqual } from '../lib/auth.mjs';
+import { createSessionToken, verifySessionToken, safeEqual, hashPassword, verifyPassword } from '../lib/auth.mjs';
 
 const secret = 'test-secret-0123456789';
 
@@ -23,4 +23,20 @@ test('safeEqual compares without early exit', () => {
   assert.equal(safeEqual('abc', 'abc'), true);
   assert.equal(safeEqual('abc', 'abd'), false);
   assert.equal(safeEqual('abc', 'abcd'), false);
+});
+
+test('password hashes round-trip and reject wrong or malformed input', async () => {
+  const stored = await hashPassword('correct horse');
+  assert.match(stored, /^pbkdf2\$210000\$[A-Za-z0-9_-]+\$[A-Za-z0-9_-]+$/);
+  assert.equal(await verifyPassword('correct horse', stored), true);
+  assert.equal(await verifyPassword('wrong', stored), false);
+  assert.equal(await verifyPassword('correct horse', 'garbage'), false);
+  assert.equal(await verifyPassword('correct horse', 'pbkdf2$abc$x$y'), false);
+  assert.equal(await verifyPassword('correct horse', 'pbkdf2$210000$@@$@@'), false);
+  assert.equal(await verifyPassword('correct horse', ''), false);
+  assert.equal(await verifyPassword(12345678, stored), false);
+});
+
+test('the same password hashes differently each time', async () => {
+  assert.notEqual(await hashPassword('same-password'), await hashPassword('same-password'));
 });
