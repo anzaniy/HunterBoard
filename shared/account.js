@@ -112,6 +112,11 @@
       errorBox.textContent = '';
       const session = await post(`auth/${mode}`, { username: data.get('username'), password: data.get('password') });
       state.user = session.user;
+      // Admins land on the dashboard; everyone else stays on the page they logged in from.
+      if (session.is_admin) {
+        location.href = '/admin/';
+        return;
+      }
       dialog.close();
       sync();
     } catch (error) {

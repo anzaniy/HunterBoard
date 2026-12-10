@@ -52,6 +52,7 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 ├── migrations/0003_accounts_comments.sql  D1 accounts + page comments
 ├── migrations/0004_profiles.sql D1 profile columns on users
 ├── seed/quests.json/.sql       one-time import of the original quest files
+├── seed/admin.sql              fresh-install admin account (admin / admin)
 ├── wrangler.toml               local-only D1 binding (dashboard stays source of truth)
 ├── _routes.json                only /api/* invokes Functions
 │
@@ -117,13 +118,19 @@ npx serve .
 The full app (quest board + admin) needs the Pages Functions runtime and D1:
 
 ```powershell
+# Fresh local database: delete the old one first (this is the only "migration" step)
+Remove-Item -Recurse -Force .wrangler/state -ErrorAction SilentlyContinue
+
 npx wrangler d1 execute hunterboard --local --file migrations/0001_content.sql
 npx wrangler d1 execute hunterboard --local --file migrations/0002_stats.sql
 npx wrangler d1 execute hunterboard --local --file migrations/0003_accounts_comments.sql
 npx wrangler d1 execute hunterboard --local --file migrations/0004_profiles.sql
 npx wrangler d1 execute hunterboard --local --file seed/quests.sql
+npx wrangler d1 execute hunterboard --local --file seed/admin.sql
 npx wrangler pages dev . --ip 127.0.0.1
 ```
+
+The last seed creates the admin account `admin` / `admin` directly in D1, so login works even without `.dev.vars`.
 
 `.dev.vars` holds the local admin credentials and session secret (`admin` / `admin` by default). Do not pass `--d1` on the command line: it creates a different local database from the one `wrangler.toml` and the seed commands use.
 
@@ -162,21 +169,22 @@ Accounts live in the same D1 database. `/admin → Akun` adds accounts (admin or
 
 The code is `admin/` (UI), `functions/api/[[path]].js` (API), `lib/quests.mjs` (quest validation), `lib/accounts.mjs` + `lib/comments.mjs` (account/comment validation), `lib/auth.mjs` (sessions + password hashing). `_routes.json` limits Functions to `/api/*` so static pages stay on the free unlimited path.
 
-Auth routes are `/api/auth/login`, `/api/auth/signup`, `/api/auth/logout` and `/api/auth/session`. They are shared by admins and commenters; `is_admin` is a flag on the account, and every other `/api/admin/*` route returns 403 for a logged-in non-admin. Every public page loads `shared/account.js`: the topbar shows `LOG IN / SIGN UP` (or the username and `LOG OUT`), and the same dialog handles login and signup for the comment widget. Comments are read at `GET /api/comments?page=…` and written at `POST /api/comments`; only `wilds/index.html`, `wilds/builds.html` and `wilds/tutorials/<slug>.html` are accepted pages.
+Auth routes are `/api/auth/login`, `/api/auth/signup`, `/api/auth/logout` and `/api/auth/session`. They are shared by admins and commenters; `is_admin` is a flag on the account, and every other `/api/admin/*` route returns 403 for a logged-in non-admin. Every public page loads `shared/account.js`: the topbar shows `LOG IN / SIGN UP` (or the username and `LOG OUT`), and the same dialog handles login and signup for the comment widget. Logging in as an admin redirects straight to `/admin/`. Comments are read at `GET /api/comments?page=…` and written at `POST /api/comments`; only `wilds/index.html`, `wilds/builds.html` and `wilds/tutorials/<slug>.html` are accepted pages.
 
 Profiles live in the same `users` table (migration `0004`). `GET /api/profiles/<username>` is public and returns display name, bio, Hunter Rank, platform, main weapon, links and avatar; `PUT /api/profile` edits the logged-in user's own row (auth required, JSON body up to 200 KB for the avatar). The page `/u/?u=<username>` renders any profile and shows an edit form to its owner. Topbar and comment usernames link to it. Avatars are cropped to 256×256 JPEG in the browser and stored as a data URL in D1; only `image/jpeg|png|webp` data URLs are accepted.
 
-One-time production setup:
+One-time production setup (fresh database, no migration path from older data):
 
 1. `npx wrangler login`
-2. `npx wrangler d1 create hunterboard`, then put the printed `database_id` in `wrangler.toml` (local dev only — the file has no `pages_build_output_dir`, so the dashboard remains the source of truth for deploys).
+2. If a `hunterboard` D1 database already exists from an old deploy, delete it first: `npx wrangler d1 delete hunterboard`. Then `npx wrangler d1 create hunterboard` and put the printed `database_id` in `wrangler.toml` (local dev only — the file has no `pages_build_output_dir`, so the dashboard remains the source of truth for deploys).
 3. `npx wrangler d1 execute hunterboard --remote --file migrations/0001_content.sql`
 4. `npx wrangler d1 execute hunterboard --remote --file migrations/0002_stats.sql`
 5. `npx wrangler d1 execute hunterboard --remote --file migrations/0003_accounts_comments.sql`
 6. `npx wrangler d1 execute hunterboard --remote --file migrations/0004_profiles.sql`
-6. `npx wrangler d1 execute hunterboard --remote --file seed/quests.sql`
-7. Cloudflare dashboard → Workers & Pages → `hunterboard` → Settings → Bindings → D1 database `DB` → `hunterboard` (production and preview).
-8. Settings → Variables and Secrets → `ADMIN_USER`, `ADMIN_PASSWORD`, `SESSION_SECRET` (32+ random characters). The initial username/password can be `admin`/`admin`, but **change the password before sharing the URL**: `/admin` is internet-facing.
+7. `npx wrangler d1 execute hunterboard --remote --file seed/quests.sql`
+8. `npx wrangler d1 execute hunterboard --remote --file seed/admin.sql`
+9. Cloudflare dashboard → Workers & Pages → `hunterboard` → Settings → Bindings → D1 database `DB` → `hunterboard` (production and preview).
+10. Settings → Variables and Secrets → `ADMIN_USER`, `ADMIN_PASSWORD`, `SESSION_SECRET` (32+ random characters). The initial username/password can be `admin`/`admin`, but **change the password before sharing the URL**: `/admin` is internet-facing.
 9. Push so the deployment picks up Functions, `_routes.json`, the binding and the secrets.
 
 The env `ADMIN_USER`/`ADMIN_PASSWORD` pair only bootstraps the first admin: the first successful login creates that admin row in D1 with the env password hashed. After that the env pair is ignored. Change the password at `/admin → Akun`; rotating `ADMIN_PASSWORD` in the dashboard does nothing unless the `users` table has no admin row.
