@@ -220,7 +220,7 @@ function render() {
     const commenters = state.users.filter((user) => !user.is_admin);
     const rowsFor = (users) => users.map((user) => `
           <tr>
-            <td>${esc(user.username)}</td>
+            <td><a class="admin-user-link" href="/u/?u=${encodeURIComponent(user.username)}" target="_blank" rel="noopener">${esc(user.username)}</a></td>
             <td>${user.disabled ? '<span class="badge event">NONAKTIF</span>' : 'aktif'}</td>
             <td class="muted">${esc(user.created_at)}</td>
             <td><div class="row-actions">
@@ -318,7 +318,7 @@ function render() {
         <tbody>${visible.map((comment) => `
           <tr>
             <td><a href="/${esc(comment.page)}" target="_blank" rel="noopener">${esc(comment.page)}</a></td>
-            <td>${esc(comment.username)}</td>
+            <td><a class="admin-user-link" href="/u/?u=${encodeURIComponent(comment.username)}" target="_blank" rel="noopener">${esc(comment.username)}</a></td>
             <td class="comment-cell">${esc(comment.body)}</td>
             <td class="muted">${esc(comment.created_at)}</td>
             <td><button class="btn ghost small danger" type="button" data-delete-comment="${comment.id}">HAPUS</button></td>

@@ -55,8 +55,9 @@
   function renderEntry() {
     entry.replaceChildren();
     if (state.user) {
-      const name = document.createElement('span');
+      const name = document.createElement('a');
       name.className = 'account-name';
+      name.href = `/u/?u=${encodeURIComponent(state.user)}`;
       name.textContent = state.user;
       const out = document.createElement('button');
       out.type = 'button';

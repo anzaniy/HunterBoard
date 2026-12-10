@@ -52,7 +52,9 @@
       item.className = 'comment';
       const meta = document.createElement('p');
       meta.className = 'comment-meta';
-      const name = document.createElement('strong');
+      const name = document.createElement('a');
+      name.className = 'comment-name';
+      name.href = `/u/?u=${encodeURIComponent(comment.username)}`;
       name.textContent = comment.is_admin ? `${comment.username} (Admin)` : comment.username;
       meta.append(name, ' · ', formatDate(comment.created_at));
       const body = document.createElement('p');

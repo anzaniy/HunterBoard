@@ -28,6 +28,7 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 │   ├── site.css                game switcher, hub, legal, Outlanders components
 │   ├── account.js              topbar account entry + login/signup dialog (all pages)
 │   ├── account.css             account dialog styles
+│   ├── profile-meta.mjs        allowed profile platforms/weapons + field limits
 │   ├── comments.js             public comment widget (fetch, post, list)
 │   └── comments.css            comment widget styles, content pages only
 │
@@ -40,6 +41,7 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 │   ├── quests.mjs              slug + quest validation (Node-testable)
 │   ├── accounts.mjs            username + password validation
 │   ├── comments.mjs            page allowlist, page keys, comment body validation
+│   ├── profiles.mjs            profile field validation (Node-testable)
 │   └── auth.mjs                session token, cookie, PBKDF2 hashing, safeEqual
 │
 ├── functions/
@@ -48,6 +50,7 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 ├── migrations/0001_content.sql D1 schema (content, content_versions)
 ├── migrations/0002_stats.sql   D1 board-view counter (one integer, no identifiers)
 ├── migrations/0003_accounts_comments.sql  D1 accounts + page comments
+├── migrations/0004_profiles.sql D1 profile columns on users
 ├── seed/quests.json/.sql       one-time import of the original quest files
 ├── wrangler.toml               local-only D1 binding (dashboard stays source of truth)
 ├── _routes.json                only /api/* invokes Functions
@@ -80,7 +83,13 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 │   ├── quests.test.mjs         slug + validation tests
 │   ├── accounts.test.mjs       username, password, comment and page-key tests
 │   ├── auth.test.mjs           session token + password hashing tests
+│   ├── profiles.test.mjs       profile field validation tests
 │   └── api.test.mjs            API integration tests (node:sqlite)
+│
+├── u/
+│   ├── index.html              public profile page (/u/?u=<username>)
+│   ├── profile.js              profile read view + owner edit form, avatar crop
+│   └── profile.css             profile layout and edit form styles
 │
 └── outlanders/
     ├── index.html              launch guide, roles, buddies, Adventurers
@@ -111,6 +120,7 @@ The full app (quest board + admin) needs the Pages Functions runtime and D1:
 npx wrangler d1 execute hunterboard --local --file migrations/0001_content.sql
 npx wrangler d1 execute hunterboard --local --file migrations/0002_stats.sql
 npx wrangler d1 execute hunterboard --local --file migrations/0003_accounts_comments.sql
+npx wrangler d1 execute hunterboard --local --file migrations/0004_profiles.sql
 npx wrangler d1 execute hunterboard --local --file seed/quests.sql
 npx wrangler pages dev . --ip 127.0.0.1
 ```
@@ -154,6 +164,8 @@ The code is `admin/` (UI), `functions/api/[[path]].js` (API), `lib/quests.mjs` (
 
 Auth routes are `/api/auth/login`, `/api/auth/signup`, `/api/auth/logout` and `/api/auth/session`. They are shared by admins and commenters; `is_admin` is a flag on the account, and every other `/api/admin/*` route returns 403 for a logged-in non-admin. Every public page loads `shared/account.js`: the topbar shows `LOG IN / SIGN UP` (or the username and `LOG OUT`), and the same dialog handles login and signup for the comment widget. Comments are read at `GET /api/comments?page=…` and written at `POST /api/comments`; only `wilds/index.html`, `wilds/builds.html` and `wilds/tutorials/<slug>.html` are accepted pages.
 
+Profiles live in the same `users` table (migration `0004`). `GET /api/profiles/<username>` is public and returns display name, bio, Hunter Rank, platform, main weapon, links and avatar; `PUT /api/profile` edits the logged-in user's own row (auth required, JSON body up to 200 KB for the avatar). The page `/u/?u=<username>` renders any profile and shows an edit form to its owner. Topbar and comment usernames link to it. Avatars are cropped to 256×256 JPEG in the browser and stored as a data URL in D1; only `image/jpeg|png|webp` data URLs are accepted.
+
 One-time production setup:
 
 1. `npx wrangler login`
@@ -161,6 +173,7 @@ One-time production setup:
 3. `npx wrangler d1 execute hunterboard --remote --file migrations/0001_content.sql`
 4. `npx wrangler d1 execute hunterboard --remote --file migrations/0002_stats.sql`
 5. `npx wrangler d1 execute hunterboard --remote --file migrations/0003_accounts_comments.sql`
+6. `npx wrangler d1 execute hunterboard --remote --file migrations/0004_profiles.sql`
 6. `npx wrangler d1 execute hunterboard --remote --file seed/quests.sql`
 7. Cloudflare dashboard → Workers & Pages → `hunterboard` → Settings → Bindings → D1 database `DB` → `hunterboard` (production and preview).
 8. Settings → Variables and Secrets → `ADMIN_USER`, `ADMIN_PASSWORD`, `SESSION_SECRET` (32+ random characters). The initial username/password can be `admin`/`admin`, but **change the password before sharing the URL**: `/admin` is internet-facing.
@@ -170,7 +183,7 @@ The env `ADMIN_USER`/`ADMIN_PASSWORD` pair only bootstraps the first admin: the 
 
 Backup: the admin export button, plus `npx wrangler d1 export hunterboard --remote --output backups/<date>.sql`. Versions of every edited record stay in `content_versions`.
 
-Tests (Node 24, no dependencies): `node --test tools/quests.test.mjs tools/auth.test.mjs tools/accounts.test.mjs tools/stats.test.mjs tools/api.test.mjs`. `tools/api.test.mjs` runs the real API against `node:sqlite`, so it does not need wrangler.
+Tests (Node 24, no dependencies): `node --test tools/quests.test.mjs tools/auth.test.mjs tools/accounts.test.mjs tools/profiles.test.mjs tools/stats.test.mjs tools/api.test.mjs`. `tools/api.test.mjs` runs the real API against `node:sqlite`, so it does not need wrangler.
 
 `tools/seed-quests.mjs` reproduces the historical merge from the legacy JS files. It is only needed to rebuild the seed; content edits belong in `/admin`.
 

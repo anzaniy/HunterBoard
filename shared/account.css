@@ -1,5 +1,6 @@
 .account-entry { display: flex; align-items: center; gap: 10px; margin-left: 18px; font-size: 10px; letter-spacing: 1.3px; font-weight: 700; }
-.account-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lime); }
+.account-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lime); text-decoration: none; }
+.account-name:hover, .account-name:focus-visible { text-decoration: underline; }
 .account-link { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; letter-spacing: inherit; text-transform: uppercase; cursor: pointer; }
 .account-link:hover, .account-link:focus-visible { color: var(--lime); outline: none; }
 .account-dialog { width: min(420px, calc(100vw - 32px)); border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 22px; }
