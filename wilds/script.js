@@ -1,202 +1,13 @@
-﻿// Curated quest dataset for Monster Hunter Wilds.
-// HRP, star rank, target monsters, and monster HP: Kiranico v1.040.
-// Zenny values and event objectives/rewards: in-game quest details + Fextralife event quest table.
-// `time` is a rough community estimate for the efficiency ranking, not official data.
-// Event quests without a published HRP value use 0 and are shown as "—".
-const quests = [
-  {
-    name: 'Guardian Zoh Shia', type: 'ASSIGNMENT', stars: 3, hr: 7, xp: 225, zenny: 10080, time: 18,
-    objective: 'Slay the Zoh Shia',
-    monsters: [{ name: 'Zoh Shia', hp: 16200 }],
-    unique: 'Zoh Shia materials',
-    rewards: ['Zoh Shia materials', 'Monster parts from carves and quest rewards'],
-  },
-  {
-    name: 'Frozen Lord on the Precipice', type: 'ASSIGNMENT', stars: 6, hr: 30, xp: 1200, zenny: 21960, time: 18,
-    objective: 'Hunt the Jin Dahaad',
-    monsters: [{ name: 'Jin Dahaad', hp: 26640 }],
-    unique: 'Damascus α / Dober α',
-    rewards: ['Jin Dahaad materials', 'Materials for Damascus α / Dober α armor'],
-  },
-  {
-    name: 'Roaring Rey Dau', type: 'ASSIGNMENT', stars: 6, hr: 30, xp: 1080, zenny: 21600, time: 16,
-    objective: 'Hunt the Rey Dau',
-    monsters: [{ name: 'Rey Dau', hp: 18000 }],
-    unique: 'Rey Dau materials',
-    rewards: ['Rey Dau materials', 'Monster parts from carves and quest rewards'],
-  },
-  {
-    name: 'Awaking From a Dream', type: 'ASSIGNMENT', stars: 7, hr: 40, xp: 1625, zenny: 22320, time: 18,
-    objective: 'Hunt the Arkveld',
-    monsters: [{ name: 'Arkveld', hp: 21320 }],
-    unique: 'Arkveld materials',
-    rewards: ['Arkveld materials', 'Monster parts from carves and quest rewards'],
-  },
-  {
-    name: 'Thundering Flowers', type: 'ASSIGNMENT', stars: 5, hr: 15, xp: 1694, zenny: 18000, time: 20,
-    objective: 'Hunt the Guardian Fulgur Anjanath and Lala Barina',
-    monsters: [{ name: 'Guardian Fulgur Anjanath', hp: 11250 }, { name: 'Lala Barina', hp: 9000 }],
-    unique: 'Guardian Fulgur Anjanath / Lala Barina',
-    rewards: ['Guardian Fulgur Anjanath materials', 'Lala Barina materials'],
-  },
-  {
-    name: 'Shrouded in Black', type: 'ASSIGNMENT', stars: 6, hr: 35, xp: 2343, zenny: 34560, time: 25,
-    objective: 'Hunt the Gore Magala and Blangonga',
-    monsters: [{ name: 'Gore Magala', hp: 18360 }, { name: 'Blangonga', hp: 6750 }],
-    unique: 'Gore Magala materials',
-    rewards: ['Gore Magala materials', 'Blangonga materials'],
-  },
-  {
-    name: 'The Chains of Life', type: 'OPTIONAL', stars: 7, hr: 40, xp: 1625, zenny: 22320, time: 18,
-    objective: 'Hunt the Arkveld',
-    monsters: [{ name: 'Arkveld', hp: 21320 }],
-    unique: 'Arkveld materials',
-    rewards: ['Arkveld materials', 'Monster parts from carves and quest rewards'],
-  },
-  {
-    name: 'King of the Skies', type: 'OPTIONAL', stars: 5, hr: 9, xp: 935, zenny: 19080, time: 15,
-    objective: 'Hunt the Rathalos',
-    monsters: [{ name: 'Rathalos', hp: 13500 }],
-    unique: 'Rathalos materials',
-    rewards: ['Rathalos materials', 'Monster parts from carves and quest rewards'],
-  },
-  {
-    name: 'Armor Like a Mountain', type: 'OPTIONAL', stars: 5, hr: 9, xp: 935, zenny: 19080, time: 16,
-    objective: 'Hunt the Gravios',
-    monsters: [{ name: 'Gravios', hp: 16500 }],
-    unique: 'Armor spheres',
-    rewards: ['Gravios materials', 'Armor Spheres'],
-  },
-  {
-    name: 'Opposition', type: 'OPTIONAL', stars: 5, hr: 31, xp: 935, zenny: 20160, time: 15,
-    objective: 'Hunt the Xu Wu',
-    monsters: [{ name: 'Xu Wu', hp: 13500 }],
-    unique: 'Xu Wu materials',
-    rewards: ['Xu Wu materials', 'Monster parts from carves and quest rewards'],
-  },
-  {
-    name: 'When Frost Falls', type: 'OPTIONAL', stars: 6, hr: 40, xp: 1200, zenny: 21960, time: 18,
-    objective: 'Hunt the Jin Dahaad',
-    monsters: [{ name: 'Jin Dahaad', hp: 26640 }],
-    unique: 'Jin Dahaad materials',
-    rewards: ['Jin Dahaad materials', 'Monster parts from carves and quest rewards'],
-  },
-  {
-    name: 'Misty Depths', type: 'OPTIONAL', stars: 6, hr: 35, xp: 1140, zenny: 20880, time: 17,
-    objective: 'Hunt the Gore Magala',
-    monsters: [{ name: 'Gore Magala', hp: 18360 }],
-    unique: 'Gore Magala materials',
-    rewards: ['Gore Magala materials', 'Monster parts from carves and quest rewards'],
-  },
-  {
-    name: 'Anguish and Atrocity', type: 'EVENT', stars: 5, hr: 21, xp: 0, zenny: 18000, time: 15,
-    objective: 'Hunt the Guardian Doshaguma',
-    monsters: [{ name: 'Guardian Doshaguma', hp: null, note: 'Event scaling' }],
-    unique: 'Bonus HRP',
-    rewards: ['Bonus Hunter Rank Points — the main HR farm quest'],
-    note: 'Reward is HRP instead of a unique item. HRP per clear is not published; measure it in-game.',
-  },
-  {
-    name: 'Hungry for Ore?', type: 'EVENT', stars: 8, hr: 41, xp: 0, zenny: 55440, time: 20,
-    objective: 'Hunt 2 Tempered Gravios',
-    monsters: [{ name: 'Gravios', variant: 'Tempered', hp: null, note: '×2' }],
-    unique: 'Worn Pickaxe → Pickaxe weapons',
-    rewards: ['Worn Pickaxe', 'Materials for Mad Scavenger Pickaxe', 'Materials for Mining Pickaxe (Long Sword)'],
-  },
-  {
-    name: "Every Hunter's Dream", type: 'EVENT', stars: 8, hr: 41, xp: 0, zenny: 107280, time: 30,
-    objective: 'Hunt all target monsters (multi-hunt)',
-    monsters: [
-      { name: 'Quematrice', variant: 'Tempered', hp: null, note: '×4, community-reported' },
-      { name: 'Mizutsune', variant: 'Tempered', hp: null, note: 'community-reported' },
-    ],
-    unique: 'Master Craftsman’s Blueprint / pendant',
-    rewards: ['Shatterseal great sword materials', 'Master Craftsman’s Blueprint', 'Pendant'],
-    note: 'Target list is community-reported; the in-game quest card only lists "all target monsters".',
-  },
-  {
-    name: 'Meat at the Heart of Wyveria', type: 'EVENT', stars: 8, hr: 41, xp: 0, zenny: 36000, time: 25,
-    objective: 'Hunt all target monsters',
-    monsters: [{ name: 'Not recorded', hp: null, note: 'check in-game quest card' }],
-    unique: 'Tasty Blades / Well-done Steak Strap',
-    rewards: ['Materials for Tasty Blades (Dual Blades)', 'Well-done Steak Strap'],
-  },
-  {
-    name: 'A Silent Flash', type: 'EVENT', stars: 8, hr: 50, xp: 0, zenny: 36000, time: 20,
-    objective: 'Hunt the Arch-tempered Rey Dau',
-    monsters: [{ name: 'Rey Dau', variant: 'Arch-tempered', hp: null }],
-    unique: 'Rey Dau Certificate γ → Rey Dau γ',
-    rewards: ['Rey Dau Certificate γ', 'Materials for the Rey Dau γ armor set'],
-  },
-  {
-    name: 'These Roots Run Deep', type: 'EVENT', stars: 8, hr: 50, xp: 0, zenny: 36000, time: 20,
-    objective: 'Hunt the Arch-tempered Uth Duna',
-    monsters: [{ name: 'Uth Duna', variant: 'Arch-tempered', hp: null }],
-    unique: 'Uth Duna Certificate γ → Uth Duna γ',
-    rewards: ['Uth Duna Certificate γ', 'Materials for the Uth Duna γ armor set'],
-  },
-  {
-    name: 'Specter of Their Sins', type: 'EVENT', stars: 9, hr: 100, xp: 0, zenny: 39600, time: 25,
-    objective: 'Slay the Gogmazios',
-    monsters: [{ name: 'Gogmazios', hp: null }],
-    unique: 'Mutated Armaments / Gogmazios gear',
-    rewards: ['Gogmazios materials', 'Materials for Gogmazios α / β armor', 'Mutated Armaments'],
-  },
-  {
-    name: 'Planetes Protocol (Savage)', type: 'EVENT', stars: 9, hr: 100, xp: 0, zenny: 39600, time: 25,
-    objective: 'Slay the Omega Planetes',
-    monsters: [{ name: 'Omega Planetes', hp: null }],
-    unique: 'Omega Data 2.0 → Omega α',
-    rewards: ['Omega Data 2.0', 'Materials for Omega Attire α, Omega’s Rod, Omega’s Sword', 'Floating OMG pendant', 'Manderville Mambo gesture'],
-  },
-  {
-    name: 'Neon Neopterons', type: 'EVENT', stars: 4, hr: 16, xp: 0, zenny: 15120, time: 15,
-    objective: 'Slay 15 Neopterons',
-    monsters: [{ name: 'Neopterons (small monsters)', hp: null, note: '×15' }],
-    unique: '7 Jigglysquirm pendants',
-    rewards: ['Colorful pendant materials', '7 Jigglysquirm pendants'],
-  },
-];
-
-// Expand the curated rows with the complete fixed quest list from Kiranico.
-// Curated rows win, because they contain richer HP/reward details.
-if (typeof questCatalog !== 'undefined') {
-  questCatalog.forEach((catalogQuest) => {
-    if (quests.some((quest) => quest.name === catalogQuest.name)) return;
-    const monsterNames = (catalogQuest.target || '').split(' + ').filter(Boolean);
-    const normalizedType = catalogQuest.type.includes('ASSIGN') ? 'ASSIGNMENT' : catalogQuest.type.includes('OPTIONAL') ? 'OPTIONAL' : catalogQuest.type;
-    quests.push({
-      name: catalogQuest.name,
-      type: normalizedType,
-      stars: catalogQuest.stars || 0,
-      hr: catalogQuest.hr || 0,
-      xp: catalogQuest.xp || 0,
-      zenny: catalogQuest.zenny || 0,
-      time: catalogQuest.time || 50,
-      objective: 'Hunt target monster(s)',
-      target: catalogQuest.target || 'Target not recorded',
-      monsters: monsterNames.map((name) => ({ name, note: 'Monster HP not recorded' })),
-      unique: catalogQuest.unique || 'Standard quest rewards not recorded',
-      rewards: ['Standard quest rewards not recorded'],
-      source: catalogQuest.source,
-    });
-  });
-}
-
-// Add official event/challenge quests while avoiding duplicate curated rows.
-quests.push(...eventQuests.filter((eventQuest) => !quests.some((quest) => quest.name === eventQuest.name)));
-quests.forEach((quest) => {
-  if (!quest.monsters) quest.monsters = [{ name: quest.target || 'Target monster', note: 'Monster HP not recorded in official schedule' }];
-  if (!quest.rewards) quest.rewards = quest.unique && quest.unique !== 'Not recorded' ? [quest.unique] : ['Standard quest rewards not recorded'];
-  if (!quest.objective) quest.objective = `Hunt ${quest.target || 'all target monsters'}`;
-});
+// Quest board. Quest records come from the admin-managed D1 store via /api/content/quests.
+let quests = [];
 
 const $ = (id) => document.getElementById(id);
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const format = (number) => new Intl.NumberFormat('en-US').format(Math.max(0, Math.round(number)));
 const compact = (number) => number >= 1000000 ? `${(number / 1000000).toFixed(2)}M` : number >= 1000 ? `${(number / 1000).toFixed(1)}K` : format(number);
 
 // Selected quest name; null means the dropdown is collapsed.
-let selectedQuest = quests[0].name;
+let selectedQuest = null;
 let currentPage = 1;
 const questsPerPage = 10;
 
@@ -209,19 +20,19 @@ function questTitleHtml(quest) {
   const monsters = (quest.monsters || []).slice(0, 3);
   const icons = monsters.map((monster) => {
     const src = monsterIconFor(monster.name);
-    return src ? `<img class="quest-title-icon" src="${src}" alt="${monster.name}" loading="lazy">` : '';
+    return src ? `<img class="quest-title-icon" src="${src}" alt="${esc(monster.name)}" loading="lazy">` : '';
   }).join('');
-  return `<span class="quest-title"><span class="quest-title-icons">${icons || '<span class="quest-title-icon missing">?</span>'}</span><span>${quest.name}<small>${quest.stars}★ · HR ${quest.hr}+</small></span></span>`;
+  return `<span class="quest-title"><span class="quest-title-icons">${icons || '<span class="quest-title-icon missing">?</span>'}</span><span>${esc(quest.name)}<small>${esc(quest.stars)}★ · HR ${esc(quest.hr)}+</small></span></span>`;
 }
 
 function detailRowHtml(quest) {
   const monsters = quest.monsters.map((monster) => {
-    const variant = monster.variant ? `<span class="tag">${monster.variant}</span>` : '';
-    const detail = monster.hp ? `${format(monster.hp)} HP (1 player)` : monster.note || 'HP not recorded';
+    const variant = monster.variant ? `<span class="tag">${esc(monster.variant)}</span>` : '';
+    const detail = monster.hp ? `${format(monster.hp)} HP (1 player)` : esc(monster.note || 'HP not recorded');
     const cleanName = monster.name.replace(/^(Arch-tempered|Tempered|Guardian|Frenzied|Alpha)\s+/i, '').replace(/\s+×\d+$/i, '');
     const icon = monsterIcons[cleanName] || monsterIcons[monster.name];
-    const image = icon ? `<img class="monster-icon" src="${icon}" alt="${monster.name} icon" loading="lazy">` : '<span class="monster-icon missing">?</span>';
-    return `<li class="monster-item">${image}<div>${variant}<strong>${monster.name}</strong><em>${detail}</em></div></li>`;
+    const image = icon ? `<img class="monster-icon" src="${icon}" alt="${esc(monster.name)} icon" loading="lazy">` : '<span class="monster-icon missing">?</span>';
+    return `<li class="monster-item">${image}<div>${variant}<strong>${esc(monster.name)}</strong><em>${detail}</em></div></li>`;
   }).join('');
 
   const rewards = [
@@ -231,21 +42,21 @@ function detailRowHtml(quest) {
     quest.zenny
       ? `<li><strong>${format(quest.zenny)}z</strong><em>quest reward money</em></li>`
       : '<li><strong>Zenny not published</strong><em>official schedule lists no payout</em></li>',
-    ...quest.rewards.map((reward) => `<li><strong>${reward}</strong></li>`),
+    ...quest.rewards.map((reward) => `<li><strong>${esc(reward)}</strong></li>`),
   ].join('');
 
-  const meta = `${quest.stars}★ · HR ${quest.hr}+ · ${quest.type} | ${quest.xp ? `${format(quest.xp)} HRP` : 'HRP not published'} · ${quest.zenny ? `${format(quest.zenny)}z` : 'Zenny not published'} · ${quest.time} min*`;
+  const meta = `${esc(quest.stars)}★ · HR ${esc(quest.hr)}+ · ${esc(quest.type)} | ${quest.xp ? `${format(quest.xp)} HRP` : 'HRP not published'} · ${quest.zenny ? `${format(quest.zenny)}z` : 'Zenny not published'} · ${esc(quest.time)} min*`;
 
   return `<tr class="detail-row"><td colspan="8" class="detail-cell">
     <div class="quest-detail">
       <div class="qd-head">
         <div>
           <span class="qd-label">SELECTED QUEST</span>
-          <h3 id="qdName">${quest.name}</h3>
+          <h3 id="qdName">${esc(quest.name)}</h3>
           <p id="qdMeta">${meta}</p>
         </div>
       </div>
-      <p class="qd-objective">${quest.objective ? `Objective: ${quest.objective}` : ''}</p>
+      <p class="qd-objective">${quest.objective ? `Objective: ${esc(quest.objective)}` : ''}</p>
       <div class="qd-grid">
         <div class="qd-block">
           <h4>TARGET MONSTERS</h4>
@@ -256,7 +67,7 @@ function detailRowHtml(quest) {
           <ul>${rewards}</ul>
         </div>
       </div>
-      <div class="qd-foot"><span><b>${quest.time} min</b> per run (estimate)</span>${quest.note ? `<span class="qd-note">${quest.note}</span>` : ''}</div>
+      <div class="qd-foot"><span><b>${esc(quest.time)} min</b> per run (estimate)</span>${quest.note ? `<span class="qd-note">${esc(quest.note)}</span>` : ''}</div>
     </div>
   </td></tr>`;
 }
@@ -313,7 +124,7 @@ function renderQuests() {
 
   $('questTable').innerHTML = pageItems.map((quest) => {
     const targets = quest.target || quest.monsters.map((m) => m.name).join(' + ');
-     const row = `<tr class="quest-row${quest.name === selectedQuest ? ' is-selected' : ''}"><td>${questTitleHtml(quest)}</td><td><span class="type">${quest.type}</span></td><td class="target">${targets}</td><td>${quest.xp ? `${format(quest.xp)} HRP` : '—'}</td><td class="money">${quest.zenny ? `${format(quest.zenny)}z` : '—'}</td><td class="drop">${quest.unique}</td><td>${quest.time} min</td><td><button class="choose ${quest.name === selectedQuest ? 'active' : ''}" data-quest="${quest.name}" aria-expanded="${quest.name === selectedQuest}">SELECT</button></td></tr>`;
+     const row = `<tr class="quest-row${quest.name === selectedQuest ? ' is-selected' : ''}"><td>${questTitleHtml(quest)}</td><td><span class="type">${esc(quest.type)}</span></td><td class="target">${esc(targets)}</td><td>${quest.xp ? `${format(quest.xp)} HRP` : '—'}</td><td class="money">${quest.zenny ? `${format(quest.zenny)}z` : '—'}</td><td class="drop">${esc(quest.unique || '—')}</td><td>${esc(quest.time)} min</td><td><button class="choose ${quest.name === selectedQuest ? 'active' : ''}" data-quest="${esc(quest.name)}" aria-expanded="${quest.name === selectedQuest}">SELECT</button></td></tr>`;
     return quest.name === selectedQuest ? row + detailRowHtml(quest) : row;
   }).join('');
 
@@ -364,17 +175,38 @@ function renderPagination(totalPages, totalItems = 0) {
     renderQuests();
   }));
 }
-$('sortQuest').addEventListener('change', () => {
-  currentPage = 1;
+function initBoard() {
+  // The top quest starts expanded, matching the pre-D1 board.
+  selectedQuest = quests[0]?.name ?? null;
+  $('sortQuest').addEventListener('change', () => {
+    currentPage = 1;
+    renderQuests();
+  });
+  document.querySelectorAll('.type-filter').forEach((input) => input.addEventListener('change', () => {
+    currentPage = 1;
+    selectedQuest = null;
+    renderQuests();
+  }));
+  $('questSearch').addEventListener('input', () => {
+    currentPage = 1;
+    renderQuests();
+  });
   renderQuests();
-});
-document.querySelectorAll('.type-filter').forEach((input) => input.addEventListener('change', () => {
-  currentPage = 1;
-  selectedQuest = null;
-  renderQuests();
-}));
-$('questSearch').addEventListener('input', () => {
-  currentPage = 1;
-  renderQuests();
-});
-renderQuests();
+}
+
+function showLoadError() {
+  const table = $('questTable');
+  if (!table) return;
+  table.innerHTML = '<tr><td colspan="8" class="empty-row">Quest data couldn\'t be loaded. <button class="choose" id="retryQuests" type="button">Try again</button></td></tr>';
+  if ($('filterCount')) $('filterCount').textContent = '';
+  if ($('pagination')) $('pagination').innerHTML = '';
+  $('retryQuests').addEventListener('click', () => location.reload());
+}
+
+fetch('/api/content/quests')
+  .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+  .then(({ items }) => {
+    quests = items.map((item) => item.data);
+    initBoard();
+  })
+  .catch(showLoadError);

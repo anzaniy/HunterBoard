@@ -1,3 +1,4 @@
+// LEGACY SEED ARCHIVE — not loaded by the site. Wilds quests live in D1; edit at /admin.
 ﻿const questCatalog = [
     {
         "name":  "Hot on Their Tails",
