@@ -226,7 +226,9 @@ export async function onRequest({ request, env, params }) {
       if (!page || !commentPageAllowed(page)) return json({ error: 'invalid_page' }, 400);
       if (!db) return json({ items: [] });
       const { results } = await db
-        .prepare('SELECT id, username, body, created_at FROM comments WHERE page = ? AND deleted = 0 ORDER BY id DESC LIMIT 100')
+        .prepare(`SELECT c.id, c.username, c.body, c.created_at, COALESCE(u.is_admin, 0) AS is_admin
+          FROM comments c LEFT JOIN users u ON u.username = c.username
+          WHERE c.page = ? AND c.deleted = 0 ORDER BY c.id DESC LIMIT 100`)
         .bind(pageKey(page))
         .all();
       return json({ items: results || [] });

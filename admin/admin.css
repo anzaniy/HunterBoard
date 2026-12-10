@@ -65,6 +65,7 @@ h1 { font-size: 40px; margin: 0 0 6px; }
 .version { display: flex; justify-content: space-between; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); padding: 8px 0; font-size: 12px; color: var(--muted); }
 .version b { color: var(--ink); font-weight: 600; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-head { font-size: 22px; margin: 30px 0 12px; }
 .account-form { margin-top: 28px; border: 1px solid var(--line); background: var(--panel); padding: 20px 22px; }
 .account-form h2 { font-size: 22px; margin: 0 0 14px; }
 .account-form .check { display: flex; align-items: center; gap: 8px; text-transform: none; }

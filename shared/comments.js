@@ -54,7 +54,7 @@
       const meta = document.createElement('p');
       meta.className = 'comment-meta';
       const name = document.createElement('strong');
-      name.textContent = comment.username;
+      name.textContent = comment.is_admin ? `${comment.username} (Admin)` : comment.username;
       meta.append(name, ' · ', formatDate(comment.created_at));
       const body = document.createElement('p');
       body.className = 'comment-body';
@@ -114,7 +114,7 @@
       return;
     }
 
-    compose.innerHTML = state.mode === 'signup' ? `
+    compose.innerHTML = '<p class="comment-note">You need an account to comment.</p>' + (state.mode === 'signup' ? `
       <form id="signupForm" class="comment-auth">
         <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]{3,32}"></label>
         <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
@@ -126,7 +126,7 @@
         <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
         <button class="btn" type="submit">LOG IN</button>
         <button class="comment-link" type="button" id="toSignup">No account? Create one</button>
-      </form>`;
+      </form>`);
 
     if (state.mode === 'signup') {
       document.getElementById('toLogin').addEventListener('click', () => { state.mode = 'login'; state.error = ''; render(); });

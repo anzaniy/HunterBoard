@@ -257,6 +257,7 @@ test('comments read publicly, write only when logged in, and normalize page keys
   assert.equal(list.json.items.length, 1);
   assert.equal(list.json.items[0].username, 'commenter');
   assert.equal(list.json.items[0].body, '<b>tip</b>');
+  assert.equal(list.json.items[0].is_admin, 0);
 
   e.DB.exec("UPDATE users SET disabled = 1 WHERE username = 'commenter'");
   assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'later' }, cookie })).status, 401);
@@ -319,6 +320,11 @@ test('admin lists and deletes comments; non-admins cannot', async () => {
   assert.equal((await call(e, 'DELETE', `admin/comments/${id}`, { cookie: adminCookie })).status, 200);
   assert.equal((await call(e, 'GET', 'comments?page=/wilds/builds')).json.items.length, 0);
   assert.equal((await call(e, 'DELETE', `admin/comments/${id}`, { cookie: adminCookie })).status, 404);
+
+  assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'from admin' }, cookie: adminCookie })).status, 201);
+  const adminComment = (await call(e, 'GET', 'comments?page=/wilds/builds')).json.items[0];
+  assert.equal(adminComment.username, 'admin');
+  assert.equal(adminComment.is_admin, 1);
 });
 
 test('signup cannot take the admin username before bootstrap', async () => {

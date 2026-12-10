@@ -216,30 +216,35 @@ function render() {
   }
 
   if (state.view === 'accounts') {
-    $('app').innerHTML = `
-      <h1>Akun</h1>
-      <p class="sub">Akun admin dan komentator. Password tidak pernah ditampilkan. Akun nonaktif tidak bisa masuk; komentarnya tetap ada.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Username</th><th>Peran</th><th>Status</th><th>Dibuat</th><th></th></tr></thead>
-        <tbody>${state.users.map((user) => `
+    const admins = state.users.filter((user) => user.is_admin);
+    const commenters = state.users.filter((user) => !user.is_admin);
+    const rowsFor = (users) => users.map((user) => `
           <tr>
             <td>${esc(user.username)}</td>
-            <td>${user.is_admin ? '<span class="badge">ADMIN</span>' : '<span class="muted">komentator</span>'}</td>
             <td>${user.disabled ? '<span class="badge event">NONAKTIF</span>' : 'aktif'}</td>
             <td class="muted">${esc(user.created_at)}</td>
             <td><div class="row-actions">
               <button class="btn ghost small" type="button" data-password="${esc(user.username)}">ATUR PASSWORD</button>
               <button class="btn ghost small danger" type="button" data-toggle="${esc(user.username)}" data-disabled="${user.disabled ? '1' : '0'}">${user.disabled ? 'AKTIFKAN' : 'NONAKTIFKAN'}</button>
             </div></td>
-          </tr>`).join('')}
-        </tbody>
-      </table></div>
+          </tr>`).join('') || '<tr><td colspan="4" class="muted">Belum ada akun.</td></tr>';
+    const accountsTable = (users) => `<div class="table-wrap"><table>
+        <thead><tr><th>Username</th><th>Status</th><th>Dibuat</th><th></th></tr></thead>
+        <tbody>${rowsFor(users)}</tbody>
+      </table></div>`;
+    $('app').innerHTML = `
+      <h1>Akun</h1>
+      <p class="sub">Password tidak pernah ditampilkan. Admin bisa masuk panel ini dan ikut berkomentar; komentator hanya bisa masuk ke situs untuk berkomentar. Akun nonaktif tidak bisa masuk, komentarnya tetap ada.</p>
+      <h2 class="account-head">Admin (${admins.length})</h2>
+      ${accountsTable(admins)}
+      <h2 class="account-head">Komentator (${commenters.length})</h2>
+      ${accountsTable(commenters)}
       <form id="accountForm" class="account-form" novalidate>
         <h2>Tambah akun</h2>
         <div class="form-grid">
           <label>Username<input name="username" required maxlength="32" autocomplete="off"></label>
           <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
-          <label class="check"><input name="is_admin" type="checkbox"> Admin</label>
+          <label class="check"><input name="is_admin" type="checkbox"> Jadikan admin (bisa masuk panel)</label>
         </div>
         <div class="editor-actions"><button class="btn" type="submit">TAMBAH</button><span id="accountStatus" class="save-status" role="status"></span></div>
       </form>`;
