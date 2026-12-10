@@ -241,6 +241,36 @@ test('disabling an account kills its live session on the next request', async ()
   assert.equal(await login(e, 'reader', 'password123'), null);
 });
 
+test('comments read publicly, write only when logged in, and normalize page keys', async () => {
+  const e = env();
+  const { cookie } = await signup(e, 'commenter', 'password123', '10.2.0.1');
+
+  assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'anon' } })).status, 401);
+  assert.equal((await call(e, 'GET', 'comments', {})).status, 400);
+  assert.equal((await call(e, 'GET', 'comments?page=/about.html')).status, 400);
+
+  const post = await call(e, 'POST', 'comments', { body: { page: '/wilds/tutorials/quematrice', body: '  <b>tip</b>  ' }, cookie });
+  assert.equal(post.status, 201);
+
+  const list = await call(e, 'GET', 'comments?page=/wilds/tutorials/quematrice.html');
+  assert.equal(list.status, 200);
+  assert.equal(list.json.items.length, 1);
+  assert.equal(list.json.items[0].username, 'commenter');
+  assert.equal(list.json.items[0].body, '<b>tip</b>');
+
+  e.DB.exec("UPDATE users SET disabled = 1 WHERE username = 'commenter'");
+  assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'later' }, cookie })).status, 401);
+});
+
+test('comment length, rate limit and page rules hold', async () => {
+  const e = env();
+  const { cookie } = await signup(e, 'fast', 'password123', '10.2.0.2');
+  assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'x'.repeat(1501) }, cookie })).status, 400);
+  assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'first' }, cookie })).status, 201);
+  assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'second' }, cookie })).status, 429);
+  assert.equal((await call(e, 'POST', 'comments', { body: { page: '/', body: 'root' }, cookie })).status, 400);
+});
+
 test('malformed and oversized bodies are client errors; unknown slugs are 404', async () => {
   const e = env();
   const cookie = await login(e);

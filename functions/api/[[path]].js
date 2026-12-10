@@ -1,5 +1,6 @@
 import { validateQuest, slugify, uniqueSlug } from '../../lib/quests.mjs';
 import { normalizeUsername, validateUsername, validatePassword } from '../../lib/accounts.mjs';
+import { pageKey, commentPageAllowed, validateComment } from '../../lib/comments.mjs';
 import { createSessionToken, verifySessionToken, sessionCookie, clearCookie, readCookie, safeEqual, hashPassword, verifyPassword } from '../../lib/auth.mjs';
 
 const json = (body, status = 200, headers = {}) =>
@@ -11,8 +12,11 @@ const json = (body, status = 200, headers = {}) =>
 // shortcut: per-isolate counter, resets on cold start and is not shared across instances — add Cloudflare rate limiting if brute force ever appears.
 const attempts = new Map();
 const signupAttempts = new Map();
+// shortcut: per-isolate 30 s throttle; keys stay until the isolate recycles.
+const commentAttempts = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
+const COMMENT_WINDOW_MS = 30 * 1000;
 const SESSION_COOKIE = 'hb_session';
 
 function overLimit(map, key, max, windowMs = WINDOW_MS, now = Date.now()) {
@@ -203,6 +207,39 @@ export async function onRequest({ request, env, params }) {
       if (!db || !env.SESSION_SECRET) return json({ error: 'not_configured' }, 503);
       const row = await currentSession(request, env);
       return row ? json({ user: row.username, is_admin: Boolean(row.is_admin) }) : json({ error: 'unauthorized' }, 401);
+    }
+
+    if (method === 'GET' && path === 'comments') {
+      const page = new URL(request.url).searchParams.get('page');
+      if (!page || !commentPageAllowed(page)) return json({ error: 'invalid_page' }, 400);
+      if (!db) return json({ items: [] });
+      const { results } = await db
+        .prepare('SELECT id, username, body, created_at FROM comments WHERE page = ? AND deleted = 0 ORDER BY id DESC LIMIT 100')
+        .bind(pageKey(page))
+        .all();
+      return json({ items: results || [] });
+    }
+
+    if (method === 'POST' && path === 'comments') {
+      if (!db) return json({ error: 'not_configured' }, 503);
+      const row = await currentSession(request, env);
+      if (!row) return json({ error: 'unauthorized' }, 401);
+
+      const parsed = await readJson(request);
+      if (parsed.error) return parsed.error;
+      const body = parsed.body;
+      if (!commentPageAllowed(body.page)) return json({ error: 'invalid_page' }, 400);
+      const comment = validateComment(body.body);
+      if (!comment.ok) return json({ error: comment.error }, 400);
+
+      if (overLimit(commentAttempts, row.username, 1, COMMENT_WINDOW_MS)) return json({ error: 'too_fast' }, 429);
+      recordHit(commentAttempts, row.username, COMMENT_WINDOW_MS);
+
+      await db
+        .prepare('INSERT INTO comments (page, username, body) VALUES (?, ?, ?)')
+        .bind(pageKey(body.page), row.username, comment.value)
+        .run();
+      return json({ ok: true }, 201);
     }
 
     if (path.startsWith('admin/')) {
