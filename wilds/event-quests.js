@@ -1,3 +1,4 @@
+// LEGACY SEED ARCHIVE — not loaded by the site. Wilds quests live in D1; edit at /admin.
 // Event quests from the official Capcom event schedule.
 // HRP/Zenny are null where the official schedule does not publish a payout.
 const eventQuests = [

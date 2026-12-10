@@ -1,5 +1,5 @@
-// One-time migration: builds seed/quests.json from the three hand-edited sources
-// using the same merge rules wilds/script.js applied in the browser.
+// One-time migration: builds seed/quests.json from the archived curated rows and the
+// legacy JS files, using the same merge rules wilds/script.js applied in the browser.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,10 +8,7 @@ import { slugify, uniqueSlug, validateQuest } from '../lib/quests.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const evaluate = (source, name) => new Function(`${source}; return ${name};`)();
 
-const scriptSource = readFileSync(join(root, 'wilds/script.js'), 'utf8');
-const curatedStart = scriptSource.indexOf('const quests = [');
-const curatedEnd = scriptSource.indexOf('\n];', curatedStart) + 3;
-const curated = evaluate(scriptSource.slice(curatedStart, curatedEnd), 'quests');
+const curated = JSON.parse(readFileSync(join(root, 'seed/legacy-curated.json'), 'utf8'));
 const catalog = evaluate(readFileSync(join(root, 'wilds/quests-data.js'), 'utf8'), 'questCatalog');
 const eventQuests = evaluate(readFileSync(join(root, 'wilds/event-quests.js'), 'utf8'), 'eventQuests');
 
