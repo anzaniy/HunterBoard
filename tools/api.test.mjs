@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/[[path]].js';
-import { createSessionToken } from '../lib/auth.mjs';
+import { createSessionToken, hashPassword } from '../lib/auth.mjs';
 
 const migration = readFileSync(new URL('../migrations/0001_content.sql', import.meta.url), 'utf8');
 const statsMigration = readFileSync(new URL('../migrations/0002_stats.sql', import.meta.url), 'utf8');
@@ -266,6 +266,7 @@ test('comment length, rate limit and page rules hold', async () => {
   const e = env();
   const { cookie } = await signup(e, 'fast', 'password123', '10.2.0.2');
   assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'x'.repeat(1501) }, cookie })).status, 400);
+  assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/tutorials/index', body: 'ghost' }, cookie })).status, 400);
   assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'first' }, cookie })).status, 201);
   assert.equal((await call(e, 'POST', 'comments', { body: { page: '/wilds/builds', body: 'second' }, cookie })).status, 429);
   assert.equal((await call(e, 'POST', 'comments', { body: { page: '/', body: 'root' }, cookie })).status, 400);
@@ -318,6 +319,39 @@ test('admin lists and deletes comments; non-admins cannot', async () => {
   assert.equal((await call(e, 'DELETE', `admin/comments/${id}`, { cookie: adminCookie })).status, 200);
   assert.equal((await call(e, 'GET', 'comments?page=/wilds/builds')).json.items.length, 0);
   assert.equal((await call(e, 'DELETE', `admin/comments/${id}`, { cookie: adminCookie })).status, 404);
+});
+
+test('signup cannot take the admin username before bootstrap', async () => {
+  const e = env();
+  assert.equal((await signup(e, 'admin', 'password123', '10.4.0.1')).status, 409);
+  assert.equal((await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: 'password123' } })).status, 401);
+  assert.equal((await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: 'admin' } })).status, 200);
+});
+
+test('bootstrap invalidates a session issued before the admin row was promoted', async () => {
+  const e = env();
+  const stored = await hashPassword('squatterpass');
+  e.DB.exec(`INSERT INTO users (username, password_hash) VALUES ('admin', '${stored}')`);
+  const oldCookie = `hb_session=${await createSessionToken('admin', secret, Date.now(), 0)}`;
+
+  assert.equal((await call(e, 'GET', 'auth/session', { cookie: oldCookie })).status, 200);
+  assert.equal((await call(e, 'POST', 'auth/login', { body: { username: 'admin', password: 'admin' } })).status, 200);
+  assert.equal((await call(e, 'GET', 'auth/session', { cookie: oldCookie })).status, 401);
+  assert.equal((await call(e, 'GET', 'admin/users', { cookie: oldCookie })).status, 401);
+});
+
+test('a password reset and a disable both invalidate the old session', async () => {
+  const e = env();
+  const adminCookie = await login(e);
+  const reset = await signup(e, 'victim', 'password123', '10.4.0.2');
+  assert.equal((await call(e, 'GET', 'auth/session', { cookie: reset.cookie })).status, 200);
+  await call(e, 'PUT', 'admin/users/victim', { body: { password: 'newpassword1' }, cookie: adminCookie });
+  assert.equal((await call(e, 'GET', 'auth/session', { cookie: reset.cookie })).status, 401);
+
+  const second = await login(e, 'victim', 'newpassword1', '10.4.0.3');
+  await call(e, 'PUT', 'admin/users/victim', { body: { disabled: true }, cookie: adminCookie });
+  await call(e, 'PUT', 'admin/users/victim', { body: { disabled: false }, cookie: adminCookie });
+  assert.equal((await call(e, 'GET', 'auth/session', { cookie: second })).status, 401);
 });
 
 test('malformed and oversized bodies are client errors; unknown slugs are 404', async () => {

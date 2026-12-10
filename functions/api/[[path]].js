@@ -30,28 +30,32 @@ function recordHit(map, key, windowMs = WINDOW_MS, now = Date.now()) {
   else entry.count += 1;
 }
 
-async function sessionName(request, env) {
+async function sessionToken(request, env) {
   return verifySessionToken(readCookie(request, SESSION_COOKIE), env.SESSION_SECRET);
 }
 
-async function activeUser(db, name) {
-  if (!db || !name) return null;
-  const row = await db.prepare('SELECT username, is_admin, disabled FROM users WHERE username = ?').bind(name).first();
-  return row && !row.disabled ? row : null;
+// A token only counts while the account is enabled and its session_version is unchanged.
+async function activeUser(db, token) {
+  if (!db || !token) return null;
+  const row = await db
+    .prepare('SELECT username, is_admin, disabled, session_version FROM users WHERE username = ?')
+    .bind(token.user)
+    .first();
+  return row && !row.disabled && row.session_version === token.version ? row : null;
 }
 
 async function currentSession(request, env) {
-  return activeUser(env.DB, await sessionName(request, env));
+  return activeUser(env.DB, await sessionToken(request, env));
 }
 
 async function requireAdmin(request, env) {
   if (!env.DB || !env.SESSION_SECRET) return { error: json({ error: 'not_configured' }, 503) };
-  const name = await sessionName(request, env);
-  if (!name) return { error: json({ error: 'unauthorized' }, 401) };
-  const row = await activeUser(env.DB, name);
+  const token = await sessionToken(request, env);
+  if (!token) return { error: json({ error: 'unauthorized' }, 401) };
+  const row = await activeUser(env.DB, token);
   if (!row) return { error: json({ error: 'unauthorized' }, 401) };
   if (!row.is_admin) return { error: json({ error: 'forbidden' }, 403) };
-  return { name };
+  return { name: row.username };
 }
 
 const BODY_LIMIT = 4096;
@@ -154,24 +158,28 @@ export async function onRequest({ request, env, params }) {
 
       let user;
       let isAdmin;
+      let version;
       if (!(await hasAdmin(db))) {
         if (!adminConfigured(env)) return json({ error: 'not_configured' }, 503);
         if (!safeEqual(body.username || '', env.ADMIN_USER) || !safeEqual(body.password || '', env.ADMIN_PASSWORD)) return fail();
         user = normalizeUsername(env.ADMIN_USER);
         await db
-          .prepare("INSERT INTO users (username, password_hash, is_admin) VALUES (?, ?, 1) ON CONFLICT(username) DO UPDATE SET password_hash = excluded.password_hash, is_admin = 1, disabled = 0")
+          .prepare("INSERT INTO users (username, password_hash, is_admin) VALUES (?, ?, 1) ON CONFLICT(username) DO UPDATE SET password_hash = excluded.password_hash, is_admin = 1, disabled = 0, session_version = session_version + 1")
           .bind(user, await hashPassword(env.ADMIN_PASSWORD))
           .run();
+        // A squatter may have held this name; bumping the version kills their old cookie.
+        version = (await db.prepare('SELECT session_version FROM users WHERE username = ?').bind(user).first()).session_version;
         isAdmin = true;
       } else {
         user = normalizeUsername(body.username);
-        const row = await db.prepare('SELECT password_hash, is_admin, disabled FROM users WHERE username = ?').bind(user).first();
+        const row = await db.prepare('SELECT password_hash, is_admin, disabled, session_version FROM users WHERE username = ?').bind(user).first();
         if (!row || row.disabled || !(await verifyPassword(body.password, row.password_hash))) return fail();
         isAdmin = Boolean(row.is_admin);
+        version = row.session_version;
       }
 
       attempts.delete(ip);
-      const token = await createSessionToken(user, env.SESSION_SECRET);
+      const token = await createSessionToken(user, env.SESSION_SECRET, Date.now(), version);
       return json({ user, is_admin: isAdmin }, 200, sessionHeaders(token, new URL(request.url).protocol === 'https:'));
     }
 
@@ -184,6 +192,10 @@ export async function onRequest({ request, env, params }) {
       if (parsed.error) return parsed.error;
       const username = validateUsername(parsed.body.username);
       if (!username.ok) return json({ error: username.error }, 400);
+      // Reserve the bootstrap name so nobody can squat on it before the owner's first login.
+      if (!(await hasAdmin(db)) && env.ADMIN_USER && username.value === normalizeUsername(env.ADMIN_USER)) {
+        return json({ error: 'username_taken' }, 409);
+      }
       const password = validatePassword(parsed.body.password);
       if (!password.ok) return json({ error: password.error }, 400);
 
@@ -282,30 +294,35 @@ export async function onRequest({ request, env, params }) {
 
         const sets = [];
         const values = [];
+        let bump = false;
         if (body.password !== undefined) {
           const password = validatePassword(body.password);
           if (!password.ok) return json({ error: password.error }, 400);
           sets.push('password_hash = ?');
           values.push(await hashPassword(password.value));
+          bump = true;
         }
         const promote = body.is_admin === true;
         const demote = body.is_admin === false;
         const disable = body.disabled === true;
         const enable = body.disabled === false;
-        if (row.is_admin && !row.disabled && (demote || disable)) {
-          const other = await db
-            .prepare('SELECT 1 AS n FROM users WHERE is_admin = 1 AND disabled = 0 AND username != ? LIMIT 1')
-            .bind(row.username)
-            .first();
-          if (!other) return json({ error: 'last_admin' }, 409);
-        }
         if (promote) sets.push('is_admin = 1');
         if (demote) sets.push('is_admin = 0');
-        if (disable) sets.push('disabled = 1');
+        if (disable) { sets.push('disabled = 1'); bump = true; }
         if (enable) sets.push('disabled = 0');
+        if (bump) sets.push('session_version = session_version + 1');
         if (!sets.length) return json({ error: 'bad_request' }, 400);
 
-        await db.prepare(`UPDATE users SET ${sets.join(', ')} WHERE username = ?`).bind(...values, row.username).run();
+        // Atomic: the UPDATE itself fails when no other enabled admin remains.
+        const lastAdminGuard = row.is_admin && !row.disabled && (demote || disable);
+        const sql = lastAdminGuard
+          ? `UPDATE users SET ${sets.join(', ')} WHERE username = ? AND EXISTS (SELECT 1 FROM users WHERE is_admin = 1 AND disabled = 0 AND username <> ?)`
+          : `UPDATE users SET ${sets.join(', ')} WHERE username = ?`;
+        const updated = await db
+          .prepare(sql)
+          .bind(...values, row.username, ...(lastAdminGuard ? [row.username] : []))
+          .run();
+        if (lastAdminGuard && !updated.meta?.changes) return json({ error: 'last_admin' }, 409);
         return json({ ok: true });
       }
 

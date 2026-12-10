@@ -33,7 +33,7 @@ test('only content pages may hold comments', () => {
   for (const page of ['/wilds/', '/wilds/builds', '/wilds/tutorials/quematrice', '/wilds/tutorials/arkveld']) {
     assert.equal(commentPageAllowed(page), true, page);
   }
-  for (const page of ['/', '/about.html', '/contact', '/privacy', '/credits', '/wilds/tutorials', '/wilds/tutorials/../index', '/wilds/buildsX']) {
+  for (const page of ['/', '/about.html', '/contact', '/privacy', '/credits', '/wilds/tutorials', '/wilds/tutorials/index', '/wilds/tutorials/../index', '/wilds/buildsX']) {
     assert.equal(commentPageAllowed(page), false, page);
   }
 });

@@ -4,11 +4,12 @@ import { createSessionToken, verifySessionToken, safeEqual, hashPassword, verify
 
 const secret = 'test-secret-0123456789';
 
-test('token round-trips and expires', async () => {
+test('token round-trips with an account version and expires', async () => {
   const now = 1_700_000_000_000;
-  const token = await createSessionToken('admin', secret, now);
-  assert.equal(await verifySessionToken(token, secret, now + 1000), 'admin');
+  const token = await createSessionToken('admin', secret, now, 3);
+  assert.deepEqual(await verifySessionToken(token, secret, now + 1000), { user: 'admin', version: 3 });
   assert.equal(await verifySessionToken(token, secret, now + 8 * 3600 * 1000 + 1), null);
+  assert.deepEqual(await verifySessionToken(await createSessionToken('admin', secret, now), secret, now + 1000), { user: 'admin', version: 0 });
 });
 
 test('wrong secret, tampering and garbage are rejected', async () => {

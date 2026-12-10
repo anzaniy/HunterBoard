@@ -31,7 +31,7 @@ Pure static HTML, CSS and JavaScript. No framework and no dependencies to instal
 │
 ├── admin/
 │   ├── index.html              admin shell (noindex, not linked from the site)
-│   ├── admin.js                login, dashboard, quest editor, trash
+│   ├── admin.js                login, dashboard, quest editor, accounts, comments, trash
 │   └── admin.css               admin-only layout
 │
 ├── lib/
