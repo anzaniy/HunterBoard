@@ -3,7 +3,7 @@ const form = $('questForm');
 const dialog = $('editor');
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
-const state = { view: 'dashboard', items: [], trash: [], views: 0, query: '', type: 'ALL', editing: null };
+const state = { view: 'dashboard', items: [], trash: [], users: [], comments: [], commentPage: 'ALL', views: 0, query: '', type: 'ALL', editing: null, user: null, isAdmin: false };
 
 async function api(path, options = {}) {
   const response = await fetch(`/api/${path}`, {
@@ -90,17 +90,31 @@ function showLogin(message = '') {
 }
 
 async function refresh() {
-  const [quests, trash, stats] = await Promise.all([api('admin/quests'), api('admin/quests/trash'), api('stats')]);
+  const [quests, trash, stats, users] = await Promise.all([api('admin/quests'), api('admin/quests/trash'), api('stats'), api('admin/users')]);
   state.items = quests.items;
   state.trash = trash.items;
   state.views = stats.views || 0;
+  state.users = users.items;
   render();
+}
+
+async function loadComments() {
+  state.comments = (await api('admin/comments')).items;
+}
+
+function accountMessage(error) {
+  if (error.status === 409 && error.data?.error === 'username_taken') return 'Username sudah dipakai.';
+  if (error.status === 409 && error.data?.error === 'last_admin') return 'Admin terakhir tidak bisa dinonaktifkan.';
+  if (error.status === 400) return 'Periksa username (3–32, huruf kecil/angka/_/-) dan password (min. 8 karakter).';
+  return 'Gagal menyimpan. Coba lagi.';
 }
 
 function nav() {
   return `<div class="actions">
     <button class="btn ${state.view === 'dashboard' ? '' : 'ghost'}" data-view="dashboard">DASHBOARD</button>
     <button class="btn ${state.view === 'quests' ? '' : 'ghost'}" data-view="quests">KELOLA QUEST</button>
+    <button class="btn ${state.view === 'accounts' ? '' : 'ghost'}" data-view="accounts">AKUN (${state.users.length})</button>
+    <button class="btn ${state.view === 'comments' ? '' : 'ghost'}" data-view="comments">KOMENTAR (${state.comments.length})</button>
     <button class="btn ${state.view === 'trash' ? '' : 'ghost'}" data-view="trash">SAMPAH (${state.trash.length})</button>
     <a class="btn ghost" href="/api/admin/export">EKSPOR JSON</a>
   </div>`;
@@ -151,6 +165,119 @@ function render() {
     paintRows();
   }
 
+  if (state.view === 'accounts') {
+    $('app').innerHTML = `
+      <h1>Akun</h1>
+      <p class="sub">Akun admin dan komentator. Password tidak pernah ditampilkan. Akun nonaktif tidak bisa masuk; komentarnya tetap ada.</p>
+      ${nav()}
+      <div class="table-wrap"><table>
+        <thead><tr><th>Username</th><th>Peran</th><th>Status</th><th>Dibuat</th><th></th></tr></thead>
+        <tbody>${state.users.map((user) => `
+          <tr>
+            <td>${esc(user.username)}</td>
+            <td>${user.is_admin ? '<span class="badge">ADMIN</span>' : '<span class="muted">komentator</span>'}</td>
+            <td>${user.disabled ? '<span class="badge event">NONAKTIF</span>' : 'aktif'}</td>
+            <td class="muted">${esc(user.created_at)}</td>
+            <td><div class="row-actions">
+              <button class="btn ghost small" type="button" data-password="${esc(user.username)}">ATUR PASSWORD</button>
+              <button class="btn ghost small danger" type="button" data-toggle="${esc(user.username)}" data-disabled="${user.disabled ? '1' : '0'}">${user.disabled ? 'AKTIFKAN' : 'NONAKTIFKAN'}</button>
+            </div></td>
+          </tr>`).join('')}
+        </tbody>
+      </table></div>
+      <form id="accountForm" class="account-form" novalidate>
+        <h2>Tambah akun</h2>
+        <div class="form-grid">
+          <label>Username<input name="username" required maxlength="32" autocomplete="off"></label>
+          <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+          <label class="check"><input name="is_admin" type="checkbox"> Admin</label>
+        </div>
+        <div class="editor-actions"><button class="btn" type="submit">TAMBAH</button><span id="accountStatus" class="save-status" role="status"></span></div>
+      </form>`;
+
+    $('accountForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      $('accountStatus').textContent = 'Menyimpan...';
+      try {
+        await api('admin/users', {
+          method: 'POST',
+          body: JSON.stringify({ username: data.get('username'), password: data.get('password'), is_admin: data.get('is_admin') === 'on' }),
+        });
+        await refresh();
+        notice('Akun ditambahkan.', 'ok');
+      } catch (error) {
+        $('accountStatus').textContent = accountMessage(error);
+      }
+    });
+
+    $('app').querySelectorAll('[data-password]').forEach((button) => button.addEventListener('click', async () => {
+      const username = button.dataset.password;
+      const password = prompt(`Password baru untuk ${username} (min. 8 karakter):`);
+      if (!password) return;
+      try {
+        await api(`admin/users/${encodeURIComponent(username)}`, { method: 'PUT', body: JSON.stringify({ password }) });
+        await refresh();
+        notice('Password diganti.', 'ok');
+      } catch (error) {
+        notice(accountMessage(error));
+      }
+    }));
+
+    $('app').querySelectorAll('[data-toggle]').forEach((button) => button.addEventListener('click', async () => {
+      const username = button.dataset.toggle;
+      const disabled = button.dataset.disabled === '1';
+      if (!disabled && !confirm(`Nonaktifkan ${username}?`)) return;
+      try {
+        await api(`admin/users/${encodeURIComponent(username)}`, { method: 'PUT', body: JSON.stringify({ disabled: !disabled }) });
+        await refresh();
+        notice(disabled ? 'Akun diaktifkan.' : 'Akun dinonaktifkan.', 'ok');
+      } catch (error) {
+        notice(accountMessage(error));
+      }
+    }));
+  }
+
+  if (state.view === 'comments') {
+    const pages = [...new Set(state.comments.map((comment) => comment.page))];
+    const visible = state.commentPage === 'ALL' ? state.comments : state.comments.filter((comment) => comment.page === state.commentPage);
+    $('app').innerHTML = `
+      <h1>Komentar</h1>
+      <p class="sub">100 komentar terbaru. Komentar tampil langsung di situs; hapus yang tidak layak.</p>
+      ${nav()}
+      <div class="toolbar">
+        <select id="commentFilter">
+          <option value="ALL">Semua halaman</option>
+          ${pages.map((page) => `<option value="${esc(page)}" ${state.commentPage === page ? 'selected' : ''}>${esc(page)}</option>`).join('')}
+        </select>
+        <span class="count">${visible.length} komentar</span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Halaman</th><th>Username</th><th>Komentar</th><th>Waktu</th><th></th></tr></thead>
+        <tbody>${visible.map((comment) => `
+          <tr>
+            <td><a href="/${esc(comment.page)}" target="_blank" rel="noopener">${esc(comment.page)}</a></td>
+            <td>${esc(comment.username)}</td>
+            <td class="comment-cell">${esc(comment.body)}</td>
+            <td class="muted">${esc(comment.created_at)}</td>
+            <td><button class="btn ghost small danger" type="button" data-delete-comment="${comment.id}">HAPUS</button></td>
+          </tr>`).join('') || '<tr><td colspan="5" class="muted">Belum ada komentar.</td></tr>'}
+        </tbody>
+      </table></div>`;
+
+    $('commentFilter').addEventListener('change', (event) => {
+      state.commentPage = event.target.value;
+      render();
+    });
+    $('app').querySelectorAll('[data-delete-comment]').forEach((button) => button.addEventListener('click', async () => {
+      if (!confirm('Hapus komentar ini?')) return;
+      await api(`admin/comments/${button.dataset.deleteComment}`, { method: 'DELETE' });
+      await loadComments();
+      render();
+      notice('Komentar dihapus.', 'ok');
+    }));
+  }
+
   if (state.view === 'trash') {
     $('app').innerHTML = `
       <h1>Sampah</h1>
@@ -174,9 +301,14 @@ function render() {
     }));
   }
 
-  $('app').querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => {
+  $('app').querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', async () => {
     state.view = button.dataset.view;
+    let failed = false;
+    if (state.view === 'comments') {
+      try { await loadComments(); } catch { state.comments = []; failed = true; }
+    }
     render();
+    if (failed) notice('Gagal memuat komentar. Coba lagi.');
   }));
 }
 
