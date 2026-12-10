@@ -58,6 +58,7 @@ function showNoAccess() {
       <h1>Tidak punya akses</h1>
       <p class="sub">Akun ini bukan admin. Keluar lalu masuk dengan akun admin.</p>
     </section>`;
+  nav();
 }
 
 function showLogin(message = '') {
@@ -75,6 +76,7 @@ function showLogin(message = '') {
         <p class="login-error" id="loginError">${esc(message)}</p>
       </form>
     </section>`;
+  nav();
   $('loginForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     $('loginError').textContent = '';
@@ -110,17 +112,36 @@ function accountMessage(error) {
 }
 
 function nav() {
-  return `<div class="actions">
-    <button class="btn ${state.view === 'dashboard' ? '' : 'ghost'}" data-view="dashboard">DASHBOARD</button>
-    <button class="btn ${state.view === 'quests' ? '' : 'ghost'}" data-view="quests">KELOLA QUEST</button>
-    <button class="btn ${state.view === 'accounts' ? '' : 'ghost'}" data-view="accounts">AKUN (${state.users.length})</button>
-    <button class="btn ${state.view === 'comments' ? '' : 'ghost'}" data-view="comments">KOMENTAR (${state.comments.length})</button>
-    <button class="btn ${state.view === 'trash' ? '' : 'ghost'}" data-view="trash">SAMPAH (${state.trash.length})</button>
-    <a class="btn ghost" href="/api/admin/export">EKSPOR JSON</a>
-  </div>`;
+  const container = $('adminNav');
+  if (!state.user || !state.isAdmin) {
+    container.innerHTML = '';
+    return;
+  }
+  const items = [
+    ['dashboard', 'DASHBOARD'],
+    ['quests', 'KELOLA QUEST'],
+    ['accounts', `AKUN (${state.users.length})`],
+    ['comments', `KOMENTAR (${state.comments.length})`],
+    ['trash', `SAMPAH (${state.trash.length})`],
+  ];
+  container.innerHTML = items
+    .map(([view, label]) => `<button class="nav-link${state.view === view ? ' active' : ''}" type="button" data-view="${view}">${label}</button>`)
+    .join('') + '<a class="nav-link" href="/api/admin/export">EKSPOR JSON</a>';
+  container.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => openView(button.dataset.view)));
+}
+
+async function openView(view) {
+  state.view = view;
+  let failed = false;
+  if (view === 'comments') {
+    try { await loadComments(); } catch { state.comments = []; failed = true; }
+  }
+  render();
+  if (failed) notice('Gagal memuat komentar. Coba lagi.');
 }
 
 function render() {
+  nav();
   const counts = state.items.reduce((acc, item) => {
     acc[item.data.type] = (acc[item.data.type] || 0) + 1;
     return acc;
@@ -131,7 +152,6 @@ function render() {
     $('app').innerHTML = `
       <h1>Dashboard</h1>
       <p class="sub">Data quest Wilds. Perubahan langsung tampil di halaman publik.</p>
-      ${nav()}
       <div class="cards">
         <div class="card"><span>TOTAL QUEST</span><strong>${state.items.length}</strong><em>tampil di papan quest</em></div>
         <div class="card"><span>ASSIGNMENT</span><strong>${counts.ASSIGNMENT || 0}</strong><em>quest utama</em></div>
@@ -145,7 +165,6 @@ function render() {
     $('app').innerHTML = `
       <h1>Kelola quest</h1>
       <p class="sub">Klik baris untuk mengedit. Nama quest harus unik.</p>
-      ${nav()}
       <div class="toolbar">
         <input id="search" type="search" placeholder="Cari nama quest..." value="${esc(state.query)}">
         <select id="typeFilter">
@@ -169,7 +188,6 @@ function render() {
     $('app').innerHTML = `
       <h1>Akun</h1>
       <p class="sub">Akun admin dan komentator. Password tidak pernah ditampilkan. Akun nonaktif tidak bisa masuk; komentarnya tetap ada.</p>
-      ${nav()}
       <div class="table-wrap"><table>
         <thead><tr><th>Username</th><th>Peran</th><th>Status</th><th>Dibuat</th><th></th></tr></thead>
         <tbody>${state.users.map((user) => `
@@ -252,7 +270,6 @@ function render() {
     $('app').innerHTML = `
       <h1>Komentar</h1>
       <p class="sub">100 komentar terbaru. Komentar tampil langsung di situs; hapus yang tidak layak.</p>
-      ${nav()}
       <div class="toolbar">
         <select id="commentFilter">
           <option value="ALL">Semua halaman</option>
@@ -290,7 +307,6 @@ function render() {
     $('app').innerHTML = `
       <h1>Sampah</h1>
       <p class="sub">Quest terhapus tidak tampil di situs dan bisa dipulihkan kapan saja.</p>
-      ${nav()}
       <div class="table-wrap"><table>
         <thead><tr><th>Nama</th><th>Tipe</th><th>Dihapus</th><th></th></tr></thead>
         <tbody>${state.trash.map((item) => `
@@ -308,16 +324,6 @@ function render() {
       await refresh();
     }));
   }
-
-  $('app').querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', async () => {
-    state.view = button.dataset.view;
-    let failed = false;
-    if (state.view === 'comments') {
-      try { await loadComments(); } catch { state.comments = []; failed = true; }
-    }
-    render();
-    if (failed) notice('Gagal memuat komentar. Coba lagi.');
-  }));
 }
 
 function visibleItems() {

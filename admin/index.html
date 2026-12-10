@@ -14,14 +14,17 @@
 </head>
 <body class="admin">
   <div class="grain" aria-hidden="true"></div>
-  <header class="admin-bar">
-    <a class="brand" href="../wilds/index.html"><span class="brand-mark">Hb</span> HUNTER <b>BOARD</b></a>
-    <div class="admin-user">
-      <span id="adminUser"></span>
-      <button class="btn ghost" id="logoutBtn" type="button" hidden>KELUAR</button>
-    </div>
-  </header>
-  <main id="app" class="admin-main"></main>
+  <div class="admin-shell">
+    <aside class="admin-side">
+      <a class="brand" href="../wilds/index.html"><span class="brand-mark">Hb</span> HUNTER <b>BOARD</b></a>
+      <nav id="adminNav" class="admin-nav" aria-label="Navigasi admin"></nav>
+      <div class="admin-user">
+        <span id="adminUser"></span>
+        <button class="btn ghost" id="logoutBtn" type="button" hidden>KELUAR</button>
+      </div>
+    </aside>
+    <main id="app" class="admin-main"></main>
+  </div>
 
   <dialog id="editor" class="editor">
     <form id="questForm" method="dialog" novalidate>
